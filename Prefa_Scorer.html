@@ -739,6 +739,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .modal.compact-ok { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .modal.compact-ok > h2, .modal.compact-ok > .modal-msg { grid-column: 1 / -1; }
   .modal.compact-ok > #modal-icon { grid-column: 2; display: flex; justify-content: center; align-items: center; padding: 0 8px; }
+  /* καταγραφή φιρφιριών: τα πλαίσια των ραβδογραμμάτων πάνω δεξιά στο παράθυρο */
+  #modal-fir { position: absolute; top: 16px; right: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 9px; pointer-events: none; }
+  #modal-fir .fir-ac { width: auto; }
+  #modal-fir .fir-ac > span { flex: 1 0 auto; text-align: center; font-size: .9rem; padding: 4px 11px 7px; }
+  /* ίδιο πλάτος με την επικεφαλίδα: τα ονόματα ξεκινούν στην κατακόρυφο της αριστερής της πλευράς, τα νούμερα μένουν στη δεξιά */
+  #modal-fir .mf-grid { display: grid; grid-template-columns: 1fr 44px; column-gap: 8px; row-gap: 5px; align-items: center; }
+  #modal-fir .fir-n { font-size: 1.15rem; }
+  #modal-fir .mf-nm { justify-self: start;max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1.5px solid #fff; border-radius: 10px; padding: 1px 9px 3px; line-height: 1.15; font-size: .9rem; font-weight: 800; color: #fff; }
   /* γλύψιμο: η γλώσσα πάνω δεξιά στο παράθυρο, στο ύψος του τίτλου */
   .modal { position: relative; }
   #modal-tongue { position: absolute; top: .6rem; right: 1rem; pointer-events: none; }
@@ -1559,7 +1567,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <details class="set-sec" id="set-sec-autoclose" open>
         <summary>Αυτόματο κλείσιμο παραθύρων</summary>
         <div class="set-sec-body">
-          <div id="secs-row" onclick="editModalReadSecs()"><button type="button" id="read-secs-btn" aria-label="Αλλαγή χρόνου αυτόματου κλεισίματος"><img id="read-secs-img" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNGRkMxMDciIGQ9Ik0xNC4yMjEgMi4yNDdhMSAxIDAgMCAwLS40NDIgMS45NUwxNCAzLjIyNHpNNC4xOTggMTMuNzc4YTEgMSAwIDAgMC0xLjk1LjQ0M0wzLjIyMyAxNHpNMTMgN2ExIDEgMCAxIDAtMiAwem0tMSA1aC0xYTEgMSAwIDAgMCAuMjkzLjcwN3ptMi4yOTMgMy43MDdhMSAxIDAgMSAwIDEuNDE0LTEuNDE1TDE1IDE1ek0yLjI0OCA5Ljc3OGExIDEgMCAxIDAgMS45NS40NDNMMy4yMjMgMTB6bTIuMTA2LS4xNGExIDEgMCAxIDAtMS45MS0uNTlsLjk1NS4yOTV6TTQuNjY4IDUuMmExIDEgMCAxIDAgMS40NjYgMS4zNkw1LjQgNS44OHptMS44OTMuOTMzQTEgMSAwIDAgMCA1LjIgNC42NjdsLjY4LjczM3ptMi40ODgtMy42OWExIDEgMCAxIDAgLjU5IDEuOTFsLS4yOTYtLjk1NXptMS4xNzIgMS43NTVhMSAxIDAgMCAwLS40NDItMS45NWwuMjIxLjk3NXpNMjEuMDAxIDEyaC0xYTggOCAwIDAgMS04IDh2MmM1LjUyMiAwIDEwLTQuNDc3IDEwLTEwem0tNy04Ljc3N2wtLjIyMi45NzVBOCA4IDAgMCAxIDIwIDEyaDJjMC00Ljc2LTMuMzI1LTguNzQyLTcuNzc5LTkuNzUzek0xMiAyMXYtMWE4IDggMCAwIDEtNy44MDMtNi4yMjJMMy4yMjMgMTRsLS45NzUuMjJDMy4yNTggMTguNjc1IDcuMjQgMjIgMTIgMjJ6bTAtMTRoLTF2NWgyVjd6bTAgNWwtLjcwOC43MDdsMyAzTDE1IDE1bC43MDctLjcwN2wtMy0zem0tOC43NzgtMmwuOTc1LjIycS4wNjgtLjI5NC4xNTYtLjU4MkwzLjQgOS4zNDNsLS45NTYtLjI5NXEtLjExMS4zNi0uMTk1Ljczek01LjQgNS44OGwuNzMzLjY4cS4yMDYtLjIyMS40MjctLjQyN0w1Ljg4IDUuNGwtLjY4LS43MzNxLS4yNzcuMjU3LS41MzMuNTMzem0zLjk0Mi0yLjQ4MmwuMjk1Ljk1NnEuMjg4LS4wOS41ODMtLjE1NkwxMCAzLjIyM2wtLjIyMi0uOTc2YTEwIDEwIDAgMCAwLS43My4xOTZ6Ii8+PC9zdmc+"></button><span class="secs-text">Χρόνος κλεισίματος<span class="fs-msg">Για τα παράθυρα πληροφοριών</span></span><span id="secs-val"></span></div>
+          <div id="secs-row" onclick="editModalReadSecs()"><button type="button" id="read-secs-btn" aria-label="Αλλαγή χρόνου αυτόματου κλεισίματος"><img id="read-secs-img" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNGRkMxMDciIGQ9Ik0xNC4yMjEgMi4yNDdhMSAxIDAgMCAwLS40NDIgMS45NUwxNCAzLjIyNHpNNC4xOTggMTMuNzc4YTEgMSAwIDAgMC0xLjk1LjQ0M0wzLjIyMyAxNHpNMTMgN2ExIDEgMCAxIDAtMiAwem0tMSA1aC0xYTEgMSAwIDAgMCAuMjkzLjcwN3ptMi4yOTMgMy43MDdhMSAxIDAgMSAwIDEuNDE0LTEuNDE1TDE1IDE1ek0yLjI0OCA5Ljc3OGExIDEgMCAxIDAgMS45NS40NDNMMy4yMjMgMTB6bTIuMTA2LS4xNGExIDEgMCAxIDAtMS45MS0uNTlsLjk1NS4yOTV6TTQuNjY4IDUuMmExIDEgMCAxIDAgMS40NjYgMS4zNkw1LjQgNS44OHptMS44OTMuOTMzQTEgMSAwIDAgMCA1LjIgNC42NjdsLjY4LjczM3ptMi40ODgtMy42OWExIDEgMCAxIDAgLjU5IDEuOTFsLS4yOTYtLjk1NXptMS4xNzIgMS43NTVhMSAxIDAgMCAwLS40NDItMS45NWwuMjIxLjk3NXpNMjEuMDAxIDEyaC0xYTggOCAwIDAgMS04IDh2MmM1LjUyMiAwIDEwLTQuNDc3IDEwLTEwem0tNy04Ljc3N2wtLjIyMi45NzVBOCA4IDAgMCAxIDIwIDEyaDJjMC00Ljc2LTMuMzI1LTguNzQyLTcuNzc5LTkuNzUzek0xMiAyMXYtMWE4IDggMCAwIDEtNy44MDMtNi4yMjJMMy4yMjMgMTRsLS45NzUuMjJDMy4yNTggMTguNjc1IDcuMjQgMjIgMTIgMjJ6bTAtMTRoLTF2NWgyVjd6bTAgNWwtLjcwOC43MDdsMyAzTDE1IDE1bC43MDctLjcwN2wtMy0zem0tOC43NzgtMmwuOTc1LjIycS4wNjgtLjI5NC4xNTYtLjU4MkwzLjQgOS4zNDNsLS45NTYtLjI5NXEtLjExMS4zNi0uMTk1Ljczek01LjQgNS44OGwuNzMzLjY4cS4yMDYtLjIyMS40MjctLjQyN0w1Ljg4IDUuNGwtLjY4LS43MzNxLS4yNzcuMjU3LS41MzMuNTMzem0zLjk0Mi0yLjQ4MmwuMjk1Ljk1NnEuMjg4LS4wOS41ODMtLjE1NkwxMCAzLjIyM2wtLjIyMi0uOTc2YTEwIDEwIDAgMCAwLS43My4xOTZ6Ii8+PC9zdmc+"></button><span class="secs-text">Χρόνος κλεισίματος<span class="fs-msg">Για τα παράθυρα πληροφοριών</span><span class="fs-msg">Το παράθυρο των φιρφιριών κλείνει πάντα στον μισό χρόνο: <b id="fir-secs-val"></b></span></span><span id="secs-val"></span></div>
         </div>
       </details>
       <details class="set-sec" id="set-sec-voicewin" open>
@@ -1651,7 +1659,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 				<p><span style="color:#C62828">♦</span> Στο διπλό κουμπί των στατιστικών, δεξιά από το εικονίδιο των στατιστικών, υπάρχει το κουμπί με τον πίνακα (πλέγμα): δείχνει για κάθε παίκτη τις αγορές που δήλωσε, ανάλογα με τις μπάζες (6 έως 10). Ο αριθμός αριστερά από τις στήλες των μπαζών είναι το σύνολο των αγορών του παίκτη (μετράνε και όσες μπήκε μέσα)· ακόμα πιο αριστερά φαίνεται το ποσοστό των αγορών του (με ένα δεκαδικό), δηλαδή το πόσες από όλες τις αγορές των παικτών έκανε εκείνος. Κάτω από κάθε αριθμό μπάζες υπάρχουν πέντε νοητές στήλες, με τη σειρά μπαστούνια, σπαθιά, καρά, κούπες, άχροα (κίτρινος κύκλος). Κάθε συμβόλαιο εμφανίζεται ως εικονίδιο του χρώματός του· αν ξαναδηλωθεί το ίδιο, μπαίνει δεύτερο εικονίδιο από κάτω. Όταν ο τζογαδόρος μπήκε μέσα, το εικονίδιο έχει μια κόκκινη λοξή γραμμή. Για τη Μιζέρια και την Ανοιχτή Μιζέρια εμφανίζεται ένα πράσινο χαρούμενο πρόσωπο για κάθε φορά που την έβγαλε και ένα κόκκινο λυπημένο για κάθε φορά που μπήκε μέσα, το ένα κάτω από το άλλο. Για τα Φιρφίρια εμφανίζονται οι μονάδες που έγραψε ο παίκτης σε γύρο Φιρφίρια, αυτές που ανέβασε όταν μπήκε μέσα ως τζογαδόρος, αυτές που έσβησε ως τζογαδόρος (όσα φιρφίρια κι αν ανήκαν σε άλλους), και το τελικό αλγεβρικό άθροισμα (Έγραψε + Ανέβασε − Έσβησε): θετικό = παθητικό (κόκκινο), αρνητικό = ενεργητικό (πράσινο). Ο πίνακας μετράει πάντα όλους τους γύρους (δεν επηρεάζεται από το φίλτρο) και ενημερώνεται αυτόματα, π.χ. μετά από αναίρεση.</p>
 				<p><span style="color:#C62828">♦</span> Δεξιά από το διπλό κουμπί των στατιστικών υπάρχει ένα δεύτερο διπλό κουμπί με τρία ανθρωπάκια: ανοίγει το ραβδόγραμμα «Αναμονή για αγορά». Ο οριζόντιος άξονας έχει τους γύρους με τη σειρά και σε κάθε γύρο υπάρχει μια λεπτή ράβδος για κάθε παίκτη, με το χρώμα του και με τη σειρά των παικτών. Το ύψος της ράβδου δείχνει πόσοι γύροι πέρασαν από την τελευταία αγορά του παίκτη· στον γύρο που αγόρασε το ύψος είναι 0 και σημειώνεται με μια τελεία στη βάση. Όποιος δεν έχει αγοράσει ακόμα μετράει από την αρχή του παιχνιδιού. Αγορά μετράει και η Μιζέρια ή η Ανοιχτή Μιζέρια (και όταν μπει μέσα)· στα Φιρφίρια δεν αγοράζει κανείς, οπότε όλες οι ράβδοι ανεβαίνουν κατά ένα. Ο αριθμός του γύρου που ήταν Φιρφίρια εμφανίζεται μέσα σε κίτρινο κύκλο. Μετράνε όλοι οι γύροι, και εκείνοι που ο παίκτης ήταν τεμπέλης. Πάνω από το γράφημα φαίνεται για κάθε παίκτη πόσους γύρους περιμένει τώρα και ποιο ήταν το μεγαλύτερο διάστημα αναμονής του. Με την οριζόντια μπάρα κύλισης βλέπεις τους γύρους που δεν χωράνε στην οθόνη (το γράφημα ανοίγει στους τελευταίους γύρους). Με Μόνιμο Τεμπέλη εμφανίζονται μόνο οι τρεις παίκτες που παίζουν. Το γράφημα μετράει πάντα όλους τους γύρους (δεν επηρεάζεται από το φίλτρο), ενημερώνεται αυτόματα και δεν περιλαμβάνεται στο PDF των στατιστικών.</p>
 				<p><span style="color:#C62828">♦</span> Στην κορυφή των Ρυθμίσεων (γρανάζι) υπάρχουν το εικονίδιο πλήρους οθόνης, το κουμπί μεγάφωνο και το κουμπί ηχείο. Το κουμπί μεγάφωνο ενεργοποιεί και απενεργοποιεί την φωνητική ανακοίνωση του τεμπέλη ή στην περίπτωση τριών μόνο παικτών το όνομα αυτού που έχει σειρά να μοιράσει. Το κουμπί ηχείο ενεργοποιεί και απενεργοποιεί την φωνητική ανακοίνωση για τα φιρφίρια.</p>
-				<p><span style="color:#C62828">♦</span> Πάνω από τη φράση «Επίλεξε τζογαδόρο ή Φιρφίρια:» υπάρχει μία γραμμή με το εικονίδιο πλήρους οθόνης, τα δύο εικονίδια ζουμ, το γρανάζι, το μικρόφωνο των φωνητικών εντολών, το ραδιόφωνο και, δεξιά, τον κύκλο με τον αριθμό του γύρου. Το γρανάζι <svg style="height:1.15em;width:1.15em;vertical-align:-.22em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="52.5 52.5 919 919" fill="#1B5E20"><path d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></svg> ανοίγει τις <strong>Ρυθμίσεις</strong>. Στην ενότητα «Ήχοι για φιρφίρια» μπορείς να διαλέξεις άλλον ήχο για την ανακοίνωση των 9 και των 10 φιρφιριών. Με το ▶ ακούς κάθε ήχο. Κάθε στήλη (9 και 10) έχει το πολύ μία επιλογή, ένας ήχος μπαίνει μόνο σε έναν από τους δύο αριθμούς και με δεύτερο πάτημα η επιλογή αναιρείται. Με την επιλογή «Τυχαίος ήχος» παίζει κάθε φορά τυχαία ένας από τους ήχους της λίστας· αυτή η επιλογή μπορεί να μπει και στα 9 και στα 10. Με την «Αποθήκευση» η επιλογή κρατιέται στη συσκευή. Για να γυρίσεις στους προεπιλεγμένους ήχους πάτησε «Επαναφορά προεπιλογών» και μετά «Αποθήκευση». Οι ήχοι της λίστας χρειάζονται σύνδεση στο internet: χωρίς σύνδεση, ή αν ο ήχος δεν κατέβει εγκαίρως, ακούγεται ο προεπιλεγμένος. Στις ίδιες Ρυθμίσεις, στην ενότητα «Muttley», ο διακόπτης On/Off ορίζει αν θα εμφανίζεται ο Muttley με την εικόνα και το γέλιο του όταν ο τζογαδόρος μπαίνει μέσα. Στην ενότητα «Αυτόματο κλείσιμο παραθύρων» ορίζεις σε πόσα δευτερόλεπτα (1-99) κλείνουν μόνα τους τα παράθυρα πληροφοριών· και αυτή η αλλαγή κρατιέται με την «Αποθήκευση». Στην ενότητα «Περιθώριο χρόνου Φωνητικών εντολών» ορίζεις πόσα δευτερόλεπτα (5-99, προεπιλογή 20) περιμένει η εφαρμογή την επόμενη εντολή χωρίς «οκ»· κι αυτή η αλλαγή κρατιέται με την «Αποθήκευση».</p>
+				<p><span style="color:#C62828">♦</span> Πάνω από τη φράση «Επίλεξε τζογαδόρο ή Φιρφίρια:» υπάρχει μία γραμμή με το εικονίδιο πλήρους οθόνης, τα δύο εικονίδια ζουμ, το γρανάζι, το μικρόφωνο των φωνητικών εντολών, το ραδιόφωνο και, δεξιά, τον κύκλο με τον αριθμό του γύρου. Το γρανάζι <svg style="height:1.15em;width:1.15em;vertical-align:-.22em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="52.5 52.5 919 919" fill="#1B5E20"><path d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></svg> ανοίγει τις <strong>Ρυθμίσεις</strong>. Στην ενότητα «Ήχοι για φιρφίρια» μπορείς να διαλέξεις άλλον ήχο για την ανακοίνωση των 9 και των 10 φιρφιριών. Με το ▶ ακούς κάθε ήχο. Κάθε στήλη (9 και 10) έχει το πολύ μία επιλογή, ένας ήχος μπαίνει μόνο σε έναν από τους δύο αριθμούς και με δεύτερο πάτημα η επιλογή αναιρείται. Με την επιλογή «Τυχαίος ήχος» παίζει κάθε φορά τυχαία ένας από τους ήχους της λίστας· αυτή η επιλογή μπορεί να μπει και στα 9 και στα 10. Με την «Αποθήκευση» η επιλογή κρατιέται στη συσκευή. Για να γυρίσεις στους προεπιλεγμένους ήχους πάτησε «Επαναφορά προεπιλογών» και μετά «Αποθήκευση». Οι ήχοι της λίστας χρειάζονται σύνδεση στο internet: χωρίς σύνδεση, ή αν ο ήχος δεν κατέβει εγκαίρως, ακούγεται ο προεπιλεγμένος. Στις ίδιες Ρυθμίσεις, στην ενότητα «Muttley», ο διακόπτης On/Off ορίζει αν θα εμφανίζεται ο Muttley με την εικόνα και το γέλιο του όταν ο τζογαδόρος μπαίνει μέσα. Στην ενότητα «Αυτόματο κλείσιμο παραθύρων» ορίζεις σε πόσα δευτερόλεπτα (1-99) κλείνουν μόνα τους τα παράθυρα πληροφοριών. Το παράθυρο που εμφανίζεται στην καταγραφή των φιρφιριών κλείνει πάντα στον μισό χρόνο (στους μονούς αριθμούς στρογγυλεύεται προς τα πάνω)· και αυτή η αλλαγή κρατιέται με την «Αποθήκευση». Στην ενότητα «Περιθώριο χρόνου Φωνητικών εντολών» ορίζεις πόσα δευτερόλεπτα (5-99, προεπιλογή 20) περιμένει η εφαρμογή την επόμενη εντολή χωρίς «οκ»· κι αυτή η αλλαγή κρατιέται με την «Αποθήκευση».</p>
 				<p><span style="color:#C62828">♦</span> Στην περίπτωση των τριών παικτών, στο «αυτοκόλλητο» του παίκτη που μοιράζει, κάτω από το όνομά του, εμφανίζεται η ένδειξη «ΜΟΙΡΑΖΕΙ» και το πλαίσιό του αναβοσβήνει με χρυσό φως.</p>
 				<p><span style="color:#C62828">♦</span> Στην περίπτωση τριών παικτών (μόνιμος τεμπέλης) ο τεμπέλης μπαίνει πάντα στη θέση 4. Πατώντας το εικονίδιο 7<span style="color:#C62828">♦</span> που αναβοσβήνει πάνω από την επιλογή «Πλήθος παικτών» επιλέγεις ποιος έχει το 7<span style="color:#C62828">♦</span> και παίζει πρώτος. Εικονικά θεωρείται ότι μοίρασε ο προηγούμενος παίκτης.</p>
 				<p><span style="color:#C62828">♦</span> Με το εικονίδιο πλήρους οθόνης (στη γραμμή πάνω από την «Επίλεξε τζογαδόρο ή Φιρφίρια:» ή στην κορυφή των Ρυθμίσεων) γίνεται πλήρης οθόνη. Όσο η οθόνη είναι πλήρης, το εικονίδιο γίνεται εικονίδιο επαναφοράς και με πάτημα η οθόνη επανέρχεται (όπως και με το πλήκτρο Esc ή τη χειρονομία της συσκευής). Με την επιλογή «Στην πλήρη οθόνη να κρύβεται και η γραμμή τίτλου», στις Ρυθμίσεις, ορίζεις αν θα κρύβεται και η γραμμή του τίτλου. Αρχικά δεν κρύβεται. Η επιλογή ισχύει αμέσως και κρατιέται στη συσκευή.</p>
@@ -2212,10 +2220,14 @@ function editVoiceSecs() {
 }
 
 let secsDraft = null;   // η τιμή που φαίνεται στις Ρυθμίσεις πριν πατηθεί «Αποθήκευση»
+// Το παράθυρο της καταγραφής φιρφιριών κλείνει ΠΑΝΤΑ στον μισό χρόνο των άλλων παραθύρων (στους μονούς: προς τα πάνω)
+function firReadSecs(v) { return Math.max(1, Math.ceil(v / 2)); }
 function renderModalReadSecs() {
   let v = secsDraft === null ? MODAL_READ_SECS : secsDraft;
   let el = document.getElementById('secs-val');
   if (el) el.textContent = v + '″';
+  let half = document.getElementById('fir-secs-val');
+  if (half) half.textContent = firReadSecs(v) + '″';
 }
 
 // Παράθυρο εισαγωγής αριθμού μέσα στην εφαρμογή.
@@ -2257,8 +2269,11 @@ function editModalReadSecs() {
 
 // Συμπαγής διάταξη παραθύρου (εικονίδιο ✓/✗ + κουμπί + ρολόι στην ίδια γραμμή): απενεργοποίηση / καθάρισμα
 function modalCompactOff() {
-  document.getElementById('modal-overlay').classList.remove('result', 'info', 'confirm-info');
+  document.getElementById('modal-overlay').classList.remove('result', 'info', 'confirm-info', 'fir-record');
   document.getElementById('modal-msg').style.fontSize = '';
+  document.getElementById('modal-msg').style.paddingRight = '';
+  let fp = document.getElementById('modal-fir');
+  if (fp) fp.remove();
   let box = document.querySelector('#modal-overlay .modal');
   if (box) box.classList.remove('compact-ok');
   let ic = document.getElementById('modal-icon');
@@ -2332,6 +2347,7 @@ function startModalReadClock() {
   // Χρώμα ρολογιού = φόντο του κουμπιού "Το διάβασα"
   let clr = getComputedStyle(okBtn).backgroundColor || '#C62828';
   let compact = box.classList.contains('compact-ok');
+  let total = overlay.classList.contains('fir-record') ? firReadSecs(MODAL_READ_SECS) : MODAL_READ_SECS;
   let host = document.getElementById('modal-btns');
   host.classList.add('has-clock');
   let size = compact ? 32 : 40;
@@ -2341,7 +2357,7 @@ function startModalReadClock() {
   div.innerHTML = `<svg viewBox="0 0 44 44" width="100%" height="100%">
     <circle cx="22" cy="22" r="21" fill="${clr}" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
     <line id="mrc-hand" x1="22" y1="10" x2="22" y2="3.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-    <text id="mrc-num" x="22" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${MODAL_READ_SECS}</text>
+    <text id="mrc-num" x="22" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${total}</text>
   </svg>`;
   host.appendChild(div);
   let pause = document.createElement('button');   // δεξιά από το ρολόι: παγώνει / ξαναξεκινά τον χρόνο κλεισίματος
@@ -2358,14 +2374,14 @@ function startModalReadClock() {
   };
   setPaused(false);
   host.appendChild(pause);
-  let remaining = MODAL_READ_SECS;
+  let remaining = total;
   let tick = () => {
     remaining--;
     let num = document.getElementById('mrc-num');
     let hand = document.getElementById('mrc-hand');
     if (num) num.textContent = remaining;
     if (hand) {
-      let angle = ((MODAL_READ_SECS - remaining) / MODAL_READ_SECS) * 360;
+      let angle = ((total - remaining) / total) * 360;
       hand.setAttribute('transform', `rotate(${angle} 22 22)`);
     }
     if (remaining <= 0) {
@@ -2467,9 +2483,51 @@ function modalFitIcon() {
   while (over() && w > MODAL_MIN_ICON) { w = Math.max(MODAL_MIN_ICON, w - 2); img.style.width = w + 'px'; }
   if (over()) img.style.width = '';
 }
+// Παράθυρο καταγραφής φιρφιριών: πάνω δεξιά «Ενεργά φιρφίρια» και από κάτω τα φιρφίρια κάθε παίκτη, με τα ίδια πλαίσια
+// των ραβδογραμμάτων (χωρίς το περιοδικό ζουμ· εδώ είναι μόνιμα λίγο μεγαλύτερα)
+function modalFirPanel() {
+  let ov = document.getElementById('modal-overlay');
+  ov.classList.add('fir-record');   // από αυτό καταλαβαίνει και το ρολόι ότι ο χρόνος είναι ο μισός
+  let total = Object.values(firfiria).reduce((a, b) => a + b, 0);
+  let state = total > 0 ? 'active' : 'none';
+  let colors = ['#191970','#E65100','#8B5A3C','#00838F'];
+  let panel = document.createElement('div');
+  panel.id = 'modal-fir';
+  panel.innerHTML = `<div class="fir-ac ${state}"><span>${total > 0 ? `Ενεργά φιρφίρια: ${getActiveFirfiria()}/${total}` : 'Χωρίς Φιρφίρια'}</span></div>`
+    + `<div class="mf-grid"><div class="fir-box ${state}" style="grid-area:1 / 2 / span ${players.length}">`
+    + players.map(p => `<div class="fir-n${firfiria[p] > 0 ? '' : ' zero'}">${firfiria[p] || 0}</div>`).join('') + '</div></div>';
+  let grid = panel.querySelector('.mf-grid');
+  players.forEach((p, i) => {
+    let nm = document.createElement('span');
+    nm.className = 'mf-nm';
+    nm.style.gridArea = (i + 1) + ' / 1';
+    nm.style.background = colors[i];
+    nm.textContent = p;
+    if (state === 'none') nm.style.visibility = 'hidden';   // όπως στις μπάρες: χωρίς φιρφίρια δεν φαίνεται ο πίνακας
+    grid.appendChild(nm);
+  });
+  ov.appendChild(panel);
+  modalFirFit();
+}
+// Το κείμενο του παραθύρου δεν περνάει ποτέ κάτω από τα πλαίσια: όπου θα έπεφταν πάνω του, στενεύει από δεξιά
+function modalFirFit() {
+  let panel = document.getElementById('modal-fir');
+  if (!panel) return;
+  let msg = document.getElementById('modal-msg');
+  msg.style.paddingRight = '';
+  for (let pass = 0; pass < 3; pass++) {
+    modalFitLines();
+    modalFitIcon();
+    let p = panel.getBoundingClientRect(), m = msg.getBoundingClientRect();
+    if (!(m.top < p.bottom + 6 && m.right > p.left - 8)) break;
+    let need = Math.ceil(m.right - (p.left - 10));
+    if (need <= (parseFloat(msg.style.paddingRight) || 0)) break;
+    msg.style.paddingRight = need + 'px';
+  }
+}
 window.addEventListener('resize', () => {
   let ov = document.getElementById('modal-overlay');
-  if (ov && ov.classList.contains('open') && ov.classList.contains('info')) { modalFitLines(); modalFitIcon(); }
+  if (ov && ov.classList.contains('open') && ov.classList.contains('info')) { modalFitLines(); modalFitIcon(); modalFirFit(); }
 });
 // Γλύψιμο (κεντραρισμένες γραμμές του checkGlyfsima): στοιχίζονται αριστερά, με bullet. Το σεντούκι δείχνει ποιον αφορά:
 // «Έγλυψε» = κερδισμένος αυτός που γλύφει (πράσινο), η μεταβολή κάσας του άλλου = χαμένος εκείνος που του κατέβηκε (κόκκινο).
@@ -6166,6 +6224,7 @@ function calculateRound() {
     let allThreeFir = players.filter(p => p !== players[currentTembelisIdx]);
     allThreeFir.forEach(p => { if (gameStats.playerStats[p] && changes[p] && changes[p].firfiria > 0) gameStats.playerStats[p].firfiria_total += changes[p].firfiria; });
     showModal('Φιρφίρια', msg || 'Κανείς δεν έκανε πάνω από 3 μπάζες.');
+    modalFirPanel();
     roundDescParts.push('Φιρφίρια::' + (msg || 'Κανείς δεν έκανε πάνω από 3 μπάζες.'));
 
   } else if (ct === 'mizeria' || ct === 'anoichti') {
