@@ -365,6 +365,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .round-ring { --ring: #fff; position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 79px; height: 34px; margin-left: 10px; color: var(--ring); }
   .round-ring svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
   .round-ring #round-badge { position: relative; top: .13em; left: .08em; font-family: 'ShantellNum', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 20px; font-weight: 400; line-height: 1; }
+  .detail-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 79px; height: 34px; color: #fff; vertical-align: middle; }
+  .detail-ring svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  .detail-ring span { position: relative; top: .13em; left: .08em; font-family: 'ShantellNum', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 20px; font-weight: 400; line-height: 1; }
   .round-badge {
     background: var(--purple);
     color: white;
@@ -767,6 +770,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     padding-left: 1.1em;
     text-indent: -1.1em;
   }
+  /* γραμμές με bullet: όλα σε κουτί ίδιου πλάτους, ώστε τα κείμενα να ξεκινούν στην ίδια κατακόρυφο */
+  .modal-line.has-bi { padding-left: 1.5em; text-indent: -1.5em; }
+  .modal-line.has-bi.sub { padding-left: 3em; }
+  .mb-ico { display: inline-block; width: 1.5em; text-indent: 0; text-align: left; }
+  .mb-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: #fff; line-height: 1; vertical-align: -.1em; }
+  .mb-ico svg { width: .9em; height: .9em; display: block; }
 
   /* END SCREEN */
   #end-screen {
@@ -2245,7 +2254,54 @@ function startModalReadClock() {
   }, 1000);
 }
 
+// Bullets των παραθύρων πληροφοριών (New_icons: worry, treasure-chest, wealth). Μπαίνουν την ώρα της εμφάνισης,
+// ώστε να ισχύουν και στο «Πάτησε για τις λεπτομέρειες του γύρου», ακόμα και σε παλιά αποθηκευμένα παιχνίδια.
+const MB_ICONS = {
+  worry: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="m16 15.6l-.27-.2c-.718-.533-1.563-.533-2.28 0l-.27.2c-.718.533-1.564.533-2.282 0l-.27-.2c-.717-.533-1.563-.533-2.28 0L8 15.658m7.625-7.271v.53m-7.25-.53v.53m.375-.167c0-.414-.168-.75-.375-.75S8 8.336 8 8.75s.168.75.375.75s.375-.336.375-.75m7.25 0c0-.414-.168-.75-.375-.75s-.375.336-.375.75s.168.75.375.75s.375-.336.375-.75"/></g></svg>',
+  chest: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256"><path fill="currentColor" d="M184 40H72a56.06 56.06 0 0 0-56 56v96a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V96a56.06 56.06 0 0 0-56-56m40 56v8h-32V56.8A40.07 40.07 0 0 1 224 96m-88 40h-16v-32h16Zm-24 16h32a8 8 0 0 0 8-8v-24h24v72H80v-72h24v24a8 8 0 0 0 8 8m40-48v-8a8 8 0 0 0-8-8h-32a8 8 0 0 0-8 8v8H80V56h96v48ZM64 56.8V104H32v-8a40.07 40.07 0 0 1 32-39.2M32 120h32v72H32Zm192 72h-32v-72h32z"/></svg>',
+  wealth: '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><g fill="none"><path d="M7.75 3.5h8.5v1.75a4.25 4.25 0 0 1-8.5 0z"/><path stroke="currentColor" stroke-linecap="square" stroke-width="2" d="M12 9.5a8 8 0 0 0-8 8v.5a3 3 0 0 0 3 3h6M12 9.5a8 8 0 0 1 7.002 4.128M12 9.5a4.25 4.25 0 0 1-4.25-4.25V3.5h8.5v1.75A4.25 4.25 0 0 1 12 9.5Zm5 7.5h5m-5 4h5"/></g></svg>'
+};
+// Το worry με διαγώνια διαγράμμιση (φιρφίρια που αφαιρέθηκαν)· η φαρδιά λευκή γραμμή ξεχωρίζει τη διαγράμμιση από το προσωπάκι
+MB_ICONS.worryoff = MB_ICONS.worry.replace('</svg>', '<path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+// Κάθε bullet μπαίνει σε λευκό κύκλο· γι' αυτό η «χωρίς μεταβολή» κάσα σχεδιάζεται σκούρα (λευκό πάνω σε λευκό δεν θα φαινόταν)
+const MB_GREEN = '#2E7D32', MB_RED = '#C62828', MB_NEUTRAL = '#112240';
+function modalBulletRow(kind, color, body, sub) {
+  // χωρίς εικονίδιο: μένει κενή η θέση του, ώστε όλα τα κείμενα να ξεκινούν στην ίδια κατακόρυφο
+  let mark = kind ? `<span class="mb-ico mb-${kind}"><span class="mb-dot" style="color:${color}">${MB_ICONS[kind]}</span></span>` : '<span class="mb-ico"></span>';
+  return `<span class="modal-line has-bi${sub ? ' sub' : ''}">${mark}${body}</span>`;
+}
+// Γλύψιμο (κεντραρισμένες γραμμές του checkGlyfsima): στοιχίζονται αριστερά, με bullet. Το σεντούκι δείχνει ποιον αφορά:
+// «έγλυψε» = κερδισμένος αυτός που γλύφει (πράσινο), «Η κάσα του παίκτη … γίνεται» = χαμένος εκείνος που του κατέβηκε (κόκκινο).
+function modalGlyfsimaLine(line, raw) {
+  let t = raw.replace(/<\/?(center|surplus)>/g, '').trim(), kind, color;
+  if (/^Ο παίκτης .+ έγλυψε \d+ κάσα/.test(t)) { kind = 'chest'; color = MB_GREEN; }
+  else if (/^Η κάσα του παίκτη .+ γίνεται \d+/.test(t)) { kind = 'chest'; color = MB_RED; }
+  else if (/^Ο παίκτης .+ κέρδισε \d+ καπίκια/.test(t)) { kind = 'wealth'; color = MB_GREEN; }
+  else if (/^Το πλεόνασμα \d+ από τις κάσες/.test(t)) { kind = 'chest'; color = MB_NEUTRAL; }
+  else return '';
+  return modalBulletRow(kind, color, line.replace('<span class="center-text">', '').replace(/<\/span>\s*$/, ''));
+}
+function modalBulletLine(line, raw, diaColor) {
+  let m = raw.trim().match(/^([♦•])\s*(.*)$/);
+  if (!m) return `<span class="modal-line">${line}</span>`;
+  let sub = m[1] === '•', t = m[2], kind = '', color = diaColor;
+  if (/Μπήκε μέσα/.test(t)) { kind = 'wealth'; color = MB_RED; }   // αμυνόμενος μέσα (του τζογαδόρου η γραμμή είναι τίτλος, χωρίς bullet)
+  else if (/Εισπρ|Εισέπρ|Πληρώνεται/.test(t)) { kind = 'wealth'; color = MB_GREEN; }
+  else if (/Πληρώνει|Πλήρωσε|πληρώνει/.test(t)) { kind = 'wealth'; color = MB_RED; }
+  else if (/^Η [κΚ]άσα/.test(t)) {
+    kind = 'chest';
+    let d = t.match(/κατά:\s*([+\-−])\s*(\d+)/);
+    color = (!d || +d[2] === 0) ? MB_NEUTRAL : d[1] === '+' ? MB_RED : MB_GREEN;
+  }
+  else if (/Αφαιρέθηκαν \d+ φιρφίρια/.test(t)) kind = 'worryoff';
+  else if (/φιρφίρια/i.test(t)) kind = 'worry';
+  // Το «♦» / «•» στην αρχή των μηνυμάτων είναι μόνο σημάδι «γραμμή με εσοχή» (υπάρχει και στα αποθηκευμένα παιχνίδια)· δεν εμφανίζεται ποτέ
+  let body = line.replace(/^\s*(<span style="color:[^"]*">♦<\/span>|♦|•)\s*/, '');
+  return modalBulletRow(kind, color, body, sub);
+}
 function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
+  // Μετά το γλύψιμο ακολουθούν οι γραμμές των φιρφιριών χωρίς αλλαγή γραμμής: χωρίζονται εδώ (ισχύει και για αποθηκευμένα παιχνίδια)
+  msg = String(msg).replace(/<\/center>(?=[^\n])/g, '</center>\n');
   modalCompactOff();
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-ok-btn').textContent = 'Το διάβασα';
@@ -2287,10 +2343,12 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
     });
   }
   // Τυλίγω κάθε γραμμή σε span με hanging indent
-  msgHtml = msgHtml.split('\n').map(line => {
+  let rawLines = msg.replace(/<tongue>/g, '').split('\n');
+  msgHtml = msgHtml.split('\n').map((line, i) => {
     if (!line.trim()) return '';
-    if (line.includes('blink-text') || line.includes('center-text')) return line;
-    return `<span class="modal-line">${line}</span>`;
+    if (line.includes('center-text')) return modalGlyfsimaLine(line, rawLines[i] || '') || line;
+    if (line.includes('blink-text')) return line;
+    return modalBulletLine(line, rawLines[i] || '', _bulletColor);
   }).filter(Boolean).join('');
   document.getElementById('modal-msg').innerHTML = msgHtml;
   // Εικόνα ΠΑΝΩ από msg
@@ -2400,7 +2458,7 @@ function showConfirm(title, msg, cbYes) {
   let msgHtml = msg
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/(<b>|<\/b>)/g, m => m === '<b>' ? '<b>' : '</b>')  // restore bold
-    .replace(/♦/g,'<span style="color:#C62828">♦</span>');
+    .replace(/♦\s*/g,'');
   // Επαναφέρω <b> tags
   msgHtml = msgHtml.replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
   msgHtml = msgHtml.replace(/&lt;blink&gt;/g,'<span class="blink-text">').replace(/&lt;\/blink&gt;/g,'</span>');
@@ -6388,9 +6446,14 @@ function showRoundDescription(td) {
   let desc = tr.getAttribute('data-desc');
   let dtitle = tr.getAttribute('data-dtitle') || '';
   let roundNum = td.textContent.trim();
-  // Ο αριθμός γύρου φαίνεται ως μωβ «κονκάρδα» (ίδια με της βασικής οθόνης), στη θέση του τίτλου
+  // Ο αριθμός γύρου μέσα στον χειρόγραφο κύκλο της βασικής οθόνης, στη θέση του τίτλου
   const setBadgeTitle = () => {
-    document.getElementById('modal-title').innerHTML = `<span class="round-badge" style="display:inline-flex;align-items:center;gap:4px;padding:4px 8px"><span>Γύρος</span><span style="min-width:1.5em;text-align:center">${roundNum}</span></span>`;
+    let ring = document.createElement('span'), num = document.createElement('span');
+    ring.className = 'detail-ring'; ring.title = 'Γύρος ' + roundNum; ring.setAttribute('aria-label', 'Γύρος ' + roundNum);
+    let src = document.querySelector('.round-ring svg');
+    if (src) ring.appendChild(src.cloneNode(true));
+    num.textContent = roundNum; ring.appendChild(num);
+    document.getElementById('modal-title').replaceChildren(ring);
   };
   if (!desc) { showModal(`Γύρος: ${roundNum}`, 'Δεν υπάρχουν αποθηκευμένες λεπτομέρειες για αυτόν τον γύρο.'); setBadgeTitle(); return; }
   showModal(`Γύρος: ${roundNum}`, desc, null, null, false, dtitle);
