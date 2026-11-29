@@ -40,7 +40,7 @@
   "browserRequirements": "Requires JavaScript. Chrome ή Edge για φωνητικές εντολές.",
   "screenshot": "https://manoliar.github.io/prefa/prefa-screenshot.jpg",
   "image": "https://manoliar.github.io/prefa/prefa-og-v3.jpg",
-  "softwareVersion": "2026.11.29.02",
+  "softwareVersion": "2026.11.30",
   "author": {"@type": "Person", "name": "manoliar"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
@@ -551,11 +551,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .btn-row .btn { padding-top: 5px; padding-bottom: 5px; }   /* −10% ύψος της σειράς κουμπιών (μαζί με τα εικονίδια) */
   /* Πέντε στοιχεία στη σειρά: βάσεις πλάτους ανάλογες με το περιεχόμενο (η «Καταγραφή» θέλει εικονίδιο + λέξη), ώστε σε landscape να μένουν όλα σε μία γραμμή
      και σε στενή οθόνη η σειρά να σπάει σε 2 γραμμές αντί να κόβονται τα κείμενα */
-  #btn-katag { flex: 1.2 1 140px; position: relative; }
-  /* Ροζ δακτύλιος χρόνου των φωνητικών εντολών, αριστερά από την «Καταγραφή» */
-  .vk-ring { position: absolute; pointer-events: none; overflow: visible; }
-  .vk-ring .vk-back { fill: rgba(0,0,0,.45); }
-  .vk-ring .vk-arc { fill: none; stroke: #FF4081; stroke-width: 15; stroke-linecap: round; }
+  #btn-katag { flex: 1.2 1 140px; }
   #btn-undo { flex: 1.1 1 123px; }
   #btn-end { flex: 1 1 91px; }
   .btn-row .btn-split { flex: 1 1 84px; }
@@ -755,6 +751,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .modal.compact-ok #modal-cancel-btn { width: auto; padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
   .modal-overlay.confirm-info .modal.compact-ok > #modal-btns { gap: 16px !important; }
   .modal-overlay.result .blink-text { text-align: left; }
+  /* λεπτός ροζ δακτύλιος του περιθωρίου των φωνητικών εντολών, αριστερά από το «Το διάβασα» */
+  #voice-ok-ring { flex: 0 0 auto; width: 22px; height: 22px; pointer-events: none; }
   /* ρολόι αυτόματου κλεισίματος + κουμπί παγώματος του χρόνου, στη σειρά του «Το διάβασα» */
   #modal-btns.has-clock { flex-wrap: nowrap !important; align-items: center; gap: 8px !important; }   /* !important: το #modal-btns έχει inline style */
   #modal-btns.has-clock #modal-ok-btn { flex: 1 1 auto; }
@@ -1363,12 +1361,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   #fs-hide-cb { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #2E7D32; }
   /* Ρυθμίσεις: χρόνος αυτόματου κλεισίματος (το παράθυρο εισαγωγής αριθμού βγαίνει πάνω από τις Ρυθμίσεις) */
   .modal-overlay.np-top { z-index: 120; }
-  #secs-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px 0; cursor: pointer; }
-  #secs-row #read-secs-btn { flex-shrink: 0; background: linear-gradient(180deg, #2f5285 0%, #0D1B2A 100%); border: none; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
-  #secs-row #read-secs-img { height: 30px; width: 30px; }
+  #secs-row, #vsecs-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px 0; cursor: pointer; }
+  #secs-row #read-secs-btn, #vsecs-row #vsecs-btn { flex-shrink: 0; background: linear-gradient(180deg, #2f5285 0%, #0D1B2A 100%); border: none; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+  #secs-row #read-secs-img, #vsecs-row #vsecs-img { height: 30px; width: 30px; object-fit: contain; }
   .secs-text { flex: 1; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
   .secs-text .fs-msg { display: block; margin: 2px 0 0; }
-  #secs-val { font-size: 1.15rem; font-weight: 800; color: #1B5E20; border: 1.5px solid #1B5E20; border-radius: 8px; padding: 4px 12px; background: #fff; }
+  #secs-val, #vsecs-val { font-size: 1.15rem; font-weight: 800; color: #1B5E20; border: 1.5px solid #1B5E20; border-radius: 8px; padding: 4px 12px; background: #fff; }
 </style>
 </head>
 <body>
@@ -1382,7 +1380,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:8px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0zIDEyVjYuNzVsNi0xLjMydjYuNDh6bTE3LTl2OC43NWwtMTAgLjE1VjUuMjF6TTMgMTNsNiAuMDl2Ni44MWwtNi0xLjE1em0xNyAuMjVWMjJsLTEwLTEuOTFWMTMuMXoiLz48L3N2Zz4=" alt="Windows" style="height:26px;width:26px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMzRERDODQiIGQ9Ik0xOC40NCA1LjU1OXEtMS4wMTUgMS43NDgtMi4wMjggMy40OThxLS4wNTUtLjAyMy0uMTExLS4wNDNhMTIuMSAxMi4xIDAgMCAwLTguNjguMDMzQzcuNTM3IDguODk3IDUuODY4IDYuMDI2IDUuNiA1LjU2YTEgMSAwIDAgMC0uMTQxLS4xOWExLjEwNCAxLjEwNCAwIDAgMC0xLjc2OCAxLjI5OGMxLjk0NyAzLjM3LS4wOTYtLjIxNiAxLjk0OCAzLjM2Yy4wMTcuMDMtLjQ5NS4yNjMtMS4zOTMgMS4wMTdDMi45IDEyLjE3Ni40NTIgMTQuNzcyIDAgMTguOTloMjRhMTEuNyAxMS43IDAgMCAwLS43NDYtMy4wNjhhMTIuMSAxMi4xIDAgMCAwLTIuNzQtNC4xODRhMTIgMTIgMCAwIDAtMi4xMzEtMS42ODdjLjY2LTEuMTIyIDEuMzEyLTIuMjU2IDEuOTY1LTMuMzg1YTEuMTEgMS4xMSAwIDAgMC0uMDA4LTEuMTJhMS4xIDEuMSAwIDAgMC0uODUyLS41MzJjLS41MjItLjA1NC0uOTM5LjMxMy0xLjA0OS41NDVtLS4wNCA4LjQ2Yy4zOTUuNTkzLjMyNCAxLjMzMS0uMTU2IDEuNjVjLS40OC4zMi0xLjE4OC4xLTEuNTgyLS40OTNzLS4zMjQtMS4zMy4xNTYtMS42NWMuNDczLS4zMTYgMS4xODItLjExIDEuNTgyLjQ5NG0tMTEuMTkzLS40OTJjLjQ4LjMyLjU1IDEuMDU4LjE1NiAxLjY1Yy0uMzk0LjU5My0xLjEwMy44MTUtMS41ODQuNDk1Yy0uNDgtLjMyLS41NS0xLjA1OC0uMTU2LTEuNjVjLjQtLjYwMyAxLjEwOS0uODExIDEuNTg0LS40OTUiLz48L3N2Zz4=" alt="Android" style="height:26px;width:26px">
-      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.11.29.02</span>
+      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.11.30</span>
     </div>
 
   </div>
@@ -1564,6 +1562,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <div id="secs-row" onclick="editModalReadSecs()"><button type="button" id="read-secs-btn" aria-label="Αλλαγή χρόνου αυτόματου κλεισίματος"><img id="read-secs-img" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNGRkMxMDciIGQ9Ik0xNC4yMjEgMi4yNDdhMSAxIDAgMCAwLS40NDIgMS45NUwxNCAzLjIyNHpNNC4xOTggMTMuNzc4YTEgMSAwIDAgMC0xLjk1LjQ0M0wzLjIyMyAxNHpNMTMgN2ExIDEgMCAxIDAtMiAwem0tMSA1aC0xYTEgMSAwIDAgMCAuMjkzLjcwN3ptMi4yOTMgMy43MDdhMSAxIDAgMSAwIDEuNDE0LTEuNDE1TDE1IDE1ek0yLjI0OCA5Ljc3OGExIDEgMCAxIDAgMS45NS40NDNMMy4yMjMgMTB6bTIuMTA2LS4xNGExIDEgMCAxIDAtMS45MS0uNTlsLjk1NS4yOTV6TTQuNjY4IDUuMmExIDEgMCAxIDAgMS40NjYgMS4zNkw1LjQgNS44OHptMS44OTMuOTMzQTEgMSAwIDAgMCA1LjIgNC42NjdsLjY4LjczM3ptMi40ODgtMy42OWExIDEgMCAxIDAgLjU5IDEuOTFsLS4yOTYtLjk1NXptMS4xNzIgMS43NTVhMSAxIDAgMCAwLS40NDItMS45NWwuMjIxLjk3NXpNMjEuMDAxIDEyaC0xYTggOCAwIDAgMS04IDh2MmM1LjUyMiAwIDEwLTQuNDc3IDEwLTEwem0tNy04Ljc3N2wtLjIyMi45NzVBOCA4IDAgMCAxIDIwIDEyaDJjMC00Ljc2LTMuMzI1LTguNzQyLTcuNzc5LTkuNzUzek0xMiAyMXYtMWE4IDggMCAwIDEtNy44MDMtNi4yMjJMMy4yMjMgMTRsLS45NzUuMjJDMy4yNTggMTguNjc1IDcuMjQgMjIgMTIgMjJ6bTAtMTRoLTF2NWgyVjd6bTAgNWwtLjcwOC43MDdsMyAzTDE1IDE1bC43MDctLjcwN2wtMy0zem0tOC43NzgtMmwuOTc1LjIycS4wNjgtLjI5NC4xNTYtLjU4MkwzLjQgOS4zNDNsLS45NTYtLjI5NXEtLjExMS4zNi0uMTk1Ljczek01LjQgNS44OGwuNzMzLjY4cS4yMDYtLjIyMS40MjctLjQyN0w1Ljg4IDUuNGwtLjY4LS43MzNxLS4yNzcuMjU3LS41MzMuNTMzem0zLjk0Mi0yLjQ4MmwuMjk1Ljk1NnEuMjg4LS4wOS41ODMtLjE1NkwxMCAzLjIyM2wtLjIyMi0uOTc2YTEwIDEwIDAgMCAwLS43My4xOTZ6Ii8+PC9zdmc+"></button><span class="secs-text">Χρόνος κλεισίματος<span class="fs-msg">Για τα παράθυρα πληροφοριών</span></span><span id="secs-val"></span></div>
         </div>
       </details>
+      <details class="set-sec" id="set-sec-voicewin" open>
+        <summary>Περιθώριο χρόνου Φωνητικών εντολών</summary>
+        <div class="set-sec-body">
+          <div id="vsecs-row" onclick="editVoiceSecs()"><button type="button" id="vsecs-btn" aria-label="Αλλαγή περιθωρίου χρόνου φωνητικών εντολών"><img id="vsecs-img" alt="" src=""></button><span class="secs-text">Χρόνος αναμονής<span class="fs-msg">Για την επόμενη εντολή χωρίς «οκ»</span></span><span id="vsecs-val"></span></div>
+        </div>
+      </details>
       <details class="set-sec" id="set-sec-muttley" open>
         <summary>Muttley</summary>
         <div class="set-sec-body">
@@ -1614,13 +1618,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 			<p style="margin-top:0pt; margin-left:18pt; margin-bottom:0pt; text-indent:-18pt">
 				<p><span style="color:#C62828">♦</span> Αν θέλετε να δουλεύει και χωρίς πρόσβαση στο internet, την πρώτη φορά που θα ανοίξει την εφαρμογή ο browser, πατήστε το κουμπί της εγκατάστασης που θα εμφανιστεί στη γραμμή διευθύνσεων του browser ώστε ακόμα και αν κλείσετε τον browser και επιπλέον χάσετε και την σύνδεση internet η εφαρμογή θα δουλεύει. Τα δεδομένα του παιχνιδιού δεν χάνονται είτε έχει γίνει εγκατάσταση είτε όχι.</p>			</p>
 			<p style="margin-top:0pt; margin-left:18pt; margin-bottom:0pt; text-indent:-18pt">
-				<p><span style="color:#C62828">♦</span> Υποστηρίζονται περιορισμένες φωνητικές εντολές μόνο σε Chrome και Edge εφόσον ενεργοποιηθεί το αντίστοιχο εικονίδιο και υπάρχει σύνδεση στο internet. Wake word: google (ή εναλλακτικά ok). Οι φωνητικές εντολές δουλεύουν όταν η εφαρμογή ανοίγει από τη διεύθυνση https ή από την εφαρμογή που έχει εγκατασταθεί στο Chrome· αν ανοίξει ως τοπικό αρχείο, το Chrome ζητά συνεχώς άδεια μικροφώνου. Δεν λειτουργούν σε Firefox.</p>			</p>
+				<p><span style="color:#C62828">♦</span> Υποστηρίζονται περιορισμένες φωνητικές εντολές μόνο σε Chrome και Edge εφόσον ενεργοποιηθεί το αντίστοιχο εικονίδιο και υπάρχει σύνδεση στο internet. Wake word: google ή Λούλα (Loula), ή εναλλακτικά ok. Στα παραδείγματα, όπου γράφει google μπορείς να πεις Λούλα. Οι φωνητικές εντολές δουλεύουν όταν η εφαρμογή ανοίγει από τη διεύθυνση https ή από την εφαρμογή που έχει εγκατασταθεί στο Chrome· αν ανοίξει ως τοπικό αρχείο, το Chrome ζητά συνεχώς άδεια μικροφώνου. Δεν λειτουργούν σε Firefox.</p>			</p>
 			<p style="margin-top:0pt; margin-left:18pt; margin-bottom:0pt; text-indent:-18pt">
 				<p><span style="color:#C62828">♦</span> π.χ. <b><i>google Γιώργος</i></b>. Επιλέγει τζογαδόρο τον Γιώργο.<br>
-				&nbsp;&nbsp;&nbsp;&nbsp;Κατόπιν, μέσα σε 10s και <u>χωρίς</u> google: <b><i>7 κούπες</i></b>. Επιλέγεται το συμβόλαιο. Όσο η εφαρμογή περιμένει την επόμενη εντολή, γύρω από το μικρόφωνο φαίνεται ένας ροζ δακτύλιος που αδειάζει σιγά σιγά.<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;Κατόπιν, μέσα στο περιθώριο χρόνου (20s) και <u>χωρίς</u> google: <b><i>7 κούπες</i></b>. Επιλέγεται το συμβόλαιο. Όσο η εφαρμογή περιμένει την επόμενη εντολή, γύρω από το μικρόφωνο φαίνεται ένας ροζ δακτύλιος που αδειάζει σιγά σιγά. Ο ίδιος δακτύλιος φαίνεται και αριστερά από το κουμπί «Το διάβασα». Τη διάρκεια του περιθωρίου την αλλάζεις από το γρανάζι.<br>
 				&nbsp;&nbsp;&nbsp;&nbsp;Ή όλα μαζί σε μία φράση: <b><i>google Γιώργος 7 κούπες</i></b>.<br>
 				&nbsp;&nbsp;&nbsp;&nbsp;Κατόπιν: <b><i>google Μανώλης Πάσο Μιχάλης 2</i></b>. Επιλέγονται οι μπάζες που έγιναν. Ό,τι δηλώνεις θεωρείται σωστό και οι μπάζες του τζογαδόρου συμπληρώνονται αυτόματα ώστε το σύνολο να είναι 10.<br>
-				&nbsp;&nbsp;&nbsp;&nbsp;Κατόπιν, μέσα σε χρόνο 10s, <b><i>καταχώρηση</i></b> (χωρίς google) και σε χρόνο 25s <b><i>Το διάβασα</i></b></p>			</p>
+				&nbsp;&nbsp;&nbsp;&nbsp;Κατόπιν, μέσα στο ίδιο περιθώριο, <b><i>καταχώρηση</i></b> (χωρίς google) και μετά, πάλι μέσα στο περιθώριο, <b><i>Το διάβασα</i></b></p>			</p>
 			<p style="margin-top:0pt; margin-left:18pt; margin-bottom:0pt; text-indent:-18pt">
 				<p><span style="color:#C62828">♦</span> Σε tablet ή κινητό με μικρή επεξεργαστική ισχύ οι φωνητικές εντολές αργούν πάρα πολύ οπότε δεν είναι χρήσιμες.</p>			</p>
 			<p style="margin-top:6pt; margin-bottom:6pt; background-color:#ffccff">
@@ -1647,7 +1651,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 				<p><span style="color:#C62828">♦</span> Στο διπλό κουμπί των στατιστικών, δεξιά από το εικονίδιο των στατιστικών, υπάρχει το κουμπί με τον πίνακα (πλέγμα): δείχνει για κάθε παίκτη τις αγορές που δήλωσε, ανάλογα με τις μπάζες (6 έως 10). Ο αριθμός αριστερά από τις στήλες των μπαζών είναι το σύνολο των αγορών του παίκτη (μετράνε και όσες μπήκε μέσα)· ακόμα πιο αριστερά φαίνεται το ποσοστό των αγορών του (με ένα δεκαδικό), δηλαδή το πόσες από όλες τις αγορές των παικτών έκανε εκείνος. Κάτω από κάθε αριθμό μπάζες υπάρχουν πέντε νοητές στήλες, με τη σειρά μπαστούνια, σπαθιά, καρά, κούπες, άχροα (κίτρινος κύκλος). Κάθε συμβόλαιο εμφανίζεται ως εικονίδιο του χρώματός του· αν ξαναδηλωθεί το ίδιο, μπαίνει δεύτερο εικονίδιο από κάτω. Όταν ο τζογαδόρος μπήκε μέσα, το εικονίδιο έχει μια κόκκινη λοξή γραμμή. Για τη Μιζέρια και την Ανοιχτή Μιζέρια εμφανίζεται ένα πράσινο χαρούμενο πρόσωπο για κάθε φορά που την έβγαλε και ένα κόκκινο λυπημένο για κάθε φορά που μπήκε μέσα, το ένα κάτω από το άλλο. Για τα Φιρφίρια εμφανίζονται οι μονάδες που έγραψε ο παίκτης σε γύρο Φιρφίρια, αυτές που ανέβασε όταν μπήκε μέσα ως τζογαδόρος, αυτές που έσβησε ως τζογαδόρος (όσα φιρφίρια κι αν ανήκαν σε άλλους), και το τελικό αλγεβρικό άθροισμα (Έγραψε + Ανέβασε − Έσβησε): θετικό = παθητικό (κόκκινο), αρνητικό = ενεργητικό (πράσινο). Ο πίνακας μετράει πάντα όλους τους γύρους (δεν επηρεάζεται από το φίλτρο) και ενημερώνεται αυτόματα, π.χ. μετά από αναίρεση.</p>
 				<p><span style="color:#C62828">♦</span> Δεξιά από το διπλό κουμπί των στατιστικών υπάρχει ένα δεύτερο διπλό κουμπί με τρία ανθρωπάκια: ανοίγει το ραβδόγραμμα «Αναμονή για αγορά». Ο οριζόντιος άξονας έχει τους γύρους με τη σειρά και σε κάθε γύρο υπάρχει μια λεπτή ράβδος για κάθε παίκτη, με το χρώμα του και με τη σειρά των παικτών. Το ύψος της ράβδου δείχνει πόσοι γύροι πέρασαν από την τελευταία αγορά του παίκτη· στον γύρο που αγόρασε το ύψος είναι 0 και σημειώνεται με μια τελεία στη βάση. Όποιος δεν έχει αγοράσει ακόμα μετράει από την αρχή του παιχνιδιού. Αγορά μετράει και η Μιζέρια ή η Ανοιχτή Μιζέρια (και όταν μπει μέσα)· στα Φιρφίρια δεν αγοράζει κανείς, οπότε όλες οι ράβδοι ανεβαίνουν κατά ένα. Ο αριθμός του γύρου που ήταν Φιρφίρια εμφανίζεται μέσα σε κίτρινο κύκλο. Μετράνε όλοι οι γύροι, και εκείνοι που ο παίκτης ήταν τεμπέλης. Πάνω από το γράφημα φαίνεται για κάθε παίκτη πόσους γύρους περιμένει τώρα και ποιο ήταν το μεγαλύτερο διάστημα αναμονής του. Με την οριζόντια μπάρα κύλισης βλέπεις τους γύρους που δεν χωράνε στην οθόνη (το γράφημα ανοίγει στους τελευταίους γύρους). Με Μόνιμο Τεμπέλη εμφανίζονται μόνο οι τρεις παίκτες που παίζουν. Το γράφημα μετράει πάντα όλους τους γύρους (δεν επηρεάζεται από το φίλτρο), ενημερώνεται αυτόματα και δεν περιλαμβάνεται στο PDF των στατιστικών.</p>
 				<p><span style="color:#C62828">♦</span> Στην κορυφή των Ρυθμίσεων (γρανάζι) υπάρχουν το εικονίδιο πλήρους οθόνης, το κουμπί μεγάφωνο και το κουμπί ηχείο. Το κουμπί μεγάφωνο ενεργοποιεί και απενεργοποιεί την φωνητική ανακοίνωση του τεμπέλη ή στην περίπτωση τριών μόνο παικτών το όνομα αυτού που έχει σειρά να μοιράσει. Το κουμπί ηχείο ενεργοποιεί και απενεργοποιεί την φωνητική ανακοίνωση για τα φιρφίρια.</p>
-				<p><span style="color:#C62828">♦</span> Πάνω από τη φράση «Επίλεξε τζογαδόρο ή Φιρφίρια:» υπάρχει μία γραμμή με το εικονίδιο πλήρους οθόνης, τα δύο εικονίδια ζουμ, το γρανάζι, το μικρόφωνο των φωνητικών εντολών, το ραδιόφωνο και, δεξιά, τον κύκλο με τον αριθμό του γύρου. Το γρανάζι <svg style="height:1.15em;width:1.15em;vertical-align:-.22em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="52.5 52.5 919 919" fill="#1B5E20"><path d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></svg> ανοίγει τις <strong>Ρυθμίσεις</strong>. Στην ενότητα «Ήχοι για φιρφίρια» μπορείς να διαλέξεις άλλον ήχο για την ανακοίνωση των 9 και των 10 φιρφιριών. Με το ▶ ακούς κάθε ήχο. Κάθε στήλη (9 και 10) έχει το πολύ μία επιλογή, ένας ήχος μπαίνει μόνο σε έναν από τους δύο αριθμούς και με δεύτερο πάτημα η επιλογή αναιρείται. Με την επιλογή «Τυχαίος ήχος» παίζει κάθε φορά τυχαία ένας από τους ήχους της λίστας· αυτή η επιλογή μπορεί να μπει και στα 9 και στα 10. Με την «Αποθήκευση» η επιλογή κρατιέται στη συσκευή. Για να γυρίσεις στους προεπιλεγμένους ήχους πάτησε «Επαναφορά προεπιλογών» και μετά «Αποθήκευση». Οι ήχοι της λίστας χρειάζονται σύνδεση στο internet: χωρίς σύνδεση, ή αν ο ήχος δεν κατέβει εγκαίρως, ακούγεται ο προεπιλεγμένος. Στις ίδιες Ρυθμίσεις, στην ενότητα «Muttley», ο διακόπτης On/Off ορίζει αν θα εμφανίζεται ο Muttley με την εικόνα και το γέλιο του όταν ο τζογαδόρος μπαίνει μέσα. Στην ενότητα «Αυτόματο κλείσιμο παραθύρων» ορίζεις σε πόσα δευτερόλεπτα (1-99) κλείνουν μόνα τους τα παράθυρα πληροφοριών· και αυτή η αλλαγή κρατιέται με την «Αποθήκευση».</p>
+				<p><span style="color:#C62828">♦</span> Πάνω από τη φράση «Επίλεξε τζογαδόρο ή Φιρφίρια:» υπάρχει μία γραμμή με το εικονίδιο πλήρους οθόνης, τα δύο εικονίδια ζουμ, το γρανάζι, το μικρόφωνο των φωνητικών εντολών, το ραδιόφωνο και, δεξιά, τον κύκλο με τον αριθμό του γύρου. Το γρανάζι <svg style="height:1.15em;width:1.15em;vertical-align:-.22em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="52.5 52.5 919 919" fill="#1B5E20"><path d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></svg> ανοίγει τις <strong>Ρυθμίσεις</strong>. Στην ενότητα «Ήχοι για φιρφίρια» μπορείς να διαλέξεις άλλον ήχο για την ανακοίνωση των 9 και των 10 φιρφιριών. Με το ▶ ακούς κάθε ήχο. Κάθε στήλη (9 και 10) έχει το πολύ μία επιλογή, ένας ήχος μπαίνει μόνο σε έναν από τους δύο αριθμούς και με δεύτερο πάτημα η επιλογή αναιρείται. Με την επιλογή «Τυχαίος ήχος» παίζει κάθε φορά τυχαία ένας από τους ήχους της λίστας· αυτή η επιλογή μπορεί να μπει και στα 9 και στα 10. Με την «Αποθήκευση» η επιλογή κρατιέται στη συσκευή. Για να γυρίσεις στους προεπιλεγμένους ήχους πάτησε «Επαναφορά προεπιλογών» και μετά «Αποθήκευση». Οι ήχοι της λίστας χρειάζονται σύνδεση στο internet: χωρίς σύνδεση, ή αν ο ήχος δεν κατέβει εγκαίρως, ακούγεται ο προεπιλεγμένος. Στις ίδιες Ρυθμίσεις, στην ενότητα «Muttley», ο διακόπτης On/Off ορίζει αν θα εμφανίζεται ο Muttley με την εικόνα και το γέλιο του όταν ο τζογαδόρος μπαίνει μέσα. Στην ενότητα «Αυτόματο κλείσιμο παραθύρων» ορίζεις σε πόσα δευτερόλεπτα (1-99) κλείνουν μόνα τους τα παράθυρα πληροφοριών· και αυτή η αλλαγή κρατιέται με την «Αποθήκευση». Στην ενότητα «Περιθώριο χρόνου Φωνητικών εντολών» ορίζεις πόσα δευτερόλεπτα (5-99, προεπιλογή 20) περιμένει η εφαρμογή την επόμενη εντολή χωρίς «οκ»· κι αυτή η αλλαγή κρατιέται με την «Αποθήκευση».</p>
 				<p><span style="color:#C62828">♦</span> Στην περίπτωση των τριών παικτών, στο «αυτοκόλλητο» του παίκτη που μοιράζει, κάτω από το όνομά του, εμφανίζεται η ένδειξη «ΜΟΙΡΑΖΕΙ» και το πλαίσιό του αναβοσβήνει με χρυσό φως.</p>
 				<p><span style="color:#C62828">♦</span> Στην περίπτωση τριών παικτών (μόνιμος τεμπέλης) ο τεμπέλης μπαίνει πάντα στη θέση 4. Πατώντας το εικονίδιο 7<span style="color:#C62828">♦</span> που αναβοσβήνει πάνω από την επιλογή «Πλήθος παικτών» επιλέγεις ποιος έχει το 7<span style="color:#C62828">♦</span> και παίζει πρώτος. Εικονικά θεωρείται ότι μοίρασε ο προηγούμενος παίκτης.</p>
 				<p><span style="color:#C62828">♦</span> Με το εικονίδιο πλήρους οθόνης (στη γραμμή πάνω από την «Επίλεξε τζογαδόρο ή Φιρφίρια:» ή στην κορυφή των Ρυθμίσεων) γίνεται πλήρης οθόνη. Όσο η οθόνη είναι πλήρης, το εικονίδιο γίνεται εικονίδιο επαναφοράς και με πάτημα η οθόνη επανέρχεται (όπως και με το πλήκτρο Esc ή τη χειρονομία της συσκευής). Με την επιλογή «Στην πλήρη οθόνη να κρύβεται και η γραμμή τίτλου», στις Ρυθμίσεις, ορίζεις αν θα κρύβεται και η γραμμή του τίτλου. Αρχικά δεν κρύβεται. Η επιλογή ισχύει αμέσως και κρατιέται στη συσκευή.</p>
@@ -2186,6 +2190,26 @@ try {
   if (!isNaN(_mrs) && _mrs >= 1 && _mrs <= 99) MODAL_READ_SECS = _mrs;
 } catch(e) {}
 let _modalClockTimer = null;
+
+// Περιθώριο χρόνου φωνητικών εντολών σε δευτερόλεπτα (ρυθμίζεται από το γρανάζι, 5-99)
+let VOICE_WINDOW_SECS = 20;
+try {
+  let _vws = parseInt(localStorage.getItem('prefaVoiceWindowSecs'));
+  if (!isNaN(_vws) && _vws >= 5 && _vws <= 99) VOICE_WINDOW_SECS = _vws;
+} catch(e) {}
+let voiceSecsDraft = null;   // η τιμή που φαίνεται στις Ρυθμίσεις πριν πατηθεί «Αποθήκευση»
+function renderVoiceSecs() {
+  let el = document.getElementById('vsecs-val');
+  if (el) el.textContent = (voiceSecsDraft === null ? VOICE_WINDOW_SECS : voiceSecsDraft) + '″';
+}
+function editVoiceSecs() {
+  showNumberPrompt('Περιθώριο χρόνου Φωνητικών εντολών',
+    'Χρόνος αναμονής της επόμενης φωνητικής εντολής σε δευτερόλεπτα (5-99)',
+    voiceSecsDraft === null ? VOICE_WINDOW_SECS : voiceSecsDraft, 5, 99, (v) => {
+      voiceSecsDraft = v;
+      renderVoiceSecs();
+    });
+}
 
 let secsDraft = null;   // η τιμή που φαίνεται στις Ρυθμίσεις πριν πατηθεί «Αποθήκευση»
 function renderModalReadSecs() {
@@ -3224,6 +3248,9 @@ function openFirSoundSettings() {
   mutLoadSwitch();
   secsDraft = MODAL_READ_SECS;
   renderModalReadSecs();
+  voiceSecsDraft = VOICE_WINDOW_SECS;
+  renderVoiceSecs();
+  document.getElementById('vsecs-img').src = document.getElementById('voice-mic-img').src;
   fsMessage('Φόρτωση της λίστας ήχων…');
   fsFetch('list.json', 10000).then(r => r.json()).then(data => {
     if (id !== fsOpenId) return;
@@ -3325,6 +3352,10 @@ function saveSettings() {
     MODAL_READ_SECS = secsDraft;
     try { localStorage.setItem('prefaModalReadSecs', String(secsDraft)); } catch(e) {}
   }
+  if (voiceSecsDraft !== null) {
+    VOICE_WINDOW_SECS = voiceSecsDraft;
+    try { localStorage.setItem('prefaVoiceWindowSecs', String(voiceSecsDraft)); } catch(e) {}
+  }
   try { localStorage.setItem(MUT_KEY, document.getElementById('mut-switch').checked ? 'on' : 'off'); } catch(e) {}
   // οι ήχοι αποθηκεύονται μόνο όταν φάνηκε η λίστα (χωρίς σύνδεση μένει η παλιά επιλογή)
   if (fsListOk) {
@@ -3335,6 +3366,7 @@ function saveSettings() {
 }
 function closeSettings() {
   secsDraft = null;
+  voiceSecsDraft = null;
   fsOpenId++;
   fsStopPreview();
   document.getElementById('set-overlay').style.display = 'none';
@@ -3872,7 +3904,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (dimg) dimg.src = DISK_B64;
 });
 
-// ===== ΦΩΝΗΤΙΚΕΣ ΕΝΤΟΛΕΣ (Web Speech API, wake word: "google") =====
+// ===== ΦΩΝΗΤΙΚΕΣ ΕΝΤΟΛΕΣ (Web Speech API, wake word: "google" ή "Λούλα") =====
 let voiceRecognition = null;
 let voiceActive = false;
 
@@ -3891,7 +3923,7 @@ let voiceEnabled = false; // toggle χρήστη για φωνητικές εν�
 let voiceErrorCount = 0;   // συνεχόμενα σφάλματα υπηρεσίας χωρίς κανένα επιτυχές αποτέλεσμα
 let voiceHadResult = false; // true μόλις έρθει το πρώτο επιτυχές αποτέλεσμα αναγνώρισης
 let voiceServiceFailed = false; // browser με API αλλά χωρίς λειτουργική υπηρεσία (Avast, Brave κλπ.)
-const VOICE_TIP_ON = 'Ενεργοποίηση φωνητικών εντολών. Δουλεύει μόνο σε Chrome και Edge. Wake Word: google (ή εναλλακτικά ok). Ανατρέξτε στο info.';
+const VOICE_TIP_ON = 'Ενεργοποίηση φωνητικών εντολών. Δουλεύει μόνο σε Chrome και Edge. Wake Word: google ή Λούλα (ή εναλλακτικά ok). Ανατρέξτε στο info.';
 const VOICE_TIP_UNSUPPORTED = 'Οι φωνητικές εντολές απαιτούν Chrome ή Edge';
 
 function voiceMarkServiceFailed() {
@@ -3981,38 +4013,31 @@ setInterval(() => {
   const ring = document.getElementById('voice-ring');
   if (!ring) return;
   const rem = (voiceFollowUp && voiceFollowUp.until) ? voiceFollowUp.until - Date.now() : 0;
-  if (rem <= 0) { if (ring.style.display !== 'none') ring.style.display = 'none'; _vringFU = null; voiceKatagRings(null); return; }
+  if (rem <= 0) { if (ring.style.display !== 'none') ring.style.display = 'none'; _vringFU = null; voiceDiavasaRing(null); return; }
   if (_vringFU !== voiceFollowUp) { _vringFU = voiceFollowUp; _vringTotal = rem; }
   ring.style.display = '';
   const off = String(100 * (1 - Math.min(1, rem / _vringTotal)));
   const c = ring.firstElementChild;
   if (c) c.setAttribute('stroke-dashoffset', off);
-  // δίπλα στην «Καταγραφή»: αφού ειπώθηκαν μπάζες και το κουμπί είναι ενεργό (περιμένει την καταγραφή)
-  const kb = document.getElementById('btn-katag');
-  voiceKatagRings(voiceEnabled && voiceFollowUp.bazes && kb && !kb.classList.contains('btn-disabled') ? off : null);
+  voiceDiavasaRing(voiceEnabled ? off : null);
 }, 100);
 
-// Ο ίδιος ροζ δακτύλιος αριστερά από την «Καταγραφή» (κανονικό και πλωτό κουμπί). off=null: σβήνει.
-function voiceKatagRings(off) {
-  document.querySelectorAll('#btn-katag, #katag-float .kf-btn, .kf-gap').forEach(btn => {
-    let r = btn.querySelector('.vk-ring');
-    if (off === null) { if (r) r.remove(); return; }
-    if (!r) {
-      let t = document.createElement('span');
-      t.innerHTML = '<svg class="vk-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="vk-back" cx="50" cy="50" r="48"></circle>' +
-        '<circle class="vk-arc" cx="50" cy="50" r="38" transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray="100"></circle></svg>';
-      r = t.firstChild;
-      btn.appendChild(r);
-    }
-    r.querySelector('.vk-arc').setAttribute('stroke-dashoffset', off);
-    // αμέσως αριστερά από το εικονίδιο· σε στενό κουμπί μικραίνει ώστε να μην το σκεπάζει
-    let im = btn.querySelector('img');
-    if (!im || !btn.offsetWidth) return;
-    let size = Math.max(12, Math.min(22, im.offsetLeft - 4));
-    r.style.width = r.style.height = size + 'px';
-    r.style.left = Math.max(2, im.offsetLeft - size - 3) + 'px';
-    r.style.top = (im.offsetTop + (im.offsetHeight - size) / 2) + 'px';
-  });
+// Ο ίδιος λεπτός ροζ δακτύλιος αριστερά από το «Το διάβασα»: όσο φαίνεται, το «το διάβασα» γίνεται δεκτό χωρίς «οκ». off=null: σβήνει.
+function voiceDiavasaRing(off) {
+  let r = document.getElementById('voice-ok-ring');
+  let ov = document.getElementById('modal-overlay'), ok = document.getElementById('modal-ok-btn');
+  if (off === null || !ov || !ok || !ov.classList.contains('open') || ok.textContent !== 'Το διάβασα' || ok.style.display === 'none') {
+    if (r) r.remove();
+    return;
+  }
+  if (!r) {
+    r = document.getElementById('voice-ring').cloneNode(true);   // ίδιο σχέδιο και πάχος με του μικροφώνου
+    r.id = 'voice-ok-ring';
+    r.setAttribute('aria-hidden', 'true');
+    r.style.display = '';
+    ok.parentNode.insertBefore(r, ok);
+  }
+  r.firstElementChild.setAttribute('stroke-dashoffset', off);
 }
 
 let voiceLastHeard = ''; // τελευταία αναγνωρισμένη φράση - για εμφάνιση σε αποτυχία
@@ -4146,11 +4171,11 @@ function voiceDoPire(pName) {
   return true;
 }
 
-let voiceFollowUp = null; // παράθυρο συνέχειας: {type:'any'|'diavasa', until:timestamp, bazes:true αν ειπώθηκαν μπάζες}
+let voiceFollowUp = null; // παράθυρο συνέχειας: {type:'any'|'diavasa', until:timestamp}
 
-// 10 δευτερόλεπτα όπου κάθε εντολή γίνεται δεκτή χωρίς «οκ»· bazes=true: δείχνει δακτύλιο και δίπλα στην «Καταγραφή»
-function voiceOpenWindow(bazes) {
-  voiceFollowUp = { type: 'any', until: Date.now() + 10000, bazes: !!bazes };
+// Περιθώριο όπου η επόμενη εντολή γίνεται δεκτή χωρίς «οκ» (διάρκεια: VOICE_WINDOW_SECS, ρυθμίζεται από το γρανάζι)
+function voiceOpenWindow(type) {
+  voiceFollowUp = { type: type || 'any', until: Date.now() + VOICE_WINDOW_SECS * 1000 };
 }
 
 function voiceDoKatagrafi() {
@@ -4158,7 +4183,7 @@ function voiceDoKatagrafi() {
   if (b && !b.classList.contains('btn-disabled')) {
     b.click();
     // Μετά την καταγραφή ανοίγει modal: περίμενε "το διάβασα" χωρίς wake word
-    voiceFollowUp = { type: 'diavasa', until: Date.now() + 25000 };
+    voiceOpenWindow('diavasa');
     return true;
   }
   voiceBlinkMic();
@@ -4221,11 +4246,13 @@ function handleVoiceCommand(raw) {
     }
   }
 
-  // Wake word "google" (fuzzy, δεκτό και σπασμένο σε 2 λέξεις)
+  // Wake word "google" (fuzzy) ή "Λούλα" (ακριβές), δεκτά και σπασμένα σε 2 λέξεις
   let tok = null;
   let viaWake = true;
   const wakeWords = ['google','γκουγκλ','γκουγκλε','γκουγλ','γουγκλ','γκογκλ','γκουκλ'];
-  const isWake = (w) => wakeWords.some(v => voiceLike(w, v));
+  // «Λούλα»: ίδια συμπεριφορά με το google, αλλά ΜΟΝΟ ακριβές ταίριασμα (Ρούλα, Σούλα, Λούκα, κούλα διαφέρουν ένα γράμμα)
+  const loulaWords = ['λούλα','λούλλα','loula','lula'].map(voiceNorm);
+  const isWake = (w) => loulaWords.indexOf(w) !== -1 || wakeWords.some(v => voiceLike(w, v));
   const okWords = ['οκ','ok','okay','οκει']; // πειραματικό 2ο wake word: ΜΟΝΟ ακριβές ταίριασμα
   if (isWake(tokens[0])) tok = tokens.slice(1);
   else if (tokens.length >= 2 && isWake(tokens[0] + tokens[1])) tok = tokens.slice(2);
@@ -4293,7 +4320,7 @@ function handleVoiceCommand(raw) {
     let n = voiceWordToNumber(rest[0]);
     if (n !== null) {
       if (voiceClickBazes('bg-tzog', n)) {
-        voiceOpenWindow(true);
+        voiceOpenWindow();
         return;
       }
       voiceBlinkMic(); return;
@@ -4301,7 +4328,7 @@ function handleVoiceCommand(raw) {
     let p = voiceMatchPlayer(rest.join(' ')) || voiceTzogByElimination(rest.join(' '));
     if (p) {
       let r = document.querySelector(`input[name="tzog"][value="${p}"]`);
-      if (r) { r.checked = true; onTzogChange(r); voiceFollowUp = { type: 'any', until: Date.now() + 10000 }; return; }
+      if (r) { r.checked = true; onTzogChange(r); voiceOpenWindow(); return; }
     }
     voiceBlinkMic(); return;
   }
@@ -4341,7 +4368,7 @@ function handleVoiceCommand(raw) {
     }
     if (applied > 0) {
       // Μπάζες δόθηκαν: περίμενε "καταγραφή" χωρίς wake word
-      voiceOpenWindow(true);
+      voiceOpenWindow();
       if (!ok) voiceBlinkMic(); // κάτι εφαρμόστηκε, κάτι όχι
       return;
     }
@@ -4352,7 +4379,7 @@ function handleVoiceCommand(raw) {
     let pStrict = voiceMatchPlayer(tok[0], true) || voiceTzogByElimination(tok[0]);
     if (pStrict) {
       let r = document.querySelector(`input[name="tzog"][value="${pStrict}"]`);
-      if (r) { r.checked = true; onTzogChange(r); voiceFollowUp = { type: 'any', until: Date.now() + 10000 }; return; }
+      if (r) { r.checked = true; onTzogChange(r); voiceOpenWindow(); return; }
     }
     // δεν ταίριαξε όνομα: ίσως είναι αριθμός/χρώμα - συνέχισε παρακάτω
   }
