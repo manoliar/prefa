@@ -40,7 +40,7 @@
   "browserRequirements": "Requires JavaScript. Chrome ή Edge για φωνητικές εντολές.",
   "screenshot": "https://manoliar.github.io/prefa/prefa-screenshot.jpg",
   "image": "https://manoliar.github.io/prefa/prefa-og-v3.jpg",
-  "softwareVersion": "2026.11.29",
+  "softwareVersion": "2026.11.29.02",
   "author": {"@type": "Person", "name": "manoliar"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
@@ -518,7 +518,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .pc-l { justify-content: flex-start; }
   .pc-r { justify-content: flex-end; }
   /* Κουμπί έναρξης: χερούλι πόρτας (λευκό περίγραμμα, γέμισμα στο πράσινο της κάρτας). Η λαβή κατεβαίνει κάθε 3,2s και στο πάτημα. */
-  .pc-row #btn-start { width: 62px; height: 76px; margin: -8px -8px -8px 0; position: relative; top: -17px; display: block; flex-shrink: 0; overflow: visible; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); -webkit-tap-highlight-color: transparent; }
+  .pc-row #btn-start { cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iLTAuNCAtMC40IDE2LjggMTYuOCI+PGcgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9Ii42NSIgcGFpbnQtb3JkZXI9InN0cm9rZSI+PHBhdGggZD0iTTAgOGE0IDQgMCAwIDEgNy40NjUtMkgxNGEuNS41IDAgMCAxIC4zNTQuMTQ2bDEuNSAxLjVhLjUuNSAwIDAgMSAwIC43MDhsLTEuNSAxLjVhLjUuNSAwIDAgMS0uNzA4IDBMMTMgOS4yMDdsLS42NDYuNjQ3YS41LjUgMCAwIDEtLjcwOCAwTDExIDkuMjA3bC0uNjQ2LjY0N2EuNS41IDAgMCAxLS43MDggMEw5IDkuMjA3bC0uNjQ2LjY0N0EuNS41IDAgMCAxIDggMTBoLS41MzVBNCA0IDAgMCAxIDAgOG00LTNhMyAzIDAgMSAwIDIuNzEyIDQuMjg1QS41LjUgMCAwIDEgNy4xNjMgOWguNjNsLjg1My0uODU0YS41LjUgMCAwIDEgLjcwOCAwbC42NDYuNjQ3bC42NDYtLjY0N2EuNS41IDAgMCAxIC43MDggMGwuNjQ2LjY0N2wuNjQ2LS42NDdhLjUuNSAwIDAgMSAuNzA4IDBsLjY0Ni42NDdsLjc5My0uNzkzbC0xLTFoLTYuNjNhLjUuNSAwIDAgMS0uNDUxLS4yODVBMyAzIDAgMCAwIDQgNSIvPjxwYXRoIGQ9Ik00IDhhMSAxIDAgMSAxLTIgMGExIDEgMCAwIDEgMiAwIi8+PC9nPjwvc3ZnPg==') 46 24, pointer !important; width: 62px; height: 76px; margin: -8px -8px -8px 0; position: relative; top: -17px; display: block; flex-shrink: 0; overflow: visible; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); -webkit-tap-highlight-color: transparent; }
   #btn-start .c-base { fill: #fff; }
   #btn-start .c-face { fill: #1B5E20; }
   .dh-handle { transform-box: view-box; transform-origin: 427.9px 398.7px; animation: dh-turn 3.2s ease-in-out infinite; }
@@ -704,7 +704,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       width: 700px;
     }
   }
-  /* Παράθυρο αποτελέσματος μετά την καταχώρηση: όλη η οθόνη #112240, με πλαίσιο στο χρώμα του «Το διάβασα» */
+  /* Παράθυρα πληροφοριών: πιο φαρδιά, ώστε κάθε πρόταση να χωράει σε μία γραμμή */
+  .modal-overlay.info .modal { width: calc(100% - 18px); max-width: 960px; }
+  @media (min-width: 732px) { .modal-overlay.info { width: min(100%, 980px); } }
+  /* Όλα τα παράθυρα μηνυμάτων (κλάση result, από τη modalForm): όλη η οθόνη #112240, με πλαίσιο στο χρώμα του κύριου κουμπιού */
   .modal-overlay.result { background: #112240; left: 0; right: 0; width: auto; transform: none; }
   .modal-overlay.result::before { content: ''; position: absolute; inset: 4px; border: 4px solid var(--res-color, #C62828); border-radius: 12px; pointer-events: none; }
   .modal {
@@ -719,6 +722,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     overflow-y: auto;
     color: #fff;
   }
+  /* στο παράθυρο αποτελέσματος το περιεχόμενο φτάνει ως μέσα από το πλαίσιο, ώστε να χωράνε περισσότερες γραμμές χωρίς κύλιση */
+  .modal-overlay.result .modal { max-height: calc(100% - 18px); }
   .modal h2 { margin-bottom: 0.4rem; font-size: 1.5rem; color: #fff; }
   .modal-msg {
     background: #112240;
@@ -734,12 +739,31 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .modal.compact-ok { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .modal.compact-ok > h2, .modal.compact-ok > .modal-msg { grid-column: 1 / -1; }
   .modal.compact-ok > #modal-icon { grid-column: 2; display: flex; justify-content: center; align-items: center; padding: 0 8px; }
-  .modal.compact-ok > #modal-tongue { grid-column: 1; justify-self: start; display: flex; align-items: center; }
-  .modal.compact-ok > #modal-tongue img { width: clamp(34px, 9vw, 50px); height: auto; display: block; }
+  /* γλύψιμο: η γλώσσα πάνω δεξιά στο παράθυρο, στο ύψος του τίτλου */
+  .modal { position: relative; }
+  #modal-tongue { position: absolute; top: .6rem; right: 1rem; pointer-events: none; }
+  #modal-tongue img { width: clamp(34px, 9vw, 50px); height: auto; display: block; }
   .modal.compact-ok > #modal-icon img { width: clamp(34px, 9vw, 58px); height: auto; display: block; }
   .modal.compact-ok > #modal-btns { grid-column: 3; justify-self: end; align-items: center; flex-wrap: nowrap; gap: 6px; }
   .modal.compact-ok #modal-ok-btn { width: auto; padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
   .modal.compact-ok .modal-msg { margin-bottom: 0.2rem; }
+  /* παράθυρα με δύο κουμπιά («Ναι» ή «Αποθήκευση», και «Ακύρωση»): μικρά, δεξιά· κενό ανάμεσα για να μην πατιέται κατά λάθος το άλλο */
+  .modal.compact-ok #modal-cancel-btn { width: auto; padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
+  .modal-overlay.confirm-info .modal.compact-ok > #modal-btns { gap: 16px !important; }
+  .modal-overlay.result .blink-text { text-align: left; }
+  /* ρολόι αυτόματου κλεισίματος + κουμπί παγώματος του χρόνου, στη σειρά του «Το διάβασα» */
+  #modal-btns.has-clock { flex-wrap: nowrap !important; align-items: center; gap: 8px !important; }   /* !important: το #modal-btns έχει inline style */
+  #modal-btns.has-clock #modal-ok-btn { flex: 1 1 auto; }
+  #modal-pause-btn { flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+  #modal-pause-btn::after { content: ''; position: absolute; inset: -5px; }   /* λίγο μεγαλύτερη περιοχή αφής */
+  #modal-pause-btn svg { width: 100%; height: 100%; display: block; }
+  #modal-pause-btn[aria-pressed="true"] { background: #fff; color: var(--clock-color, #C62828); }
+  #modal-pause-btn[aria-pressed="true"] svg { width: 72%; height: 72%; }
+  /* στενή (κατακόρυφη) οθόνη: εικονίδιο στο κέντρο και τα κουμπιά δίπλα δίπλα από κάτω (η αρχική οθόνη παίζει και κατακόρυφα) */
+  @media (max-width: 480px) {
+    .modal-overlay.result .modal.compact-ok > #modal-icon { grid-column: 1 / -1; margin: 10px 0 14px; }
+    .modal-overlay.result .modal.compact-ok > #modal-btns { grid-column: 1 / -1; justify-self: center; }
+  }
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
@@ -776,6 +800,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .mb-ico { display: inline-block; width: 1.5em; text-indent: 0; text-align: left; }
   .mb-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: #fff; line-height: 1; vertical-align: -.1em; }
   .mb-ico svg { width: .9em; height: .9em; display: block; }
+  /* στήλη ονομάτων σταθερού πλάτους: όλες οι προτάσεις αρχίζουν από την ίδια κατακόρυφο· το ταμπελάκι κρατά το μέγεθός του */
+  .modal-msg .modal-line.mb-cols { display: flex; align-items: baseline; padding-left: 0; text-indent: 0; min-height: 2.15rem; }
+  .mb-cols > .mb-ico { flex: none; width: 1.95rem; }
+  .mb-cols > .mb-who { flex: none; width: var(--mb-who-w, 6em); margin-right: .39rem; }
+  .mb-cols > .mb-txt { flex: 1; min-width: 0; }
 
   /* END SCREEN */
   #end-screen {
@@ -1349,7 +1378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:8px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0zIDEyVjYuNzVsNi0xLjMydjYuNDh6bTE3LTl2OC43NWwtMTAgLjE1VjUuMjF6TTMgMTNsNiAuMDl2Ni44MWwtNi0xLjE1em0xNyAuMjVWMjJsLTEwLTEuOTFWMTMuMXoiLz48L3N2Zz4=" alt="Windows" style="height:26px;width:26px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMzRERDODQiIGQ9Ik0xOC40NCA1LjU1OXEtMS4wMTUgMS43NDgtMi4wMjggMy40OThxLS4wNTUtLjAyMy0uMTExLS4wNDNhMTIuMSAxMi4xIDAgMCAwLTguNjguMDMzQzcuNTM3IDguODk3IDUuODY4IDYuMDI2IDUuNiA1LjU2YTEgMSAwIDAgMC0uMTQxLS4xOWExLjEwNCAxLjEwNCAwIDAgMC0xLjc2OCAxLjI5OGMxLjk0NyAzLjM3LS4wOTYtLjIxNiAxLjk0OCAzLjM2Yy4wMTcuMDMtLjQ5NS4yNjMtMS4zOTMgMS4wMTdDMi45IDEyLjE3Ni40NTIgMTQuNzcyIDAgMTguOTloMjRhMTEuNyAxMS43IDAgMCAwLS43NDYtMy4wNjhhMTIuMSAxMi4xIDAgMCAwLTIuNzQtNC4xODRhMTIgMTIgMCAwIDAtMi4xMzEtMS42ODdjLjY2LTEuMTIyIDEuMzEyLTIuMjU2IDEuOTY1LTMuMzg1YTEuMTEgMS4xMSAwIDAgMC0uMDA4LTEuMTJhMS4xIDEuMSAwIDAgMC0uODUyLS41MzJjLS41MjItLjA1NC0uOTM5LjMxMy0xLjA0OS41NDVtLS4wNCA4LjQ2Yy4zOTUuNTkzLjMyNCAxLjMzMS0uMTU2IDEuNjVjLS40OC4zMi0xLjE4OC4xLTEuNTgyLS40OTNzLS4zMjQtMS4zMy4xNTYtMS42NWMuNDczLS4zMTYgMS4xODItLjExIDEuNTgyLjQ5NG0tMTEuMTkzLS40OTJjLjQ4LjMyLjU1IDEuMDU4LjE1NiAxLjY1Yy0uMzk0LjU5My0xLjEwMy44MTUtMS41ODQuNDk1Yy0uNDgtLjMyLS41NS0xLjA1OC0uMTU2LTEuNjVjLjQtLjYwMyAxLjEwOS0uODExIDEuNTg0LS40OTUiLz48L3N2Zz4=" alt="Android" style="height:26px;width:26px">
-      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.11.29</span>
+      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.11.29.02</span>
     </div>
 
   </div>
@@ -1393,7 +1422,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       </div>
     </div>
     <div id="pc-wrap" style="position:relative;margin-top:8px;text-align:center">
-      <div style="color:#fff;font-weight:700;font-size:0.9rem;margin-bottom:-14px;position:relative;z-index:2">Πλήθος παικτών</div>
+      <div style="color:#fff;font-weight:700;font-size:0.9rem;margin-bottom:-14px;position:relative;z-index:2;pointer-events:none">Πλήθος παικτών</div>
       <div class="pc-row">
         <div class="pc-side pc-l"><span id="seven-btn" onclick="openSevenModal()" title="Επιλέξτε ποιος έχει το 7 καρό για να παίξει πρώτος."><img src="data:image/webp;base64,UklGRkIGAABXRUJQVlA4IDYGAACwIgCdASo8AFQAPj0YikMiIaEWCc7sIAPEtgBnVtdt7zV+l/jx+OXS+cId6P3Gyz/wj9N/zv5Lf4DtAeYB+m3+H+1zuAeYD9Rv167DXoAfpz1hXoE/rn6Yn63/BJ+1H7LfAN/Ef7l/6845/m/ZR/ROhVYN+qf3j8qtMI/jX9e/KDgCeLf0P/S6ZH+fcS1QA/R3qh/un+z/wHmg/JP75/0f8D8Af8h/n3/B/uX48fNv7Hf2q9jX9VRuZDn42QJKmpkpRiuJ9pOT7YGLMG8eRUT4KKOt3tWQlVfeTKTKEvvucsDrAsq3i975fAGIAbRBcffFH9Ojiy1TkGfiX1DjdHN6QXrbGr+0EXcxAPE2wCNr7vYtuDslgjEtLLHLVRgAAP70WGl0dvBCTSX5n+Ht+1f/2iBxbNDRV5icy/9cgTcIW7/lI6/mTaQsWKoht/WWvD2oW1IKQZFjLlN5HV4y6nvl4oMuSCBtLd1GkTm3T3KF/Plteh9LquseQxpF++PRJxKKhHiDlRCBCwAstgI7v9ZikuMFQchaY6xbdAbmydY7oTtwhIh8FeRz6hhbKM5tBftHfRjjGf5ttI/at2pGNVNrB/u1mMl1U8oS1lXgCmQfBAt+yp4XLiD/zknPMEm+qL1jOvSSJBYlvak4s/G9oDSL9QSOq7qUMGBDGdnGNf9yklnSJf2XHzCs1hnja/HA+3iJqkS3Wr9vyOiZWaHJLxOdxtH/IdQVkfHxXISku2fG1HN4Q6RfS2pfkKv+vprcWIJwpbnmKger9xDr1xgBEk3qWGrm+X0XR3jCJT3j8dVfmuj8S3+J/LelEMD0nSArIcbP+U2F+khVQAyGqzPFW7Kq7ISFfbTQQY1JaBlJ830uLfKuNPFFOmKWxOF5QzBeeHN76uFbBQXf0NKWsuDCH/nYS/n90fYFATHzZtkcnr7Pys/OEWHqSXOiWzMXfPcXdHse7Op1FVi3pSvjfJIgNjGVc/JjdcTWBILosIDBLufF1s2txrmxj/BQD9S5HUkjcl/n1usaOcGVAwKZ+Okf0v91dliWzVXAjv0ERejxHoSpUPKQoAkZDmh9mz8jKXSNg4tE+bf50BBVKE+Ire9YZdf8+XIdo5KImE0iRDHcqbQ5offJTCJifRO32Dt7cQdd+jhEHopTP93pMQzoDYffg9zpH9iKlcalj9r1WtN0ImrLIOhbPGTQL/MbK/Bf36R+GfMEWdyR0NtFmmylHzVWHHhIimuZBddjYLnZ3Ho6+fx9LqNOCuL8rObWx0iu9RFE7Qk82j4oOdAyzL7119dxG2c1ACnErDc9H0dijbdskt4sH3D62rltlx3vVn1Lvi0VX9ThEA/qyzkq2hwYLfzCBJPCOIo/e4/Mu2cjjzqdaUKnv69I4CgcBzL3nhaFlSe32uRUh+1scBYOalqxH7T0of/ur6Y6Hittn+4hzWB8r+isDyxpiLG3wXflzJrlfEDAtaZZrGYkTtb57nZPfauR+d/mfqyKyuXkCcafQ184o8IhbxOciTm7bUDBQT6ccDiQeAdvXrZsKpr/LEDevMGmVeZMk/NGP6Tlfp24J/rsrWqbvcMf5TAsk3+Mg0eWE/rxqZ3r+8dVwE3qM1vA/9jhbietV3+BDti6x+e9llLWQGOXR812q2U86VsJFpYKWsMwp+Rfgprz6C8rzdeE2lKf50JGHqxZUCSPwIf0S/9lFUK88dn8iIARksZ5aKWx4NKQE7ohZjgMMN37iLA0VlGejFgj0kwgJ1+Hq89TkbSehKyMEJqDj7XPH8m6MMRxgztL1SjGyd4rBlbh9/bfnzg0+SkdmTtx7qemV1HgsHUBQqdl9ZmANipcS1dCxJRM/ad8E/rDhw3g+Dabk3tl+Wp7iqiR6v93LuQ/IH0/s0TPYKB8Ng+rMd5u7Ewr5TqOvvRxaGcRQ39dbcP4HZb4+/9Ky5dGITk74pPrRJfc+LCq4X/mtvhQ104PU8U7j0fQU9JhfVOA1abfLRfs26Yf4Arm5NV8kQZH4HCp/UH7BD65e5mDGNMr12BmofZ8z6Z4AV0fIKu+ul/5/FMebWvuznWaaUeOLPuDeA4aeaIk16I5A8AAE9/ntDkRLCQLQOOBlAEVHSfL1sAAAAA=" alt="7♦" title="Επιλέξτε ποιος έχει το 7 καρό για να παίξει πρώτος."></span></div>
         <div class="pc-mid">
@@ -2168,16 +2197,18 @@ function showNumberPrompt(title, label, cur, min, max, onOk) {
   modalCompactOff();
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-msg').innerHTML =
-    '<div style="text-align:center">' +
-      '<div style="margin-bottom:10px">' + label + '</div>' +
+    '<span class="modal-line">' + modalFullStops(label) + '</span>' +
+    '<div style="margin-top:8px">' +
       '<input type="number" id="np-input" inputmode="numeric" pattern="[0-9]*" value="' + cur + '" min="' + min + '" max="' + max + '" ' +
       'style="width:120px;text-align:center;font-size:1.5rem;font-weight:800;padding:6px 4px;' +
       'border-radius:8px;border:2px solid var(--border2);background:var(--bg2);color:var(--text);outline:none">' +
     '</div>';
   document.getElementById('modal-cancel-btn').style.display = 'inline-block';
   document.getElementById('modal-ok-btn').textContent = 'Αποθήκευση';
+  modalForm('', true);
   document.getElementById('modal-overlay').classList.add('open');
   document.getElementById('modal-overlay').classList.add('np-top');
+  modalFitLines();
   window._modalCb = () => {
     document.getElementById('modal-ok-btn').textContent = 'Το διάβασα';
     let el = document.getElementById('np-input');
@@ -2198,20 +2229,69 @@ function editModalReadSecs() {
 
 // Συμπαγής διάταξη παραθύρου (εικονίδιο ✓/✗ + κουμπί + ρολόι στην ίδια γραμμή): απενεργοποίηση / καθάρισμα
 function modalCompactOff() {
-  document.getElementById('modal-overlay').classList.remove('result');
+  document.getElementById('modal-overlay').classList.remove('result', 'info', 'confirm-info');
+  document.getElementById('modal-msg').style.fontSize = '';
   let box = document.querySelector('#modal-overlay .modal');
   if (box) box.classList.remove('compact-ok');
   let ic = document.getElementById('modal-icon');
   if (ic) ic.remove();
   let tg = document.getElementById('modal-tongue');
   if (tg) tg.remove();
+  let ok = document.getElementById('modal-ok-btn');
+  ok.style.background = ''; ok.style.color = ''; ok.style.border = '';
+}
+
+// Κοινή μορφή για ΟΛΑ τα παράθυρα του #modal-overlay: όλη η οθόνη με πλαίσιο στο χρώμα του κύριου κουμπιού, κείμενο
+// αριστερά, εικονίδιο (αν υπάρχει) κάτω στο κέντρο, μικρά κουμπιά δεξιά. twoButtons: μαζί και «Ακύρωση» (πάντα πράσινη).
+// Καλείται αφού έχει οριστεί το χρώμα του κύριου κουμπιού.
+function modalForm(iconSrc, twoButtons) {
+  let ov = document.getElementById('modal-overlay');
+  let box = ov.querySelector('.modal');
+  if (iconSrc) {
+    let ic = document.createElement('div');
+    ic.id = 'modal-icon';
+    let im = document.createElement('img');
+    im.onload = modalFitIcon;   // το ύψος του εικονιδίου είναι γνωστό μόνο αφού φορτώσει
+    im.src = iconSrc; im.alt = '';
+    ic.appendChild(im);
+    box.insertBefore(ic, document.getElementById('modal-btns'));
+  }
+  box.classList.add('compact-ok');
+  ov.classList.add('info', 'result');
+  if (twoButtons) ov.classList.add('confirm-info');
+  // χωρίς δικό του χρώμα, το κύριο κουμπί είναι κόκκινο
+  ov.style.setProperty('--res-color', document.getElementById('modal-ok-btn').style.background || '#C62828');
+  let cancel = document.getElementById('modal-cancel-btn');
+  cancel.style.background = '#2E7D32'; cancel.style.color = '#fff'; cancel.style.border = 'none';
+}
+// Όλες οι προτάσεις των παραθύρων τελειώνουν με σημείο στίξης. Μπαίνει την ώρα της εμφάνισης, ώστε να ισχύει και
+// στους ήδη αποθηκευμένους γύρους· τα σημάδια μορφοποίησης (π.χ. </center>) μένουν στο τέλος της γραμμής.
+function modalFullStops(msg) {
+  return String(msg).split('\n').map(line => {
+    let tail = line.match(/(?:\s*<\/?[a-z]+>)*\s*$/)[0];
+    let body = line.slice(0, line.length - tail.length);
+    // το ; είναι το ελληνικό ερωτηματικό· υπάρχει και ως χωριστός χαρακτήρας (U+037E)
+    if (!body.replace(/<\/?[a-z]+>/g, '').trim() || /[.;!?:…·\u037E]$/.test(body)) return line;
+    return body + '.' + tail;
+  }).join('\n');
+}
+function modalUndoIcon() {   // το εικονίδιο του κουμπιού «Αναίρεση»
+  let i = document.querySelector('#btn-undo img');
+  return i ? i.src : '';
 }
 
 function stopModalReadClock() {
   if (_modalClockTimer) { clearInterval(_modalClockTimer); _modalClockTimer = null; }
   let el = document.getElementById('modal-read-clock');
   if (el) el.remove();
+  let pb = document.getElementById('modal-pause-btn');
+  if (pb) pb.remove();
+  let btns = document.getElementById('modal-btns');
+  if (btns) btns.classList.remove('has-clock');
 }
+
+// New_icons/carbon-pause-future.svg
+const MODAL_PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M14 11h-2v11h2zm6 0h-2v11h2z"/><path fill="currentColor" d="M16 2a13.92 13.92 0 0 1 10 4.234V2h2v8h-8V8h4.922A11.982 11.982 0 1 0 28 16h2A14 14 0 1 1 16 2"/></svg>';
 
 function startModalReadClock() {
   stopModalReadClock();
@@ -2224,19 +2304,34 @@ function startModalReadClock() {
   // Χρώμα ρολογιού = φόντο του κουμπιού "Το διάβασα"
   let clr = getComputedStyle(okBtn).backgroundColor || '#C62828';
   let compact = box.classList.contains('compact-ok');
-  let host = compact ? document.getElementById('modal-btns') : box;
-  box.style.position = 'relative';
+  let host = document.getElementById('modal-btns');
+  host.classList.add('has-clock');
+  let size = compact ? 32 : 40;
   let div = document.createElement('div');
   div.id = 'modal-read-clock';
-  div.style.cssText = compact ? 'flex:0 0 auto;width:32px;height:32px;pointer-events:none' : 'position:absolute;right:8px;bottom:8px;width:44px;height:44px;pointer-events:none';
+  div.style.cssText = `flex:0 0 auto;width:${size}px;height:${size}px;pointer-events:none`;
   div.innerHTML = `<svg viewBox="0 0 44 44" width="100%" height="100%">
     <circle cx="22" cy="22" r="21" fill="${clr}" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
     <line id="mrc-hand" x1="22" y1="10" x2="22" y2="3.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
     <text id="mrc-num" x="22" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${MODAL_READ_SECS}</text>
   </svg>`;
   host.appendChild(div);
+  let pause = document.createElement('button');   // δεξιά από το ρολόι: παγώνει / ξαναξεκινά τον χρόνο κλεισίματος
+  pause.type = 'button';
+  pause.id = 'modal-pause-btn';
+  pause.style.width = pause.style.height = size + 'px';
+  pause.style.setProperty('--clock-color', clr);
+  pause.innerHTML = MODAL_PAUSE_ICON;
+  let setPaused = on => {
+    let t = on ? 'Συνέχιση του χρόνου' : 'Πάγωμα του χρόνου';
+    pause.setAttribute('aria-pressed', on ? 'true' : 'false');
+    pause.setAttribute('aria-label', t);
+    pause.title = t;
+  };
+  setPaused(false);
+  host.appendChild(pause);
   let remaining = MODAL_READ_SECS;
-  _modalClockTimer = setInterval(() => {
+  let tick = () => {
     remaining--;
     let num = document.getElementById('mrc-num');
     let hand = document.getElementById('mrc-hand');
@@ -2251,7 +2346,12 @@ function startModalReadClock() {
       let b = document.getElementById('modal-ok-btn');
       if (b) b.click();
     }
-  }, 1000);
+  };
+  _modalClockTimer = setInterval(tick, 1000);
+  pause.onclick = () => {
+    if (_modalClockTimer) { clearInterval(_modalClockTimer); _modalClockTimer = null; setPaused(true); }
+    else { _modalClockTimer = setInterval(tick, 1000); setPaused(false); }
+  };
 }
 
 // Bullets των παραθύρων πληροφοριών (New_icons: worry, treasure-chest, wealth). Μπαίνουν την ώρα της εμφάνισης,
@@ -2264,20 +2364,94 @@ const MB_ICONS = {
 // Το worry με διαγώνια διαγράμμιση (φιρφίρια που αφαιρέθηκαν)· η φαρδιά λευκή γραμμή ξεχωρίζει τη διαγράμμιση από το προσωπάκι
 MB_ICONS.worryoff = MB_ICONS.worry.replace('</svg>', '<path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
 // Κάθε bullet μπαίνει σε λευκό κύκλο· γι' αυτό η «χωρίς μεταβολή» κάσα σχεδιάζεται σκούρα (λευκό πάνω σε λευκό δεν θα φαινόταν)
-const MB_GREEN = '#2E7D32', MB_RED = '#C62828', MB_NEUTRAL = '#112240';
+const MB_GREEN = '#2E7D32', MB_RED = '#C62828', MB_NEUTRAL = '#112240', MB_SURPLUS = '#C98F00';
 function modalBulletRow(kind, color, body, sub) {
   // χωρίς εικονίδιο: μένει κενή η θέση του, ώστε όλα τα κείμενα να ξεκινούν στην ίδια κατακόρυφο
   let mark = kind ? `<span class="mb-ico mb-${kind}"><span class="mb-dot" style="color:${color}">${MB_ICONS[kind]}</span></span>` : '<span class="mb-ico"></span>';
-  return `<span class="modal-line has-bi${sub ? ' sub' : ''}">${mark}${body}</span>`;
+  return `<span class="modal-line has-bi${sub ? ' sub' : ''}">${mark}${modalKasaTwoLines(body)}</span>`;
 }
+// Στις γραμμές κάσας το «Από το … κατέβηκε/ανέβηκε» πάει στην από κάτω γραμμή· με τη στήλη ονομάτων
+// βρίσκεται έτσι κάτω ακριβώς από το «Μεταβολή κάσας» / «Η κάσα»
+function modalKasaTwoLines(body) {
+  return body.replace(/((?:Μεταβολή κάσας|Η [κΚ]άσα)[\s\S]*?)\s+(Από το -?\d+ (?:κατέβηκε|ανέβηκε) στο)/, '$1<br>$2');
+}
+// Στήλη ονομάτων: το ταμπελάκι που βρίσκεται στην αρχή μιας γραμμής μπαίνει σε στήλη σταθερού πλάτους
+// (όσο το φαρδύτερο όνομα της παρτίδας)· γραμμές χωρίς όνομα αρχίζουν κι αυτές από τη στήλη του κειμένου
+function modalNameColumns() {
+  let msg = document.getElementById('modal-msg');
+  msg.style.removeProperty('--mb-who-w');
+  let lines = Array.from(msg.querySelectorAll(':scope > .modal-line'));
+  let leadChip = line => {
+    let chip = line.querySelector('.mb-chip');
+    if (!chip) return null;
+    let r = document.createRange(); r.setStart(line, 0); r.setEndBefore(chip);
+    return r.toString().trim() === '' ? chip : null;
+  };
+  let sample = lines.map(leadChip).find(Boolean);
+  if (!sample) return;   // παράθυρο χωρίς ονόματα στην αρχή γραμμής: μένει όπως είναι
+  let probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
+  players.forEach(p => { if (!p) return; let c = sample.cloneNode(false); c.textContent = p + ':'; probe.appendChild(c); });
+  msg.appendChild(probe);
+  let widest = Math.max(...Array.from(probe.children).map(c => c.offsetWidth));
+  probe.remove();
+  msg.style.setProperty('--mb-who-w', (widest + 1) + 'px');
+  lines.forEach(line => {
+    let chip = leadChip(line);
+    let ico = line.querySelector(':scope > .mb-ico');
+    if (ico) ico.remove(); else { ico = document.createElement('span'); ico.className = 'mb-ico'; }
+    let who = document.createElement('span'); who.className = 'mb-who';
+    if (chip) who.appendChild(chip);
+    let txt = document.createElement('span'); txt.className = 'mb-txt';
+    while (line.firstChild) txt.appendChild(line.firstChild);
+    line.append(ico, who, txt);
+    line.classList.add('has-bi', 'mb-cols');
+    line.classList.remove('sub');
+  });
+}
+// Κάθε πρόταση σε μία γραμμή (εκτός από τη δεύτερη γραμμή της κάσας): αν σε στενή οθόνη κάποια δεν χωράει,
+// μικραίνουν λίγο τα γράμματα των προτάσεων — ΟΧΙ τα ταμπελάκια των ονομάτων. Αν δεν χωράει ούτε έτσι, μένει το κανονικό μέγεθος.
+const MODAL_MIN_FONT = 15;
+function modalFitLines() {
+  let msg = document.getElementById('modal-msg');
+  msg.style.fontSize = '';
+  let lines = Array.from(msg.querySelectorAll('.mb-txt, :scope > .modal-line:not(.mb-cols)'));
+  if (!lines.length) return;
+  let wraps = () => {
+    let lh = parseFloat(getComputedStyle(msg).lineHeight);
+    return lines.some(el => el.offsetHeight > lh * (1.6 + el.querySelectorAll('br').length));
+  };
+  let size = parseFloat(getComputedStyle(msg).fontSize);
+  while (wraps() && size > MODAL_MIN_FONT) { size = Math.max(MODAL_MIN_FONT, size - 0.5); msg.style.fontSize = size + 'px'; }
+  if (wraps()) msg.style.fontSize = '';
+}
+// Όταν ένα παράθυρο ξεχειλίζει τόσο λίγο που φτάνει ένα μικρότερο εικονίδιο κάτω, μικραίνει μόνο το εικονίδιο
+// (αλλιώς θα φαινόταν κομμένο). Αν δεν χωράει ούτε έτσι, μένει στο κανονικό του μέγεθος και το παράθυρο κυλάει.
+const MODAL_MIN_ICON = 28;
+function modalFitIcon() {
+  let box = document.querySelector('#modal-overlay .modal');
+  let img = box.querySelector('#modal-icon img');
+  if (!img) return;
+  img.style.width = '';
+  let over = () => box.scrollHeight > box.clientHeight;
+  if (!over()) return;
+  let w = img.offsetWidth;
+  while (over() && w > MODAL_MIN_ICON) { w = Math.max(MODAL_MIN_ICON, w - 2); img.style.width = w + 'px'; }
+  if (over()) img.style.width = '';
+}
+window.addEventListener('resize', () => {
+  let ov = document.getElementById('modal-overlay');
+  if (ov && ov.classList.contains('open') && ov.classList.contains('info')) { modalFitLines(); modalFitIcon(); }
+});
 // Γλύψιμο (κεντραρισμένες γραμμές του checkGlyfsima): στοιχίζονται αριστερά, με bullet. Το σεντούκι δείχνει ποιον αφορά:
-// «έγλυψε» = κερδισμένος αυτός που γλύφει (πράσινο), «Η κάσα του παίκτη … γίνεται» = χαμένος εκείνος που του κατέβηκε (κόκκινο).
+// «Έγλυψε» = κερδισμένος αυτός που γλύφει (πράσινο), η μεταβολή κάσας του άλλου = χαμένος εκείνος που του κατέβηκε (κόκκινο).
+// Αναγνωρίζονται και τα παλιά κείμενα («Ο παίκτης … έγλυψε»), που υπάρχουν σε ήδη καταγραμμένους γύρους.
 function modalGlyfsimaLine(line, raw) {
   let t = raw.replace(/<\/?(center|surplus)>/g, '').trim(), kind, color;
-  if (/^Ο παίκτης .+ έγλυψε \d+ κάσα/.test(t)) { kind = 'chest'; color = MB_GREEN; }
-  else if (/^Η κάσα του παίκτη .+ γίνεται \d+/.test(t)) { kind = 'chest'; color = MB_RED; }
-  else if (/^Ο παίκτης .+ κέρδισε \d+ καπίκια/.test(t)) { kind = 'wealth'; color = MB_GREEN; }
-  else if (/^Το πλεόνασμα \d+ από τις κάσες/.test(t)) { kind = 'chest'; color = MB_NEUTRAL; }
+  if (/(^Ο παίκτης .+ έγλυψε|: Έγλυψε) \d+ κάσα/.test(t)) { kind = 'chest'; color = MB_GREEN; }
+  else if (/^Η κάσα του παίκτη .+ γίνεται \d+|: Μεταβολή κάσας -\d+/.test(t)) { kind = 'chest'; color = MB_RED; }
+  else if (/(^Ο παίκτης .+ κέρδισε|: Κέρδισε) \d+ καπίκια/.test(t)) { kind = 'wealth'; color = MB_GREEN; }
+  else if (/^Το πλεόνασμα \d+ από τις κάσες/.test(t)) { kind = 'chest'; color = MB_SURPLUS; }
   else return '';
   return modalBulletRow(kind, color, line.replace('<span class="center-text">', '').replace(/<\/span>\s*$/, ''));
 }
@@ -2288,9 +2462,9 @@ function modalBulletLine(line, raw, diaColor) {
   if (/Μπήκε μέσα/.test(t)) { kind = 'wealth'; color = MB_RED; }   // αμυνόμενος μέσα (του τζογαδόρου η γραμμή είναι τίτλος, χωρίς bullet)
   else if (/Εισπρ|Εισέπρ|Πληρώνεται/.test(t)) { kind = 'wealth'; color = MB_GREEN; }
   else if (/Πληρώνει|Πλήρωσε|πληρώνει/.test(t)) { kind = 'wealth'; color = MB_RED; }
-  else if (/^Η [κΚ]άσα/.test(t)) {
+  else if (/(^|: )(Η [κΚ]άσα|Μεταβολή κάσας)/.test(t)) {
     kind = 'chest';
-    let d = t.match(/κατά:\s*([+\-−])\s*(\d+)/);
+    let d = t.match(/(?:κατά:|Μεταβολή κάσας)\s*([+\-−])\s*(\d+)/);
     color = (!d || +d[2] === 0) ? MB_NEUTRAL : d[1] === '+' ? MB_RED : MB_GREEN;
   }
   else if (/Αφαιρέθηκαν \d+ φιρφίρια/.test(t)) kind = 'worryoff';
@@ -2302,14 +2476,17 @@ function modalBulletLine(line, raw, diaColor) {
 function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
   // Μετά το γλύψιμο ακολουθούν οι γραμμές των φιρφιριών χωρίς αλλαγή γραμμής: χωρίζονται εδώ (ισχύει και για αποθηκευμένα παιχνίδια)
   msg = String(msg).replace(/<\/center>(?=[^\n])/g, '</center>\n');
+  msg = msg.replace(/(κατά:|Μεταβολή κάσας) -0(?!\d)/g, '$1 0');   // μηδενική μεταβολή γράφεται «0», και στους ήδη αποθηκευμένους γύρους
+  msg = modalFullStops(msg);
   modalCompactOff();
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-ok-btn').textContent = 'Το διάβασα';
+  let _isEmptyKasa = (title === 'Οι κάσες είναι άδειες!');
   let _checkTitle = colorTitle || title; // χρήση colorTitle για χρωματισμό ονομάτων αν δοθεί
   let _isOk = (_checkTitle === 'Όλα εντάξει' || _checkTitle === 'Μιζέρια' || _checkTitle === 'Ανοιχτή Μιζέρια');
-  let _isFirModal = (title === 'Φιρφίρια');
+  let _isFirModal = (_checkTitle === 'Φιρφίρια');   // και στις λεπτομέρειες ενός γύρου με φιρφίρια
   let _isNo = (title === 'Απαγορεύεται η Λήξη');
-  let _isMesa = (_checkTitle === 'Τζογαδόρος Μέσα' || _checkTitle === 'Μιζέρια Μέσα' || _checkTitle === 'Ανοιχτή Μιζέρια Μέσα');
+  let _isMesa = (_checkTitle === 'Τζογαδόρος Μέσα' || _checkTitle === 'Μιζέρια Μέσα' || _checkTitle === 'Ανοιχτή Μιζέρια Μέσα' || _checkTitle === 'Αμάν! Η άμυνα μπήκε μέσα');
   let _nameColor = null;
   let _bulletColor = '#C62828';
   if (_checkTitle === 'Όλα εντάξει' || _checkTitle === 'Μιζέρια' || _checkTitle === 'Ανοιχτή Μιζέρια') {
@@ -2328,10 +2505,10 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
   msgHtml = msgHtml.replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
   msgHtml = msgHtml.replace(/&lt;blink&gt;/g,'<span class="blink-text">').replace(/&lt;\/blink&gt;/g,'</span>');
   msgHtml = msgHtml.replace(/&lt;center&gt;/g,'<span class="center-text">').replace(/&lt;\/center&gt;/g,'</span>');
-  // Γλύψιμο κάσας: η γλώσσα εμφανίζεται ΜΙΑ φορά (όσα γλυψίματα κι αν υπάρχουν), στην ίδια γραμμή με το «Το διάβασα», αριστερά
+  // Γλύψιμο κάσας: η γλώσσα εμφανίζεται ΜΙΑ φορά (όσα γλυψίματα κι αν υπάρχουν), πάνω δεξιά στο παράθυρο
   let _hasTongue = /&lt;tongue&gt;/.test(msgHtml);
   msgHtml = msgHtml.replace(/&lt;tongue&gt;/g, '');
-  msgHtml = msgHtml.replace(/&lt;surplus&gt;/g,'<span style="color:#FFDD00">').replace(/&lt;\/surplus&gt;/g,'</span>');
+  msgHtml = msgHtml.replace(/&lt;surplus&gt;/g,'<span style="color:' + MB_SURPLUS + '">').replace(/&lt;\/surplus&gt;/g,'</span>');
   if (_nameColor) {
     let namesSorted = players.slice().sort((a, b) => b.length - a.length);
     namesSorted.forEach(nm => {
@@ -2339,7 +2516,7 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
       let esc = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       // Όνομα παίκτη: ίδιο «αυτοκόλλητο» με των καρτών (φόντο στο χρώμα του παίκτη, λευκό περίγραμμα, λευκό κείμενο)
       let _pc = ['#191970','#E65100','#8B5A3C','#00838F'][players.indexOf(nm)] || '#455A64';
-      msgHtml = msgHtml.replace(new RegExp(esc + '(:?)', 'g'), (m, colon) => `<span style="display:inline-block;vertical-align:baseline;text-indent:0;box-sizing:border-box;background:${_pc};border:1.5px solid #fff;border-radius:10px;padding:1px 9px 3px;line-height:1.1;font-weight:800;font-size:1em;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">${nm}${colon}</span>`);
+      msgHtml = msgHtml.replace(new RegExp(esc + '(:?)', 'g'), (m, colon) => `<span class="mb-chip" style="display:inline-block;vertical-align:baseline;text-indent:0;box-sizing:border-box;background:${_pc};border:1.5px solid #fff;border-radius:10px;padding:1px 9px 3px;line-height:1.1;font-weight:800;font-size:1.3rem;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">${nm}${colon}</span>`);
     });
   }
   // Τυλίγω κάθε γραμμή σε span με hanging indent
@@ -2367,53 +2544,13 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
   // Επαναφορά στοίχισης (μην κολλάει το κεντράρισμα από προηγούμενο "Σφάλμα")
   titleEl.style.textAlign = '';
   document.getElementById('modal-msg').style.textAlign = '';
-  // Εικόνες κάτω από msg
-  if (_isOk || _isMesa || _isFirModal) {
-    // Εικονίδιο ✓/✗/φατσούλα στο κέντρο της κάτω γραμμής· το κουμπί + ρολόι πάνε δεξιά στην ίδια γραμμή (μικρότερο ύψος παραθύρου)
-    let box = document.querySelector('#modal-overlay .modal');
-    let ic = document.createElement('div');
-    ic.id = 'modal-icon';
-    let im = document.createElement('img');
-    im.src = _isOk ? GREEN_TICK_B64 : _isFirModal ? SAD_FACE_B64 : RED_X_B64;
-    im.alt = '';
-    ic.appendChild(im);
-    box.insertBefore(ic, document.getElementById('modal-btns'));
-    box.classList.add('compact-ok');
-    if (_hasTongue) {
-      let tg = document.createElement('div');
-      tg.id = 'modal-tongue';
-      let ti = document.createElement('img');
-      ti.src = TONGUE_B64; ti.alt = '';
-      tg.appendChild(ti);
-      box.insertBefore(tg, ic);
-      _hasTongue = false;
-    }
-  } else if (_isNo) {
-    let imgDiv = document.createElement('div');
-    imgDiv.style.cssText = 'text-align:center;margin:8px 0 4px 0';
-    let imgEl = document.createElement('img');
-    imgEl.src = _isOk ? GREEN_TICK_B64 : _isMesa ? RED_X_B64 : STOP_B64;
-    imgEl.style.cssText = (_isOk || _isMesa) ? 'width:10%;height:auto' : _isNo ? 'width:21%;height:auto' : 'width:30%;height:auto';
-    imgDiv.appendChild(imgEl);
-    document.getElementById('modal-msg').appendChild(imgDiv);
-  }
-  if (_hasTongue) {   // παράθυρο χωρίς συμπαγή διάταξη: μία γλώσσα κεντραρισμένη κάτω από το κείμενο
-    let tDiv = document.createElement('div');
-    tDiv.style.cssText = 'text-align:center;margin:6px 0';
-    tDiv.innerHTML = '<img src="' + TONGUE_B64 + '" style="width:50px;height:auto" alt="">';
-    document.getElementById('modal-msg').appendChild(tDiv);
-  }
-  // Εικονίδιο αναίρεσης (ίδιο με το κουμπί), κεντραρισμένο, μέγεθος όπως "Όλα εντάξει"
-  if (title === 'Αναίρεση') {
-    let uSrc = document.querySelector('#btn-undo img');
-    if (uSrc) {
-      let uDiv = document.createElement('div');
-      uDiv.style.cssText = 'text-align:center;margin:8px 0 4px 0';
-      let uImg = document.createElement('img');
-      uImg.src = uSrc.src; uImg.style.cssText = 'width:10%;height:auto';
-      uDiv.appendChild(uImg);
-      document.getElementById('modal-msg').appendChild(uDiv);
-    }
+  if (_hasTongue) {   // μία γλώσσα, όσα γλυψίματα κι αν υπάρχουν
+    let tg = document.createElement('div');
+    tg.id = 'modal-tongue';
+    let ti = document.createElement('img');
+    ti.src = TONGUE_B64; ti.alt = '';
+    tg.appendChild(ti);
+    document.querySelector('#modal-overlay .modal').appendChild(tg);
   }
   // Χρώμα κουμπιού "Το διάβασα"
   let okBtn = document.getElementById('modal-ok-btn');
@@ -2424,9 +2561,14 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
   } else {
     okBtn.style.background = ''; okBtn.style.color = ''; okBtn.style.border = '';
   }
-  document.getElementById('modal-overlay').style.setProperty('--res-color', _isOk ? '#2E7D32' : _isFirModal ? '#B8860B' : '#C62828');
+  modalForm(
+    _isEmptyKasa || title === 'Όλες οι κάσες μηδενίστηκαν!' ? TREASURE_B64 : _isOk ? GREEN_TICK_B64 : _isFirModal ? SAD_FACE_B64 :
+    _isMesa ? RED_X_B64 : _isNo ? STOP_B64 : title === 'Σφάλμα' ? WARN_B64 : title === 'Αναίρεση' ? modalUndoIcon() : '');
   document.getElementById('modal-cancel-btn').style.display = 'none';
   document.getElementById('modal-overlay').classList.add('open');
+  modalNameColumns();
+  modalFitLines();
+  modalFitIcon();
   window._modalCb = cb || null;
   // Countdown: ελέγχεται μετά από τυχόν αλλαγές του κειμένου του κουμπιού από τον caller
   setTimeout(startModalReadClock, 0);
@@ -2454,6 +2596,7 @@ function showConfirm(title, msg, cbYes) {
   document.getElementById('modal-title').style.textAlign = '';
   document.getElementById('modal-msg').style.textAlign = '';
   document.getElementById('modal-ok-btn').textContent = 'Ναι';
+  msg = modalFullStops(msg.replace(/<\/?center>/g, ''));   // το κείμενο στοιχίζεται αριστερά, όπως σε όλα τα παράθυρα
   // Μετατροπή msg σε HTML
   let msgHtml = msg
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -2471,60 +2614,14 @@ function showConfirm(title, msg, cbYes) {
     return `<span class="modal-line">${line}</span>`;
   }).filter(Boolean).join('');
   document.getElementById('modal-msg').innerHTML = msgHtml;
-  // Εικόνες για επιβεβαίωση/απαγόρευση
-  let _isWarnBelow = (title === 'Τελική Επιβεβαίωση' || title === 'Επιβεβαίωση' || title === 'Νέο Παιχνίδι');
-  if (_isWarnBelow && typeof WARN_B64 !== 'undefined') {
-    // Warning icon ΠΑΝΩ, μήνυμα ΚΑΤΩ από το icon
-    let msgEl = document.getElementById('modal-msg');
-    let savedMsg = msgEl.innerHTML;
-    msgEl.innerHTML = '';
-    let warnDiv = document.createElement('div');
-    warnDiv.style.cssText = 'text-align:center;margin:4px 0 10px 0';
-    let warnImg = document.createElement('img');
-    warnImg.src = WARN_B64;
-    warnImg.style.cssText = 'width:22%;max-width:70px;height:auto';
-    warnDiv.appendChild(warnImg);
-    msgEl.appendChild(warnDiv);
-    let txtDiv = document.createElement('div');
-    txtDiv.style.cssText = 'text-align:center';
-    txtDiv.innerHTML = savedMsg;
-    msgEl.appendChild(txtDiv);
-  }
-  if (title === 'Λήξη Παιχνιδιού' && typeof WARN_B64 !== 'undefined') {
-    let warnDiv = document.createElement('div');
-    warnDiv.style.cssText = 'text-align:center;margin:10px 0 4px 0';
-    let warnImg = document.createElement('img');
-    warnImg.src = WARN_B64;
-    warnImg.style.cssText = 'width:22%;max-width:70px;height:auto';
-    warnDiv.appendChild(warnImg);
-    document.getElementById('modal-msg').appendChild(warnDiv);
-  }
-  // Εικονίδιο αναίρεσης (ίδιο με το κουμπί), κεντραρισμένο, μέγεθος όπως "Όλα εντάξει"
-  if (title === 'Αναίρεση') {
-    let uSrc = document.querySelector('#btn-undo img');
-    if (uSrc) {
-      let uDiv = document.createElement('div');
-      uDiv.style.cssText = 'text-align:center;margin:8px 0 4px 0';
-      let uImg = document.createElement('img');
-      uImg.src = uSrc.src; uImg.style.cssText = 'width:10%;height:auto';
-      uDiv.appendChild(uImg);
-      document.getElementById('modal-msg').appendChild(uDiv);
-    }
-  }
+  // Χωρίς αντίστροφη μέτρηση: εδώ αποφασίζει μόνο ο χρήστης
+  modalForm(title === 'Αναίρεση' ? modalUndoIcon() : WARN_B64, true);
   document.getElementById('modal-overlay').classList.add('open');
   document.getElementById('modal-ok-btn').style.display = 'inline-block';
   let cancelBtn = document.getElementById('modal-cancel-btn');
   cancelBtn.style.display = 'inline-block';
-  // Πράσινο κουμπί Ακύρωσης (ίδιο με "Το διάβασα") για συγκεκριμένα παράθυρα
-  if (title === 'Λήξη Παιχνιδιού' || title === 'Τελική Επιβεβαίωση' || title === 'Αναίρεση' || title === 'Νέο Παιχνίδι' || title === 'Επιβεβαίωση' || title === 'Έξοδος') {
-    cancelBtn.style.background = '#2E7D32';
-    cancelBtn.style.color = '#fff';
-    cancelBtn.style.border = 'none';
-  } else {
-    cancelBtn.style.background = '';
-    cancelBtn.style.color = '';
-    cancelBtn.style.border = '';
-  }
+  modalFitLines();
+  modalFitIcon();
   window._modalCb = cbYes || null;
   window._modalIsConfirm = true;
 }
@@ -2572,7 +2669,7 @@ function checkForSavedGame() {
     // απενεργοποιηθεί νωρίτερα (π.χ. άνοιγμα με αποθηκευμένο παιχνίδι + «Συνέχεια παιχνιδιού»),
     // έμενε νεκρό μετά από λήξη παιχνιδιού + «Νέο Παιχνίδι», μέχρι να κλείσει/ανοίξει η εφαρμογή.
     let startBtn3 = document.getElementById('btn-start');
-    if (startBtn3) { startBtn3.style.opacity = ''; startBtn3.style.pointerEvents = ''; startBtn3.style.cursor = 'pointer'; }
+    if (startBtn3) { startBtn3.style.opacity = ''; startBtn3.style.pointerEvents = ''; startBtn3.style.cursor = ''; }
   }
 }
 
@@ -2588,7 +2685,7 @@ function discardSaved() {
         clearStorage();
         document.getElementById('resume-banner').style.display = 'none';
         let startBtn2 = document.getElementById('btn-start');
-        if (startBtn2) { startBtn2.style.opacity=''; startBtn2.style.pointerEvents=''; startBtn2.style.cursor='pointer'; }
+        if (startBtn2) { startBtn2.style.opacity=''; startBtn2.style.pointerEvents=''; startBtn2.style.cursor=''; }
       });
     }, 100);
   });
@@ -3422,7 +3519,8 @@ function fsSetHideBar(on) {
 }
 function fsClick() { toggleFullscreenSwitch(); }
 
-// Ζουμ της οθόνης του παιχνιδιού ανά 5% (τα παράθυρα και η αρχική οθόνη δεν επηρεάζονται)· κρατιέται στη συσκευή
+// Ζουμ της οθόνης του παιχνιδιού ανά 3% (τα παράθυρα και η αρχική οθόνη δεν επηρεάζονται)· κρατιέται μόνο όσο διαρκεί το
+// τρέχον παιχνίδι: το νέο ξεκινά από 0% (gameZoomReset), ενώ η «Συνέχεια Παιχνιδιού» το ξαναβρίσκει
 const GZ_KEY = 'prefaGameZoom', GZ_MIN = 70, GZ_MAX = 148, GZ_STEP = 3;
 let gameZoom = 100;
 try { let v = parseInt(localStorage.getItem(GZ_KEY), 10); if (v >= GZ_MIN && v <= GZ_MAX) gameZoom = 100 + Math.round((v - 100) / GZ_STEP) * GZ_STEP; } catch(_) {}
@@ -3435,7 +3533,21 @@ function gameZoomStep(dir) {
   try { localStorage.setItem(GZ_KEY, String(gameZoom)); } catch(_) {}
   gameZoomApply();
   window.dispatchEvent(new Event('resize'));   // όσα μετρούν πλάτη (ραδιόφωνο, πλωτό κουμπί, μπάρες) ξαναμετρούν
-  showMiniToast('Ζουμ ' + gameZoom + '%' + (gameZoom === GZ_MIN ? ' (ελάχιστο)' : gameZoom === GZ_MAX ? ' (μέγιστο)' : ''), 1500);
+  showMiniToast(gameZoomText(), 1500);
+}
+// Το μήνυμα δείχνει μόνο τη διαφορά από το μέγεθος που δείχνει ήδη ο browser (το δικό του zoom πολλαπλασιάζεται από πάνω)
+function gameZoomText() {
+  let extra = gameZoom - 100;
+  return 'Πρόσθετο zoom ' + (extra > 0 ? '+' : extra < 0 ? '−' : '') + Math.abs(extra) + '%' +
+    (gameZoom === GZ_MIN ? ' (ελάχιστο)' : gameZoom === GZ_MAX ? ' (μέγιστο)' : '');
+}
+// Νέο παιχνίδι: σβήνει και το αποθηκευμένο zoom (και τις παλιές τιμές). Επιστρέφει true αν άλλαξε το μέγεθος της οθόνης.
+function gameZoomReset() {
+  let changed = gameZoom !== 100;
+  gameZoom = 100;
+  try { localStorage.removeItem(GZ_KEY); } catch(_) {}
+  gameZoomApply();
+  return changed;
 }
 gameZoomApply();
 (function showGameVersion() {
@@ -4320,7 +4432,7 @@ function startVoiceRecognition() {
 function startGame() {
   if (monimosChecked()) applyMonimosLayout();   // μόνιμος τεμπέλης: διασφάλιση θέσης 4 πριν διαβαστούν τα ονόματα
   players = [0,1,2,3].map(i => petalName(i).trim().slice(0, 10));
-  if (players.some(n => !n)) { alert('Συμπλήρωσε όλα τα ονόματα!'); return; }
+  if (players.some(n => !n)) { showModal('Σφάλμα', 'Συμπλήρωσε όλα τα ονόματα!'); return; }
   currentTembelisIdx = parseInt(document.getElementById('init-tembelis').value);
   isMonimos = document.getElementById('monimos-tembelis').checked;
   // Όριο ειδοποίησης σε δευτερόλεπτα (προεπιλογή 24:00 — αλλάζει από το ρολόι)
@@ -4351,12 +4463,13 @@ function startGame() {
   if (isMonimos) kasa[players[currentTembelisIdx]] = 0;   // ο μόνιμος τεμπέλης δεν παίζει → χωρίς κάσα
   roundNumber = 0;
   historyStates = [];
+  let zoomChanged = gameZoomReset();   // πριν εμφανιστεί η οθόνη του παιχνιδιού, ώστε οι μετρήσεις να γίνουν στο σωστό μέγεθος
   buildHistoryHead();
   showScreen('game-screen');
   startGameClock();
   updateScoreBoard();
   nextRoundSetup();
-
+  if (zoomChanged) window.dispatchEvent(new Event('resize'));   // όσα ξαναμετρούν μόνο στο resize (ραδιόφωνο, πλωτό κουμπί, μπάρες)
 }
 
 let _gameClockElapsed = 0;      // συσσωρευμένα δευτερόλεπτα ενεργού παιχνιδιού
@@ -4841,7 +4954,7 @@ function nextRoundSetup() {
 
 function onFirfiriaSelected() {
   if (checkKasaEmpty()) {
-    showModal('Οι κάσες είναι άδειες!', '<center>Οι κάσες είναι άδειες.</center>\n<center>Ζήτησε Λήξη!</center>', null, TREASURE_B64, true);
+    showModal('Οι κάσες είναι άδειες!', 'Οι κάσες είναι άδειες.\nΖήτησε Λήξη!');
     return;
   }
   stopFirfiriaTimer();
@@ -4880,7 +4993,7 @@ function onFirfiriaSelected() {
 
 function onTzogChange(inp) {
   if (checkKasaEmpty()) {
-    showModal('Οι κάσες είναι άδειες!', '<center>Οι κάσες είναι άδειες.</center>\n<center>Ζήτησε Λήξη!</center>', null, TREASURE_B64, true);
+    showModal('Οι κάσες είναι άδειες!', 'Οι κάσες είναι άδειες.\nΖήτησε Λήξη!');
     // Reset επιλογής
     if (inp) { inp.checked = false; }
     return;
@@ -5906,6 +6019,35 @@ function saveState() {
   if (historyStates.length > 20) historyStates.shift();
 }
 
+// Στατιστικά που επηρεάζονται από διόρθωση γύρου
+function applyEditStats(stats, p, oldKap, nkap, oldF, nf) {
+  let s = stats && stats.playerStats && stats.playerStats[p];
+  if (!s) return;
+  // ΑΝΑΛΥΣΗ ΚΕΡΔΩΝ: διορθώσεις καπικιών (η κάσα περνάει αυτόματα μέσω "Από μοίρασμα κάσας")
+  if (nkap !== oldKap) s.an_edit = (s.an_edit || 0) + nkap - oldKap;
+  // Ενημέρωση στατιστικού "Φιρφίρια που έγραψε" με τη διαφορά:
+  // - μεταβολή του θετικού μέρους = αλλαγή γραψίματος
+  // - πιο αρνητική τιμή από πριν = "ξε-γράψιμο" (διόρθωση λάθους γραψίματος)
+  let dPos = Math.max(nf, 0) - Math.max(oldF, 0);
+  let dNeg = Math.min(nf, 0) - Math.min(oldF, 0);
+  let adj = dPos + (dNeg < 0 ? dNeg : 0);
+  s.firfiria_total = Math.max(0, (s.firfiria_total || 0) + adj);
+}
+
+// Διόρθωση του γύρου roundNo: η ίδια αλλαγή περνάει και στις «φωτογραφίες» της αναίρεσης που τραβήχτηκαν ΜΕΤΑ από αυτόν
+// (όσες έχουν roundNumber >= roundNo), ώστε η αναίρεση ενός νεότερου γύρου να μη σβήνει τη διόρθωση
+function applyEditToUndo(roundNo, edits) {
+  historyStates.forEach(st => {
+    if (!(st.roundNumber >= roundNo)) return;
+    edits.forEach(e => {
+      st.kasa[e.p] += e.dk;
+      st.kapikia[e.p] += e.dkap;
+      st.firfiria[e.p] += e.df;
+      applyEditStats(st.gameStats, e.p, e.oldKap, e.nkap, e.oldF, e.nf);
+    });
+  });
+}
+
 function undoRound() {
   if (!historyStates.length) { showModal('Αναίρεση', 'Δεν υπάρχει γύρος για αναίρεση!'); return; }
   showConfirm('Αναίρεση', 'Να αναιρεθεί ο τελευταίος γύρος;', () => {
@@ -5954,7 +6096,7 @@ function calculateRound() {
         firfiria[p] += bvals[i];
         changes[p].firfiria = bvals[i];
         // ΑΝΑΛΥΣΗ: το γράψιμο ΔΕΝ μετράει - μόνο η εξαργύρωση/αφαίρεση (δεν ξέρουμε την εξέλιξη)
-        msg += `♦ Ο παίκτης ${p} έγραψε +${bvals[i]} Φιρφίρια\n`;
+        msg += `♦ ${p}: Έγραψε +${bvals[i]} Φιρφίρια.\n`;
       }
     });
     // ΣΤΑΤΙΣΤΙΚΑ: φιρφίρια
@@ -5979,8 +6121,8 @@ function calculateRound() {
       }
       let mizType = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρια';
       let actualDrop = old - kasa[tzog]; // πόσο πραγματικά κατέβηκε
-      let mizMsg = `<b>Ο τζογαδόρος ${tzog} έβγαλε τη ${mizType}.</b>\n`;
-      mizMsg += `♦ Η κάσα μεταβλήθηκε κατά: -${actualDrop}. Από το ${old} κατέβηκε στο ${kasa[tzog]}\n`;
+      let mizMsg = `<b>${tzog}: Ως τζογαδόρος έβγαλε τη ${mizType}.</b>\n`;
+      mizMsg += `♦ ${tzog}: Μεταβολή κάσας ${actualDrop ? '-' + actualDrop : 0}. Από το ${old} κατέβηκε στο ${kasa[tzog]}.\n`;
       mizMsg += gMsg;
       showModal(mizType, mizMsg, () => checkAllKasaZero());
       roundDescParts.push(mizType + '::' + mizMsg);
@@ -5994,8 +6136,8 @@ function calculateRound() {
         else gameStats.playerStats[tzog].tzog_mesa_anoichti = (gameStats.playerStats[tzog].tzog_mesa_anoichti || 0) + 1;
       }
 let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρια';
-      let mizMesaMsg = `<b>Ο τζογαδόρος ${tzog} μπήκε μέσα στη ${mizType2}.</b>\n`;
-      mizMesaMsg += `♦ Η κάσα ανεβαίνει κατά: +${baseKasa * bTzog}. Από το ${mizOldKasa} ανέβηκε στο ${kasa[tzog]}\n`;
+      let mizMesaMsg = `<b>${tzog}: Ως τζογαδόρος μπήκε μέσα στη ${mizType2}.</b>\n`;
+      mizMesaMsg += `♦ ${tzog}: Μεταβολή κάσας +${baseKasa * bTzog}. Από το ${mizOldKasa} ανέβηκε στο ${kasa[tzog]}.\n`;
       playBeeps(4); playMuttley();
       let mizMesaTitle = mizType2 === 'Μιζέρια' ? 'Μιζέρια Μέσα' : 'Ανοιχτή Μιζέρια Μέσα';
       mesaFlag = true; hfMesa.push(ct === 'mizeria' ? 'miz' : 'anoichti');
@@ -6106,8 +6248,9 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
       let kasaOld = old;
       let kasaNew = kasa[tzog];
       let kasaDiff = kasaOld - kasaNew;
-      let msg = `<b>Ο τζογαδόρος ${tzog} έβγαλε το Συμβόλαιο.</b>\n`;
-      msg += `♦ Η κάσα μεταβλήθηκε κατά: -${kasaDiff}. Από το ${kasaOld} κατέβηκε στο ${kasaNew}\n`;
+      let msg = `<b>${tzog}: Ως τζογαδόρος έβγαλε το συμβόλαιο.</b>\n`;
+      msg += `♦ ${tzog}: Μεταβολή κάσας ${kasaDiff ? '-' + kasaDiff : 0}. Από το ${kasaOld} κατέβηκε στο ${kasaNew}.\n`;
+      msg += declarerPaidLine(tzog, pay1, pay2);
       let bazaStr = activeFir > 0 ? `[${effectivePureVal}+${activeFir}]` : `[${effectivePureVal}]`;
       if (bothPaso) {
         msg += `♦ Και οι δύο αμυνόμενοι πάσο — χωρίς πληρωμές.\n`;
@@ -6168,7 +6311,7 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
       // Τζογ βγαίνει, άμυνα μέσα
       // Ο τζογ ΔΕΝ ανεβάζει κάσα - απλές πληρωμές
       // Ο αμυνόμενος που μπήκε μέσα πληρώνει ΚΑΙ τον τζογ ΚΑΙ τον άλλο αμυνόμενο
-      let msg = `<b>Ο παίκτης ${tzog} έβγαλε ${bTzog} μπάζες.</b>\n♦ Η Κάσα ΔΕΝ κατεβαίνει\n`;
+      let msg = `<b>${tzog}: Ως τζογαδόρος έβγαλε ${bTzog} μπάζες.</b>\n♦ ${tzog}: Η κάσα ΔΕΝ κατεβαίνει.\n`;
 
       // Η αξία μπάζας δεν μπορεί να ξεπεράσει τη συνολική κάσα όλων των παικτών (όπως στον τζογαδόρο που βγαίνει/μπαίνει μέσα)
       let totalKasaAllDef = activePlayersNow().reduce((a,p) => a + kasa[p], 0);
@@ -6222,8 +6365,8 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
         anAdd(tzog, 'an_tzog', total);
         let termStr = n2 > 0 ? `${getTerminology(n1)}+${getTerminology(n2)}` : getTerminology(n1);
         msg += `♦ ${taker}: Μπήκε μέσα ${termStr}.\n`;
-        msg += `  • Πληρώνει ${bTzog}×${bazaStrDef}×{${mult1}} = ${pay1} καπίκια\n`;
-        if (n2 > 0) msg += `  • Πληρώνει ${bTzog}×${bazaStrDef}×{${mult2}} = ${pay2} καπίκια\n`;
+        msg += `  • ${taker}: Πληρώνει ${bTzog}×${bazaStrDef}×{${mult1}} = ${pay1} καπίκια\n`;
+        if (n2 > 0) msg += `  • ${taker}: Πληρώνει ${bTzog}×${bazaStrDef}×{${mult2}} = ${pay2} καπίκια\n`;
         msg += `  • ${tzog}: Πληρώνεται ${n2 > 0 ? pay1 + '+' + pay2 + '=' : ''}${total} καπίκια\n`;
         msg += `♦ ${helper}: Τον είχε πάρει ο παίκτης ${taker}.\n`;
       };
@@ -6347,8 +6490,9 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
       anAdd(def1, 'an_def', pay1);
       anAdd(def2, 'an_def', pay2);
 
-      let msg = `<b>Ο τζογαδόρος ${tzog} μπήκε μέσα ${term}.</b>\n`;
-      msg += `♦ Η κάσα ανεβαίνει κατά: +${penaltyKasa} = [${effectivePureVal}]×{${mult}}. Από το ${kasa[tzog]-penaltyKasa} ανέβηκε στο ${kasa[tzog]}\n`;
+      let msg = `<b>${tzog}: Ως τζογαδόρος μπήκε μέσα ${term}.</b>\n`;
+      msg += `♦ ${tzog}: Μεταβολή κάσας +${penaltyKasa} = [${effectivePureVal}]×{${mult}}. Από το ${kasa[tzog]-penaltyKasa} ανέβηκε στο ${kasa[tzog]}.\n`;
+      msg += declarerPaidLine(tzog, pay1, pay2);
       let bazaStrMesa = activeFir > 0 ? `[${effectivePureVal}+${activeFir}]` : `[${effectivePureVal}]`;
       if (pay1 > 0) msg += `♦ ${def1}: Εισπράττει ${!paso1 ? bDef1 : totalDef}×${bazaStrMesa}×{${mult}} καπίκια = ${pay1} καπίκια\n`;
       if (pay2 > 0) msg += `♦ ${def2}: Εισπράττει ${!paso2 ? bDef2 : totalDef}×${bazaStrMesa}×{${mult}} καπίκια = ${pay2} καπίκια\n`;
@@ -6434,8 +6578,6 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
   else dealerIdx = (dealerIdx + 1); // κυκλικά μεταξύ 3 παικτών
   updateScoreBoard();
   nextRoundSetup();
-  let resWin = document.getElementById('modal-overlay');
-  if (resWin.classList.contains('open')) resWin.classList.add('result');
   setTimeout(announceTembelis, 2500); // 2,5" μετά την καταχώρηση
   saveToStorage();
 }
@@ -6513,6 +6655,7 @@ function editHistoryRow(event) {
   document.getElementById('modal-msg').innerHTML = `<div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:4px 14px">${fieldsHtml}</div>`;
   document.getElementById('modal-cancel-btn').style.display = 'inline-block';
   document.getElementById('modal-ok-btn').textContent = 'Αποθήκευση';
+  modalForm('', true);
   document.getElementById('modal-overlay').classList.add('open');
 
   window._modalCb = () => {
@@ -6543,6 +6686,7 @@ function editHistoryRow(event) {
     });
 
     // Εφαρμογή νέων τιμών από τα inputs
+    let edits = [];
     players.forEach((p, i) => {
       let cell = cells[i+2];
       if (!cell) return;
@@ -6554,22 +6698,15 @@ function editHistoryRow(event) {
       kasa[p]     += nk;
       kapikia[p]  += nkap;
       firfiria[p] += nf;
-      // ΑΝΑΛΥΣΗ ΚΕΡΔΩΝ: διορθώσεις καπικιών (η κάσα περνάει αυτόματα μέσω "Από μοίρασμα κάσας")
-      anAdd(p, 'an_edit', nkap - oldKap);
-      // Ενημέρωση στατιστικού "Φιρφίρια που έγραψε" με τη διαφορά:
-      // - μεταβολή του θετικού μέρους = αλλαγή γραψίματος
-      // - πιο αρνητική τιμή από πριν = "ξε-γράψιμο" (διόρθωση λάθους γραψίματος)
-      if (gameStats.playerStats[p]) {
-        let dPos = Math.max(nf, 0) - Math.max(oldF, 0);
-        let dNeg = Math.min(nf, 0) - Math.min(oldF, 0);
-        let adj = dPos + (dNeg < 0 ? dNeg : 0);
-        gameStats.playerStats[p].firfiria_total = Math.max(0, (gameStats.playerStats[p].firfiria_total || 0) + adj);
-      }
+      applyEditStats(gameStats, p, oldKap, nkap, oldF, nf);
+      let oldK = parseInt(cell.getAttribute('data-k') || '0') || 0;
+      edits.push({p, dk: nk - oldK, dkap: nkap - oldKap, df: nf - oldF, oldKap, nkap, oldF, nf});
       cell.setAttribute('data-k',   nk);
       cell.setAttribute('data-kap', nkap);
       cell.setAttribute('data-f',   nf);
       cell.innerHTML = formatHistoryCell(nk, nkap, nf);
     });
+    applyEditToUndo(parseInt(roundNum, 10), edits);
 
     document.getElementById('modal-ok-btn').textContent = 'Το διάβασα';
     // Προσθέτω * στην καταγραφή αν δεν υπάρχει ήδη
@@ -6586,6 +6723,12 @@ function editHistoryRow(event) {
 // δεν πρέπει να μετράει σε γλύψιμο κάσας, σε αθροίσματα κάσας ή σε ελέγχους. Με 4 παίκτες = όλοι.
 function activePlayersNow() {
   return isMonimos ? players.filter(p => p !== players[currentTembelisIdx]) : players;
+}
+
+// Τι πλήρωσε ο τζογαδόρος στους αμυνόμενους (μπάζες)· χωρίς πληρωμή δεν γράφεται γραμμή
+function declarerPaidLine(tzog, pay1, pay2) {
+  if (pay1 + pay2 <= 0) return '';
+  return `♦ ${tzog}: Πλήρωσε ${pay1 > 0 && pay2 > 0 ? 'στους αμυνόμενους' : 'στον αμυνόμενο'} ${pay1 + pay2} καπίκια.\n`;
 }
 
 function checkGlyfsima(tzog, changes, kasaAmount) {
@@ -6631,7 +6774,7 @@ function checkGlyfsima(tzog, changes, kasaAmount) {
       changes[target].kapikia = (changes[target].kapikia || 0) - bonus;
     }
 
-    msg += `\n<tongue>\n<center>Ο παίκτης ${tzog} έγλυψε ${actualAmount} κάσα από τον παίκτη ${target}</center>\n<center>Η κάσα του παίκτη ${target} από ${kasaBefore} γίνεται ${kasaBefore - actualAmount}</center>\n<center>Ο παίκτης ${tzog} κέρδισε ${bonus} καπίκια</center>`;
+    msg += `\n<tongue>\n<center>${tzog}: Έγλυψε ${actualAmount} κάσα από τον παίκτη ${target}.</center>\n<center>${target}: Μεταβολή κάσας -${actualAmount}. Από το ${kasaBefore} κατέβηκε στο ${kasaBefore - actualAmount}.</center>\n<center>${tzog}: Κέρδισε ${bonus} καπίκια.</center>`;
     remaining -= actualAmount;
   }
 
