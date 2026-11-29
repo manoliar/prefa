@@ -551,7 +551,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .btn-row .btn { padding-top: 5px; padding-bottom: 5px; }   /* −10% ύψος της σειράς κουμπιών (μαζί με τα εικονίδια) */
   /* Πέντε στοιχεία στη σειρά: βάσεις πλάτους ανάλογες με το περιεχόμενο (η «Καταγραφή» θέλει εικονίδιο + λέξη), ώστε σε landscape να μένουν όλα σε μία γραμμή
      και σε στενή οθόνη η σειρά να σπάει σε 2 γραμμές αντί να κόβονται τα κείμενα */
-  #btn-katag { flex: 1.2 1 140px; }
+  #btn-katag { flex: 1.2 1 140px; position: relative; }
+  /* Ροζ δακτύλιος χρόνου των φωνητικών εντολών, αριστερά από την «Καταγραφή» */
+  .vk-ring { position: absolute; pointer-events: none; overflow: visible; }
+  .vk-ring .vk-back { fill: rgba(0,0,0,.45); }
+  .vk-ring .vk-arc { fill: none; stroke: #FF4081; stroke-width: 15; stroke-linecap: round; }
   #btn-undo { flex: 1.1 1 123px; }
   #btn-end { flex: 1 1 91px; }
   .btn-row .btn-split { flex: 1 1 84px; }
@@ -3977,12 +3981,39 @@ setInterval(() => {
   const ring = document.getElementById('voice-ring');
   if (!ring) return;
   const rem = (voiceFollowUp && voiceFollowUp.until) ? voiceFollowUp.until - Date.now() : 0;
-  if (rem <= 0) { if (ring.style.display !== 'none') ring.style.display = 'none'; _vringFU = null; return; }
+  if (rem <= 0) { if (ring.style.display !== 'none') ring.style.display = 'none'; _vringFU = null; voiceKatagRings(null); return; }
   if (_vringFU !== voiceFollowUp) { _vringFU = voiceFollowUp; _vringTotal = rem; }
   ring.style.display = '';
+  const off = String(100 * (1 - Math.min(1, rem / _vringTotal)));
   const c = ring.firstElementChild;
-  if (c) c.setAttribute('stroke-dashoffset', String(100 * (1 - Math.min(1, rem / _vringTotal))));
+  if (c) c.setAttribute('stroke-dashoffset', off);
+  // δίπλα στην «Καταγραφή»: αφού ειπώθηκαν μπάζες και το κουμπί είναι ενεργό (περιμένει την καταγραφή)
+  const kb = document.getElementById('btn-katag');
+  voiceKatagRings(voiceEnabled && voiceFollowUp.bazes && kb && !kb.classList.contains('btn-disabled') ? off : null);
 }, 100);
+
+// Ο ίδιος ροζ δακτύλιος αριστερά από την «Καταγραφή» (κανονικό και πλωτό κουμπί). off=null: σβήνει.
+function voiceKatagRings(off) {
+  document.querySelectorAll('#btn-katag, #katag-float .kf-btn, .kf-gap').forEach(btn => {
+    let r = btn.querySelector('.vk-ring');
+    if (off === null) { if (r) r.remove(); return; }
+    if (!r) {
+      let t = document.createElement('span');
+      t.innerHTML = '<svg class="vk-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="vk-back" cx="50" cy="50" r="48"></circle>' +
+        '<circle class="vk-arc" cx="50" cy="50" r="38" transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray="100"></circle></svg>';
+      r = t.firstChild;
+      btn.appendChild(r);
+    }
+    r.querySelector('.vk-arc').setAttribute('stroke-dashoffset', off);
+    // αμέσως αριστερά από το εικονίδιο· σε στενό κουμπί μικραίνει ώστε να μην το σκεπάζει
+    let im = btn.querySelector('img');
+    if (!im || !btn.offsetWidth) return;
+    let size = Math.max(12, Math.min(22, im.offsetLeft - 4));
+    r.style.width = r.style.height = size + 'px';
+    r.style.left = Math.max(2, im.offsetLeft - size - 3) + 'px';
+    r.style.top = (im.offsetTop + (im.offsetHeight - size) / 2) + 'px';
+  });
+}
 
 let voiceLastHeard = ''; // τελευταία αναγνωρισμένη φράση - για εμφάνιση σε αποτυχία
 
@@ -4115,7 +4146,12 @@ function voiceDoPire(pName) {
   return true;
 }
 
-let voiceFollowUp = null; // παράθυρο συνέχειας: {type:'katagrafi'|'diavasa', until:timestamp}
+let voiceFollowUp = null; // παράθυρο συνέχειας: {type:'any'|'diavasa', until:timestamp, bazes:true αν ειπώθηκαν μπάζες}
+
+// 10 δευτερόλεπτα όπου κάθε εντολή γίνεται δεκτή χωρίς «οκ»· bazes=true: δείχνει δακτύλιο και δίπλα στην «Καταγραφή»
+function voiceOpenWindow(bazes) {
+  voiceFollowUp = { type: 'any', until: Date.now() + 10000, bazes: !!bazes };
+}
 
 function voiceDoKatagrafi() {
   let b = document.getElementById('btn-katag');
@@ -4240,7 +4276,7 @@ function handleVoiceCommand(raw) {
   // --- "φιρφιρια" ---
   if (hasTok('φιρφιρια')) {
     let r = document.querySelector('input[name="tzog-or-fir"]');
-    if (r) { r.checked = true; onFirfiriaSelected(); return; }
+    if (r) { r.checked = true; onFirfiriaSelected(); voiceOpenWindow(); return; }
     voiceBlinkMic(); return;
   }
   // --- "ανοιχτη μιζερια" / "μιζερια" ---
@@ -4257,7 +4293,7 @@ function handleVoiceCommand(raw) {
     let n = voiceWordToNumber(rest[0]);
     if (n !== null) {
       if (voiceClickBazes('bg-tzog', n)) {
-        voiceFollowUp = { type: 'any', until: Date.now() + 10000 };
+        voiceOpenWindow(true);
         return;
       }
       voiceBlinkMic(); return;
@@ -4305,7 +4341,7 @@ function handleVoiceCommand(raw) {
     }
     if (applied > 0) {
       // Μπάζες δόθηκαν: περίμενε "καταγραφή" χωρίς wake word
-      voiceFollowUp = { type: 'any', until: Date.now() + 10000 };
+      voiceOpenWindow(true);
       if (!ok) voiceBlinkMic(); // κάτι εφαρμόστηκε, κάτι όχι
       return;
     }
@@ -4347,7 +4383,7 @@ function handleVoiceCommand(raw) {
   // --- Λογική αποκλεισμού: εκτέλεση της πλησιέστερης γνωστής εντολής (μόνο με wake word) ---
   if (viaWake) {
     let cands = [];
-    cands.push({ t: 'φιρφιρια', act: () => { let r = document.querySelector('input[name="tzog-or-fir"]'); if (r) { r.checked = true; onFirfiriaSelected(); } } });
+    cands.push({ t: 'φιρφιρια', act: () => { let r = document.querySelector('input[name="tzog-or-fir"]'); if (r) { r.checked = true; onFirfiriaSelected(); voiceOpenWindow(); } } });
     cands.push({ t: 'μιζερια', act: () => { let r = document.querySelector('input[name="contract"][value="mizeria"]'); if (r) { r.checked = true; updateContractLabel(); } } });
     cands.push({ t: 'ανιχτιμιζερια', act: () => { let r = document.querySelector('input[name="contract"][value="anoichti"]'); if (r) { r.checked = true; updateContractLabel(); } } });
     cands.push({ t: 'καταγραφι', act: () => { voiceFollowUp = null; voiceDoKatagrafi(); } });
