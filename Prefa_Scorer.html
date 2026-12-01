@@ -756,9 +756,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   #modal-next .mn-label { font-size: .85rem; font-weight: 800; letter-spacing: .02em; text-align: center; white-space: nowrap; }
   #modal-next .mn-label span { display: block; }
   #modal-next .mn-name { font-size: 1.4rem; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* γλύψιμο: η γλώσσα πάνω δεξιά στο παράθυρο, στο ύψος του τίτλου */
+  /* γλύψιμο: η γλώσσα πάνω πάνω, οριζοντίως στο μέσον (πάνω δεξιά είναι τα φιρφίρια) */
   .modal { position: relative; }
-  #modal-tongue { position: absolute; top: .6rem; right: 1rem; pointer-events: none; }
+  #modal-tongue { position: absolute; top: .3rem; left: 50%; transform: translateX(-50%); pointer-events: none; }
+  .modal-overlay > #modal-tongue { top: 10px; }
   #modal-tongue img { width: clamp(34px, 9vw, 50px); height: auto; display: block; }
   .modal.compact-ok > #modal-icon img { width: clamp(34px, 9vw, 58px); height: auto; display: block; }
   .modal-overlay.empty-chest .modal.compact-ok > #modal-icon img { width: clamp(68px, 18vw, 116px); }   /* άδειες / μηδενισμένες κάσες: διπλάσιο εικονίδιο */
@@ -769,6 +770,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .modal.compact-ok #modal-cancel-btn { width: auto; padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
   .modal-overlay.confirm-info .modal.compact-ok > #modal-btns { gap: 16px !important; }
   .modal-overlay.result .blink-text { text-align: left; }
+  /* «Λήξη Πρέφας» και «Τελική Επιβεβαίωση»: όλα στο μέσον, με τα κουμπιά σε δική τους γραμμή κάτω από το εικονίδιο */
+  .modal-overlay.end-confirm .modal.compact-ok > h2, .modal-overlay.end-confirm .modal.compact-ok > .modal-msg { text-align: center; }
+  .modal-overlay.end-confirm .modal-msg .modal-line { display: block; padding-left: 0; text-indent: 0; text-align: center; }
+  .modal-overlay.end-confirm .modal-msg .blink-text { display: block; text-align: center; }
+  .modal-overlay.end-confirm .modal.compact-ok > #modal-icon { grid-column: 1 / -1; margin: 10px 0 14px; }
+  .modal-overlay.end-confirm .modal.compact-ok > #modal-btns { grid-column: 1 / -1; justify-self: center; }
   /* λεπτός ροζ δακτύλιος του περιθωρίου των φωνητικών εντολών, αριστερά από το «Το διάβασα» */
   #voice-ok-ring { flex: 0 0 auto; width: 22px; height: 22px; pointer-events: none; }
   /* ρολόι αυτόματου κλεισίματος + κουμπί παγώματος του χρόνου, στη σειρά του «Το διάβασα» */
@@ -2279,7 +2286,7 @@ function editModalReadSecs() {
 
 // Συμπαγής διάταξη παραθύρου (εικονίδιο ✓/✗ + κουμπί + ρολόι στην ίδια γραμμή): απενεργοποίηση / καθάρισμα
 function modalCompactOff() {
-  document.getElementById('modal-overlay').classList.remove('result', 'info', 'confirm-info', 'fir-record', 'empty-chest');
+  document.getElementById('modal-overlay').classList.remove('result', 'info', 'confirm-info', 'fir-record', 'empty-chest', 'end-confirm');
   document.getElementById('modal-msg').style.fontSize = '';
   document.getElementById('modal-msg').style.paddingRight = '';
   document.getElementById('modal-btns').style.marginTop = '';
@@ -2493,11 +2500,11 @@ function modalFitIcon() {
   while (over() && w > MODAL_MIN_ICON) { w = Math.max(MODAL_MIN_ICON, w - 2); img.style.width = w + 'px'; }
   if (over()) img.style.width = '';
 }
-// Παράθυρο καταγραφής φιρφιριών: πάνω δεξιά «Ενεργά φιρφίρια» και από κάτω τα φιρφίρια κάθε παίκτη, με τα ίδια πλαίσια
+// Παράθυρα ενός γύρου (μετά την «Καταγραφή»): πάντα πάνω δεξιά «Ενεργά φιρφίρια» και από κάτω τα φιρφίρια κάθε παίκτη, με τα ίδια πλαίσια
 // των ραβδογραμμάτων (χωρίς το περιοδικό ζουμ· εδώ είναι μόνιμα λίγο μεγαλύτερα)
 function modalFirPanel() {
   let ov = document.getElementById('modal-overlay');
-  ov.classList.add('fir-record');   // από αυτό καταλαβαίνει και το ρολόι ότι ο χρόνος είναι ο μισός
+  if (!ov.classList.contains('open')) return;
   let total = Object.values(firfiria).reduce((a, b) => a + b, 0);
   let state = total > 0 ? 'active' : 'none';
   let colors = ['#191970','#E65100','#8B5A3C','#00838F'];
@@ -2547,72 +2554,72 @@ function modalTextHits(msg, p) {
   }
   return false;
 }
-// Το κείμενο του παραθύρου δεν περνάει ποτέ κάτω από το πλαίσιο: όπου θα έπεφτε πάνω του, στενεύει από δεξιά
-function modalNarrowFor(panel) {
-  let msg = document.getElementById('modal-msg');
-  for (let pass = 0; pass < 3; pass++) {
-    let p = panel.getBoundingClientRect();
-    if (!modalTextHits(msg, p)) return;
-    let need = Math.ceil(msg.getBoundingClientRect().right - (p.left - 10));
-    if (need <= (parseFloat(msg.style.paddingRight) || 0)) return;
-    msg.style.paddingRight = need + 'px';
-    modalFitLines();
-    modalFitIcon();
-  }
-}
+// ΣΤΑΘΕΡΕΣ θέσεις σε όλα τα παράθυρα γύρου: φιρφίρια πάνω δεξιά, «Επόμενος ΤΕΜΠΕΛΗΣ» δεξιά στο μέσον της οθόνης
+// (αν οι πίνακες των φιρφιριών φτάνουν ως εκεί, αμέσως κάτω τους). Δεν ψάχνουν κενό: τους κάνει χώρο το κείμενο.
 function modalSideFit() {
   let fir = document.getElementById('modal-fir'), next = document.getElementById('modal-next');
+  modalTonguePlace();
   if (!fir && !next) return;
-  document.getElementById('modal-msg').style.paddingRight = '';
-  document.getElementById('modal-btns').style.marginTop = '';
-  Array.from(document.getElementById('modal-msg').children).forEach(el => el.style.paddingRight = '');
-  if (next) next.remove();
+  let ov = document.getElementById('modal-overlay'), box = ov.querySelector('.modal');
+  let msg = document.getElementById('modal-msg'), btns = document.getElementById('modal-btns');
+  btns.style.marginTop = '';
+  Array.from(msg.children).forEach(el => el.style.paddingRight = '');
   modalFitLines();
   modalFitIcon();
-  if (fir) modalNarrowFor(fir);
-  if (next) modalNextArrange(next);
-}
-// ΣΤΑΘΕΡΗ θέση σε όλα τα παράθυρα: δεξιά, στο μέσον της οθόνης. Δεν ψάχνει κενό: του κάνει χώρο το κείμενο.
-// Μόνη εξαίρεση το παράθυρο των φιρφιριών: αν οι πίνακές τους φτάνουν ως το μέσον, μπαίνει αμέσως κάτω από αυτούς.
-function modalNextArrange(panel) {
-  let ov = document.getElementById('modal-overlay');
-  ov.appendChild(panel);
-  let mid = Math.round((ov.clientHeight - panel.offsetHeight) / 2);
-  let fir = document.getElementById('modal-fir');
-  if (fir) mid = Math.max(mid, Math.ceil(fir.getBoundingClientRect().bottom) + 8);
-  panel.style.top = mid + 'px';
-  let box = ov.querySelector('.modal'), msg = document.getElementById('modal-msg'), btns = document.getElementById('modal-btns');
   let over = () => box.scrollHeight > box.clientHeight + 1;
   let overBefore = over();
-  modalNarrowLines(panel);
+  if (next) {
+    let mid = Math.round((ov.clientHeight - next.offsetHeight) / 2);
+    if (fir) mid = Math.max(mid, Math.ceil(fir.getBoundingClientRect().bottom) + 8);
+    next.style.top = mid + 'px';
+  }
+  // χωρίς φιρφίρια φαίνεται μόνο η ετικέτα «Χωρίς Φιρφίρια»: το κείμενο αποφεύγει μόνο αυτήν
+  let panels = [fir && (fir.querySelector('.fir-box.none') ? fir.querySelector('.fir-ac > span') : fir), next].filter(Boolean);
+  modalNarrowLines(panels);
   // αν από το στένεμα αρχίζει να κυλάει ένα παράθυρο που χωρούσε, μικραίνουν λίγο τα γράμματα
   let size = parseFloat(getComputedStyle(msg).fontSize);
   while (!overBefore && over() && size > MODAL_MIN_FONT) {
     size = Math.max(MODAL_MIN_FONT, size - 0.5);
     msg.style.fontSize = size + 'px';
-    modalNarrowLines(panel);
+    modalNarrowLines(panels);
   }
-  // σύντομο παράθυρο φιρφιριών: το «Το διάβασα» κατεβαίνει κάτω από το πλαίσιο
+  // σύντομο παράθυρο: το «Το διάβασα» κατεβαίνει κάτω από τα πλαίσια
   for (let m = 4; m <= 240; m += 4) {
-    let p = panel.getBoundingClientRect(), b = btns.getBoundingClientRect();
-    if (over() || !(b.right > p.left - 8 && b.top < p.bottom + 8 && b.bottom > p.top - 8)) break;
+    let b = btns.getBoundingClientRect();
+    if (over() || !panels.some(el => { let p = el.getBoundingClientRect(); return b.right > p.left - 8 && b.top < p.bottom + 8 && b.bottom > p.top - 8; })) break;
     btns.style.marginTop = m + 'px';
-    modalNarrowLines(panel);
+    modalNarrowLines(panels);
   }
+  modalTonguePlace();
 }
-// Στενεύουν μόνο οι γραμμές που βρίσκονται δίπλα στο πλαίσιο· οι υπόλοιπες κρατούν όλο το πλάτος
-function modalNarrowLines(panel) {
+// Στενεύουν μόνο οι γραμμές που βρίσκονται δίπλα σε πλαίσιο. Σε παράθυρο που κυλάει μετράει και κάθε γραμμή
+// που θα περάσει από το ύψος του πλαισίου καθώς κυλάει, ώστε να μην κρυφτεί ποτέ κείμενο από κάτω του.
+function modalNarrowLines(panels) {
+  let box = document.querySelector('#modal-overlay .modal');
   let lines = Array.from(document.getElementById('modal-msg').children);
   lines.forEach(el => el.style.paddingRight = '');
-  for (let pass = 0; pass < 4; pass++) {
-    let p = panel.getBoundingClientRect(), changed = false;
+  for (let pass = 0; pass < 8; pass++) {
+    let maxScroll = Math.max(0, box.scrollHeight - box.clientHeight), top = box.scrollTop, changed = false;
     lines.forEach(el => {
-      if (el.style.paddingRight || !modalTextHits(el, p)) return;
-      el.style.paddingRight = Math.max(0, Math.ceil(el.getBoundingClientRect().right - (p.left - 10))) + 'px';
-      changed = true;
+      let r = el.getBoundingClientRect(), need = 0;
+      panels.forEach(panel => {
+        let p = panel.getBoundingClientRect();
+        if (r.bottom + top <= p.top - 5 || r.top + top - maxScroll >= p.bottom + 5) return;
+        if (modalTextHits(el, { left: p.left, right: p.right, top: -1e6, bottom: 1e6 }))
+          need = Math.max(need, Math.ceil(r.right - (p.left - 10)));
+      });
+      if (need > (parseFloat(el.style.paddingRight) || 0)) { el.style.paddingRight = need + 'px'; changed = true; }
     });
     if (!changed) return;
   }
+}
+// Η γλώσσα: πάνω πάνω στην οθόνη, οριζοντίως στο μέσον. Σε παράθυρο που κυλάει μένει μέσα του, για να μη σκεπάζει κείμενο.
+function modalTonguePlace() {
+  let tg = document.getElementById('modal-tongue');
+  if (!tg) return;
+  let ov = document.getElementById('modal-overlay'), box = ov.querySelector('.modal');
+  let home = box.scrollHeight > box.clientHeight + 1 ? box : ov;
+  if (tg.parentElement !== home) home.appendChild(tg);
 }
 window.addEventListener('resize', () => {
   let ov = document.getElementById('modal-overlay');
@@ -2746,6 +2753,7 @@ function showModal(title, msg, cb, imgSrc, imgTop, colorTitle) {
   modalNameColumns();
   modalFitLines();
   modalFitIcon();
+  modalTonguePlace();
   window._modalCb = cb || null;
   // Countdown: ελέγχεται μετά από τυχόν αλλαγές του κειμένου του κουμπιού από τον caller
   setTimeout(startModalReadClock, 0);
@@ -2792,6 +2800,7 @@ function showConfirm(title, msg, cbYes) {
   }).filter(Boolean).join('');
   document.getElementById('modal-msg').innerHTML = msgHtml;
   // Χωρίς αντίστροφη μέτρηση: εδώ αποφασίζει μόνο ο χρήστης
+  if (title === 'Λήξη Πρέφας' || title === 'Τελική Επιβεβαίωση') document.getElementById('modal-overlay').classList.add('end-confirm');
   modalForm(title === 'Αναίρεση' ? modalUndoIcon() : WARN_B64, true);
   document.getElementById('modal-overlay').classList.add('open');
   document.getElementById('modal-ok-btn').style.display = 'inline-block';
@@ -6315,7 +6324,7 @@ function calculateRound() {
     let allThreeFir = players.filter(p => p !== players[currentTembelisIdx]);
     allThreeFir.forEach(p => { if (gameStats.playerStats[p] && changes[p] && changes[p].firfiria > 0) gameStats.playerStats[p].firfiria_total += changes[p].firfiria; });
     showModal('Φιρφίρια', msg || 'Κανείς δεν έκανε πάνω από 3 μπάζες.');
-    modalFirPanel();
+    document.getElementById('modal-overlay').classList.add('fir-record');   // από αυτό καταλαβαίνει το ρολόι ότι ο χρόνος είναι ο μισός
     roundDescParts.push('Φιρφίρια::' + (msg || 'Κανείς δεν έκανε πάνω από 3 μπάζες.'));
 
   } else if (ct === 'mizeria' || ct === 'anoichti') {
@@ -6791,6 +6800,7 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
   else dealerIdx = (dealerIdx + 1); // κυκλικά μεταξύ 3 παικτών
   updateScoreBoard();
   nextRoundSetup();
+  modalFirPanel();    // σε κάθε παράθυρο γύρου, πάνω δεξιά: τα φιρφίρια όπως είναι μετά τον γύρο
   modalNextPanel();   // στο παράθυρο του γύρου: ποιος έχει σειρά τώρα (ό,τι λέει και η φωνή)
   setTimeout(announceTembelis, 2500); // 2,5" μετά την καταχώρηση
   saveToStorage();
@@ -7033,7 +7043,7 @@ function endGameClick() {
     showModal('Απαγορεύεται η Λήξη', 'Δεν μπορεί να τελειώσει το παιχνίδι ενώ υπάρχουν φιρφίρια!\n\nΠρέπει πρώτα να παιχτούν και να μηδενιστούν τα φιρφίρια.');
     return;
   }
-  showConfirm('Λήξη Παιχνιδιού', '<center>Θέλεις να τερματίσεις το παιχνίδι;</center>', () => {
+  showConfirm('Λήξη Πρέφας', '<center>Θέλεις να τερματίσεις το παιχνίδι;</center>', () => {
     setTimeout(() => {
       showConfirm('Τελική Επιβεβαίωση', '<center>Είσαι σίγουρος;</center>\n<blink>Δεν υπάρχει επιστροφή!</blink>', () => {
         endGame();
