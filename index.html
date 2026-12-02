@@ -789,7 +789,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .modal.compact-ok #modal-cancel-btn { width: auto; padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
   .modal-overlay.confirm-info .modal.compact-ok > #modal-btns { gap: 16px !important; }
   .modal-overlay.result .blink-text { text-align: left; }
-  /* «Λήξη Πρέφας» και «Τελική Επιβεβαίωση»: όλα στο μέσον, με τα κουμπιά σε δική τους γραμμή κάτω από το εικονίδιο */
+  /* «Λήξη Πρέφας», «Νέο Παιχνίδι» και τα παράθυρα επιβεβαίωσης («Τελική Επιβεβαίωση», «Επιβεβαίωση»): όλα στο μέσον, με τα κουμπιά σε δική τους γραμμή κάτω από το εικονίδιο */
   .modal-overlay.end-confirm .modal.compact-ok > h2, .modal-overlay.end-confirm .modal.compact-ok > .modal-msg { text-align: center; }
   .modal-overlay.end-confirm .modal-msg .modal-line { display: block; padding-left: 0; text-indent: 0; text-align: center; }
   .modal-overlay.end-confirm .modal-msg .blink-text { display: block; text-align: center; }
@@ -932,6 +932,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* το όνομα παίρνει μόνο τον χώρο που περισσεύει: δεν αλλάζει το μήκος της γραμμής ούτε το ύψος της μπάρας */
   #radio-name { flex: 1 1 0; min-width: 0; margin-left: -12px; font-size: 9.5px; font-weight: 700; line-height: 12px; color: #2F7BEA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: hidden; user-select: none; -webkit-user-select: none; }
   #radio-name.on { visibility: visible; }
+  #radio-name .rs-song { font-size: 8.3px; }   /* το τραγούδι λίγο μικρότερο από το όνομα του σταθμού */
 
   /* Suit colors */
   .suit-black { color: #1a1a1a !important; }
@@ -2850,7 +2851,7 @@ function showConfirm(title, msg, cbYes) {
   }).filter(Boolean).join('');
   document.getElementById('modal-msg').innerHTML = msgHtml;
   // Χωρίς αντίστροφη μέτρηση: εδώ αποφασίζει μόνο ο χρήστης
-  if (title === 'Λήξη Πρέφας' || title === 'Τελική Επιβεβαίωση') document.getElementById('modal-overlay').classList.add('end-confirm');
+  if (['Λήξη Πρέφας', 'Τελική Επιβεβαίωση', 'Νέο Παιχνίδι', 'Επιβεβαίωση'].includes(title)) document.getElementById('modal-overlay').classList.add('end-confirm');
   modalForm(title === 'Αναίρεση' ? modalUndoIcon() : WARN_B64, true);
   document.getElementById('modal-overlay').classList.add('open');
   document.getElementById('modal-ok-btn').style.display = 'inline-block';
@@ -3257,8 +3258,39 @@ function radioTitle() {
 function radioNameRender() {
   let n = document.getElementById('radio-name'), c = document.getElementById('radio-cycle');
   let on = typeof radioOn !== 'undefined' && radioOn;
-  if (n) { n.textContent = on ? radioStation().name : ''; n.title = n.textContent; n.classList.toggle('on', on); }
+  if (n) {
+    let st = radioStation(), song = on && radioSong.url === st.url ? radioSong.text : '';
+    n.textContent = on ? st.name : '';
+    if (song) { let sp = document.createElement('span'); sp.className = 'rs-song'; sp.textContent = ' · ' + song; n.appendChild(sp); }
+    n.title = n.textContent; n.classList.toggle('on', on);
+  }
   if (c) c.classList.toggle('on', on);
+  radioSongPoll();
+}
+// Όνομα τραγουδιού: μόνο για σταθμούς με δημόσια διεύθυνση «τώρα παίζει» (το stream δεν δίνει τα ICY metadata στον browser). Τα δεδομένα διαβάζονται κάθε 20" όσο παίζει το ραδιόφωνο.
+const RADIO_NOWPLAYING = {
+  'https://icecast.radiofrance.fr/fip-midfi.mp3': {api: 'https://api.radiofrance.fr/livemeta/live/7/fip_player', get: d => d && d.now && d.now.secondLineSongUuid && d.now.thirdLine ? d.now.thirdLine + ' – ' + d.now.secondLine : ''},
+  'https://link.radiojar.com/radio-apopsi': {api: 'https://www.radiojar.com/api/stations/radio-apopsi/now_playing/', get: d => d && d.title ? (d.artist ? d.artist + ' – ' : '') + d.title : ''},
+  'https://radiostreaming.ert.gr/vintage-radio': {api: 'https://www.ertecho.gr/wp-json/meta/v1/radio/92554', get: d => typeof d === 'string' ? d : ''},   // η σελίδα ertecho.gr/radio/vintageradio παίρνει το τραγούδι από εδώ («Τίτλος - Καλλιτέχνης»)
+  'https://wdvx.streamguys1.com/live': {api: 'https://wdvx.streamguys1.com/status-json.xsl', get: d => { let sr = d && d.icestats && d.icestats.source; if (Array.isArray(sr)) sr = sr[0]; return sr && sr.title ? String(sr.title) : ''; }}
+};
+let radioSong = {url: '', text: ''}, radioSongTimer = 0, radioSongFor = '', radioSongBusy = 0;
+function radioSongPoll() {
+  let on = typeof radioOn !== 'undefined' && radioOn, st = on ? radioStation() : null, np = st ? RADIO_NOWPLAYING[st.url] : null;
+  let want = np ? st.url : '';
+  if (want === radioSongFor) return;
+  radioSongFor = want; clearInterval(radioSongTimer); radioSongTimer = 0;
+  if (radioSong.url !== want) radioSong = {url: '', text: ''};
+  if (!np) return;
+  const tick = () => {
+    let myUrl = st.url, ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000), id = ++radioSongBusy;
+    fetch(np.api, {signal: ac.signal, cache: 'no-store'}).then(r => r.json()).then(d => {
+      if (id !== radioSongBusy || radioSongFor !== myUrl) return;
+      let txt = ''; try { txt = String(np.get(d) || '').replace(/\s+/g, ' ').trim().slice(0, 120); } catch(e) {}
+      if (radioSong.url !== myUrl || radioSong.text !== txt) { radioSong = {url: myUrl, text: txt}; radioNameRender(); }
+    }).catch(() => {}).finally(() => clearTimeout(t));
+  };
+  tick(); radioSongTimer = setInterval(tick, 20000);
 }
 // Κουμπί «επόμενος σταθμός»: πάει κυκλικά στη λίστα των Ρυθμίσεων και κρατιέται στη συσκευή
 function radioCycle() {
