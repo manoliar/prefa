@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d2b12">
+<meta name="robots" content="noindex">
+<title>Χειριστήριο – Το τεφτέρι της πρέφας</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: #0d2b12; color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { padding: 10px 10px 90px; max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 1rem; margin: 0; font-weight: 800; background: linear-gradient(135deg,#43A047,#69F000); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .ttl { display: flex; align-items: flex-end; gap: 7px; min-width: 0; }
+  .ver { font-size: .5rem; line-height: 1; padding-bottom: 3px; color: #fff; letter-spacing: .3px; user-select: none; white-space: nowrap; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #C62828; flex-shrink: 0; }
+  .dot.on { background: #69F000; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+  .card { background: #14401c; border: 1.5px solid #2E7D32; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .lbl { font-size: .8rem; color: #b9e6bf; margin: 0 0 6px; font-weight: 700; }
+  input[type=tel] { width: 100%; font-size: 2rem; letter-spacing: 8px; text-align: center; padding: 10px; border-radius: 10px; border: 2px solid #2E7D32; background: #fff; color: #111; font-family: 'Courier New', monospace; font-weight: 800; }
+  button { font: inherit; color: #fff; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg,#1B5E20,#43A047); font-weight: 800; font-size: 1.05rem; margin-top: 10px; }
+  .btn:disabled { opacity: .35; }
+  .btn.gray { background: #546E7A; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt { flex: 1 1 auto; min-width: 64px; padding: 12px 8px; border-radius: 10px; border: 2px solid #2E7D32; background: #0f3416; font-weight: 800; font-size: 1rem; text-align: center; }
+  .opt.sel { background: linear-gradient(135deg,#2E7D32,#69F000); color: #06210a; border-color: #69F000; }
+  .opt.fir.sel { background: linear-gradient(135deg,#B8860B,#FFD54F); color: #2a1b00; border-color: #FFD54F; }
+  .opt.suit { background: #fff; color: #111; border-color: #fff; font-size: 2.6rem; line-height: 1; min-height: 68px; padding: 6px 4px; }
+  .opt.suit.nt { font-size: 1.5rem; font-weight: 800; color: #1B5E20; min-height: 56px; }
+  .opt.suit.red { color: #d32f2f; }
+  .opt.suit.sel { background: #fff; border-color: #69F000; box-shadow: 0 0 0 3px #69F000; }
+  .opt:disabled, .tick:disabled { opacity: .28; }
+  .name { font-weight: 800; margin: 8px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .name small { font-weight: 600; color: #b9e6bf; }
+  .ticks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .tick { padding: 11px 0; border-radius: 9px; border: 2px solid #2E7D32; background: #0f3416; font-weight: 800; font-size: 1.05rem; }
+  .tick.sel { background: linear-gradient(135deg,#2E7D32,#69F000); color: #06210a; border-color: #69F000; }
+  .mini { padding: 6px 10px; border-radius: 8px; border: 2px solid #546E7A; background: #1d2b30; font-weight: 700; font-size: .85rem; }
+  .mini.sel { background: #FFB300; color: #2a1b00; border-color: #FFB300; }
+  .sum { text-align: center; font-weight: 800; margin: 6px 0 0; }
+  .sum.bad { color: #ff8a80; }
+  .sum.ok { color: #69F000; }
+  .msg { text-align: center; font-size: .9rem; margin: 8px 0 0; min-height: 1.2em; }
+  .msg.err { color: #ff8a80; font-weight: 700; }
+  .big { text-align: center; padding: 40px 10px; }
+  .big .tick-ok { font-size: 4rem; color: #69F000; line-height: 1; }
+  .big div { font-size: 1.3rem; font-weight: 800; margin-top: 10px; }
+  .banner { display: none; background: #7f1d1d; border: 2px solid #ef5350; border-radius: 10px; padding: 10px; text-align: center; font-weight: 800; margin-bottom: 10px; }
+  .banner.on { display: block; }
+  .lock { pointer-events: none; opacity: .4; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay.on { display: flex; }
+  .sheet { background: #14401c; border: 2px solid #69F000; border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; }
+  .sheet h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .sheet p { margin: 4px 0; line-height: 1.35; }
+  .sheet .two { display: flex; gap: 8px; }
+  .sheet .two button { flex: 1; }
+</style>
+</head>
+<body>
+<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.02</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
+<div class="banner" id="banner">Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.</div>
+
+<!-- Οθόνη σύνδεσης -->
+<div class="screen on" id="sConnect">
+  <div class="card">
+    <p class="lbl">Κωδικός που δείχνει το PC (Ρυθμίσεις → Σύνδεση κινητού)</p>
+    <input type="tel" id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+    <button class="btn" id="btnConn">Σύνδεση</button>
+    <div class="msg" id="connMsg"></div>
+  </div>
+</div>
+
+<!-- Οθόνη καταχώρησης -->
+<div class="screen" id="sEntry">
+  <div id="waitBox" class="card" style="display:none"><p class="msg" id="waitMsg" style="font-size:1rem"></p></div>
+  <div id="form">
+    <div class="card">
+      <p class="lbl">Τζογαδόρος ή Φιρφίρια</p>
+      <div class="row" id="rowTzog"></div>
+    </div>
+    <div class="card" id="cardContract" style="display:none">
+      <p class="lbl">Μπάζες συμβολαίου</p>
+      <div class="row" id="rowCb"></div>
+      <div class="row" id="rowMiz" style="margin-top:6px"></div>
+      <p class="lbl" style="margin-top:10px">Χρώμα</p>
+      <div class="row" id="rowSuit"></div>
+    </div>
+    <div class="card" id="cardBazes" style="display:none">
+      <p class="lbl">Μπάζες που έκανε ο καθένας</p>
+      <div id="bazesBox"></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <button class="btn" id="btnSend" disabled>Καταχώρηση</button>
+    <div class="msg" id="entryMsg"></div>
+  </div>
+  <div id="doneBox" class="big" style="display:none"><div class="tick-ok">✓</div><div id="doneTxt">Ο γύρος καταχωρήθηκε</div></div>
+</div>
+
+<!-- Επιβεβαίωση πριν τη στέλνει -->
+<div class="overlay" id="ovConfirm">
+  <div class="sheet">
+    <h2>Επιβεβαίωση γύρου <span id="cfRound"></span></h2>
+    <div id="cfBody"></div>
+    <div class="two" style="margin-top:12px"><button class="btn gray" id="cfNo">Ακύρωση</button><button class="btn" id="cfYes">Επιβεβαίωση</button></div>
+  </div>
+</div>
+
+<script src="peerjs.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PREFIX = 'prefa-ctl-';
+  var $ = function (id) { return document.getElementById(id); };
+  var SUITS = [[2, '♠', ''], [3, '♣', ''], [4, '♦', 'red'], [5, '♥', 'red'], [6, 'Άχροα', 'nt']];
+  var SUIT_NAME = { 2: 'Μπαστούνια', 3: 'Σπαθιά', 4: 'Καρά', 5: 'Κούπες', 6: 'Άχροα' };
+
+  var peer = null, conn = null, connected = false, lastPong = 0, hbTimer = null, retryTimer = null, code = '';
+  var S = { active: false, players: [], tembelis: '', round: 0, empty: false, busy: '' };   // κατάσταση του PC
+  var F = null;        // η φόρμα του γύρου
+  var pending = null;  // γύρος που στάλθηκε και περιμένει απάντηση
+  var doneTimer = 0;
+
+  function show(id) { ['sConnect', 'sEntry'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
+  function setConn(on) {
+    connected = on;
+    $('dot').classList.toggle('on', on);
+    $('banner').classList.toggle('on', !on && $('sEntry').classList.contains('on'));
+    $('form').classList.toggle('lock', !on);
+    render();
+  }
+
+  // ---------- Σύνδεση ----------
+  function cleanup() {
+    clearInterval(hbTimer); hbTimer = null;
+    try { if (conn) conn.close(); } catch (e) {}
+    try { if (peer) peer.destroy(); } catch (e) {}
+    conn = null; peer = null;
+  }
+  function connect(c, silent) {
+    code = c;
+    cleanup();
+    clearTimeout(retryTimer);
+    if (!silent) { $('connMsg').className = 'msg'; $('connMsg').textContent = 'Σύνδεση…'; $('btnConn').disabled = true; }
+    if (!window.Peer) { fail('Δεν φορτώθηκε η βιβλιοθήκη σύνδεσης. Έλεγξε το internet.', silent); return; }
+    peer = new Peer(undefined, { config: { iceServers: [] } });   // χωρίς STUN: μόνο το ίδιο τοπικό δίκτυο (Wi-Fi) με το PC
+    var myPeer = peer, opened = false;
+    var timer = setTimeout(function () { if (!opened && peer === myPeer) fail('Δεν βρέθηκε το PC. Έλεγξε τον κωδικό, ότι είναι ανοιχτή η Σύνδεση κινητού και ότι είσαι στο ίδιο Wi-Fi με το PC.', silent); }, 15000);
+    peer.on('error', function (err) {
+      if (peer !== myPeer) return;
+      clearTimeout(timer);
+      var t = err && err.type;
+      if (t === 'peer-unavailable') fail('Δεν βρέθηκε το PC με αυτόν τον κωδικό.', silent);
+      else fail('Δεν υπάρχει σύνδεση (' + (t || '?') + '). Έλεγξε το internet.', silent);
+    });
+    peer.on('open', function () {
+      if (peer !== myPeer) return;
+      conn = peer.connect(PREFIX + c, { reliable: true });
+      var myConn = conn;
+      conn.on('open', function () {
+        if (conn !== myConn) return;
+        opened = true; clearTimeout(timer);
+        try { localStorage.setItem('prefaCtlCode', c); } catch (e) {}
+        lastPong = Date.now();
+        setConn(true);
+        $('btnConn').disabled = false;
+        show('sEntry');
+        send({ t: 'hello' });
+        hbTimer = setInterval(heartbeat, 3000);
+      });
+      conn.on('data', onData);
+      conn.on('close', function () { if (conn === myConn) lost(); });
+      conn.on('error', function () { if (conn === myConn) lost(); });
+    });
+  }
+  function fail(text, silent) {
+    cleanup();
+    setConn(false);
+    $('btnConn').disabled = false;
+    if ($('sEntry').classList.contains('on')) { scheduleRetry(); return; }
+    $('connMsg').className = 'msg err';
+    $('connMsg').textContent = text;
+  }
+  function lost() {
+    clearInterval(hbTimer); hbTimer = null;
+    setConn(false);
+    if (pending) { pending = null; entryMsg('Δεν επιβεβαιώθηκε η καταχώρηση. Έλεγξε το PC πριν ξαναστείλεις.', true); }
+    scheduleRetry();
+  }
+  function scheduleRetry() {
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(function () { if (!connected && code) connect(code, true); }, 5000);
+  }
+  function heartbeat() {
+    if (!connected) return;
+    if (Date.now() - lastPong > 9000) { cleanup(); lost(); return; }
+    send({ t: 'ping' });
+  }
+  function send(o) { try { if (conn && conn.open) { conn.send(o); return true; } } catch (e) {} return false; }
+  window.addEventListener('offline', function () { if (connected) { cleanup(); lost(); } });
+  window.addEventListener('online', function () { if (!connected && code && $('sEntry').classList.contains('on')) connect(code, true); });
+
+  function onData(d) {
+    if (!d || typeof d !== 'object') return;
+    lastPong = Date.now();
+    if (d.t === 'reject') { code = ''; clearTimeout(retryTimer); cleanup(); setConn(false); show('sConnect'); $('btnConn').disabled = false; $('connMsg').className = 'msg err'; $('connMsg').textContent = d.why || 'Η σύνδεση δεν επιτρέπεται.'; return; }
+    if (d.t === 'state') { S = d; resetIfRoundChanged(); render(); }
+    else if (d.t === 'ack') onAck(d);
+  }
+
+  // ---------- Φόρμα ----------
+  function newForm() {
+    return { tzog: '', fir: false, kind: '', cb: 6, suit: 0, paso: [false, false], pire: [false, false],
+      v: { tzog: 0, def1: 0, def2: 0 }, touched: [], fv: [0, 0, 0], ftouched: [] };
+  }
+  var lastRound = -1;
+  function resetIfRoundChanged() {
+    if (S.round !== lastRound) { lastRound = S.round; F = newForm(); }
+  }
+  function nonTembelis() { return S.players.filter(function (p) { return p !== S.tembelis; }); }
+  function defenders() {   // με τη σειρά του PC: μετά τον τζογαδόρο, χωρίς τον τεμπέλη
+    var i = S.players.indexOf(F.tzog), out = [];
+    for (var k = 1; k <= 3; k++) { var p = S.players[(i + k) % 4]; if (p !== S.tembelis) out.push(p); }
+    return out;
+  }
+  function disabledDef() { return [F.paso[0] || F.pire[1], F.paso[1] || F.pire[0]]; }
+
+  // Ίδιοι κανόνες περιορισμού μπαζών με το PC (άθροισμα 10)
+  function constraints() {
+    var g = ['tzog', 'def1', 'def2'], lim = { tzog: [0, 10], def1: [0, 10], def2: [0, 10] }, forced = {};
+    var dd = disabledDef(), v = F.v;
+    function clampTo(k, lo, hi) { lim[k] = [lo, hi]; if (v[k] < lo || v[k] > hi) v[k] = 0; if (v[k] < lo) v[k] = lo; }
+    if (dd[0] && dd[1]) { v.tzog = 10; v.def1 = 0; v.def2 = 0; forced = { tzog: 1, def1: 1, def2: 1 }; return { lim: lim, forced: forced, active: ['tzog'] }; }
+    if (dd[0] || dd[1]) {
+      var ad = dd[0] ? 'def2' : 'def1', od = dd[0] ? 'def1' : 'def2';
+      v[od] = 0; forced[od] = 1;
+      var tp = F.touched.filter(function (x) { return x === 'tzog' || x === ad; });
+      var G = tp.length ? tp[tp.length - 1] : 'tzog', O = G === 'tzog' ? ad : 'tzog';
+      v[O] = Math.max(0, Math.min(10, 10 - v[G])); forced[O] = 1;
+      return { lim: lim, forced: forced, active: ['tzog', ad] };
+    }
+    var t = F.touched;
+    if (t.length === 1) {
+      var G1 = t[0], rem = Math.max(0, 10 - v[G1]);
+      g.filter(function (x) { return x !== G1; }).forEach(function (x) { clampTo(x, 0, rem); });
+    } else if (t.length >= 2) {
+      var last = t[t.length - 1], prev = t[t.length - 2];
+      var der = g.filter(function (x) { return x !== last && x !== prev; })[0];
+      if (v[last] > 10 - v[prev]) v[last] = 0;
+      if (v[prev] > 10 - v[last]) v[prev] = 0;
+      v[der] = Math.max(0, Math.min(10, 10 - v[prev] - v[last])); forced[der] = 1;
+      lim[prev] = [0, 10 - v[last]]; lim[last] = [0, 10 - v[prev]];
+    }
+    return { lim: lim, forced: forced, active: g };
+  }
+  function firConstraints() {
+    var g = [0, 1, 2], lim = [[0, 10], [0, 10], [0, 10]], forced = [0, 0, 0], v = F.fv, t = F.ftouched;
+    if (t.length === 1) {
+      var rem = Math.max(0, 10 - v[t[0]]);
+      g.forEach(function (x) { if (x !== t[0]) { lim[x] = [0, rem]; if (v[x] > rem) v[x] = 0; } });
+    } else if (t.length >= 2) {
+      var last = t[t.length - 1], prev = t[t.length - 2];
+      var der = g.filter(function (x) { return x !== last && x !== prev; })[0];
+      if (v[last] > 10 - v[prev]) v[last] = 0;
+      if (v[prev] > 10 - v[last]) v[prev] = 0;
+      v[der] = Math.max(0, Math.min(10, 10 - v[prev] - v[last])); forced[der] = 1;
+      lim[prev] = [0, 10 - v[last]]; lim[last] = [0, 10 - v[prev]];
+    }
+    return { lim: lim, forced: forced };
+  }
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function opt(txt, sel, cls, fn) { var b = el('button', 'opt' + (cls ? ' ' + cls : '') + (sel ? ' sel' : ''), txt); b.type = 'button'; b.onclick = fn; return b; }
+
+  function render() {
+    $('roundTag').textContent = S.active ? 'Γύρος ' + S.round : '';
+    if (!$('sEntry').classList.contains('on')) return;
+    var wait = '';
+    if (!S.active) wait = 'Δεν υπάρχει ενεργό παιχνίδι στο PC. Ξεκίνα παιχνίδι εκεί.';
+    else if (S.empty) wait = 'Οι κάσες είναι άδειες. Ζήτησε Λήξη στο PC.';
+    $('waitBox').style.display = wait ? 'block' : 'none';
+    $('waitMsg').textContent = wait;
+    $('form').style.display = (wait || doneTimer) ? 'none' : 'block';
+    $('doneBox').style.display = doneTimer ? 'block' : 'none';
+    if (wait || doneTimer) return;
+    if (!F) F = newForm();
+
+    // 1. τζογαδόρος / φιρφίρια
+    var rt = $('rowTzog'); rt.textContent = '';
+    nonTembelis().forEach(function (p) {
+      rt.appendChild(opt(p, !F.fir && F.tzog === p, '', function () { if (F.tzog === p && !F.fir) return; var nf = newForm(); nf.tzog = p; F = nf; render(); }));
+    });
+    rt.appendChild(opt('Φιρφίρια', F.fir, 'fir', function () { var nf = newForm(); nf.fir = true; F = nf; render(); }));
+
+    // 2. συμβόλαιο: όπως στο PC, χωρίς ξεχωριστό βήμα «Αγορά». Αριθμός ή χρώμα = αγορά, ή ένα από τα δύο κουμπιά μιζέριας
+    var showC = !!F.tzog && !F.fir;
+    $('cardContract').style.display = showC ? 'block' : 'none';
+    if (showC) {
+      var cb = $('rowCb'); cb.textContent = '';
+      [6, 7, 8, 9, 10].forEach(function (n) { cb.appendChild(opt(String(n), F.kind === 'normal' && F.cb === n, '', function () { pickCb(n); })); });
+      var mz = $('rowMiz'); mz.textContent = '';
+      mz.appendChild(opt('Μιζέρια', F.kind === 'mizeria', '', function () { setKind('mizeria'); }));
+      mz.appendChild(opt('Ανοιχτή μιζέρια', F.kind === 'anoichti', '', function () { setKind('anoichti'); }));
+      var su = $('rowSuit'); su.textContent = '';
+      SUITS.forEach(function (s) { su.appendChild(opt(s[1], F.kind === 'normal' && F.suit === s[0], 'suit ' + s[2], function () { pickSuit(s[0]); })); });
+    }
+
+    // 3. μπάζες
+    var showB = F.fir || (F.tzog && (F.kind === 'mizeria' || F.kind === 'anoichti' || (F.kind === 'normal' && F.suit)));
+    $('cardBazes').style.display = showB ? 'block' : 'none';
+    var ok = false;
+    if (showB) {
+      var box = $('bazesBox'); box.textContent = '';
+      var sum = 0, label = '';
+      if (F.fir) {
+        var c = firConstraints(), names = nonTembelis();
+        names.forEach(function (p, i) { box.appendChild(rowTicks(p, '', F.fv[i], c.lim[i], c.forced[i], function (n) { var ix = F.ftouched.indexOf(i); if (ix !== -1) F.ftouched.splice(ix, 1); F.ftouched.push(i); F.fv[i] = n; render(); })); });
+        sum = F.fv[0] + F.fv[1] + F.fv[2]; ok = sum === 10; label = 'Άθροισμα μπαζών: ' + sum + ' / 10';
+      } else if (F.kind === 'mizeria' || F.kind === 'anoichti') {
+        box.appendChild(rowTicks(F.tzog, '(τζογαδόρος)', F.v.tzog, [0, 10], 0, function (n) { F.v.tzog = n; render(); }));
+        ok = true; label = F.v.tzog === 0 ? 'Βγήκε' : 'Μπήκε μέσα (' + F.v.tzog + ' μπάζες)';
+      } else {
+        var cs = constraints(), df = defenders(), dd = disabledDef();
+        var pick = function (k) { return function (n) { var ix = F.touched.indexOf(k); if (ix !== -1) F.touched.splice(ix, 1); F.touched.push(k); F.v[k] = n; render(); }; };
+        box.appendChild(rowTicks(F.tzog, '(τζογαδόρος)', F.v.tzog, cs.lim.tzog, cs.forced.tzog, pick('tzog')));
+        [0, 1].forEach(function (i) {
+          var k = i ? 'def2' : 'def1';
+          var wrap = rowTicks(df[i], '', F.v[k], cs.lim[k], dd[i] ? 1 : cs.forced[k], pick(k), dd[i]);
+          var head = wrap.firstChild;
+          var bp = el('button', 'mini' + (F.paso[i] ? ' sel' : ''), 'Πάσο'); bp.type = 'button';
+          bp.onclick = function () { togglePaso(i); };
+          var br = el('button', 'mini' + (F.pire[i] ? ' sel' : ''), 'Πήρε τον άλλο'); br.type = 'button';
+          br.onclick = function () { togglePire(i); };
+          var holder = el('span'); holder.style.cssText = 'display:flex;gap:6px'; holder.appendChild(bp); holder.appendChild(br);
+          head.appendChild(holder);
+          box.appendChild(wrap);
+        });
+        sum = F.v.tzog + F.v.def1 + F.v.def2;
+        ok = (dd[0] && dd[1]) || sum === 10;
+        label = (dd[0] && dd[1]) ? 'Και οι δύο πάσο: ο τζογαδόρος παίρνει τις 10' : 'Άθροισμα μπαζών: ' + sum + ' / 10';
+      }
+      var se = $('sum'); se.textContent = label; se.className = 'sum ' + (ok ? 'ok' : 'bad');
+    }
+    $('btnSend').disabled = !(connected && ok && !pending);
+  }
+  function rowTicks(name, sub, val, lim, forced, onPick, off) {
+    var w = el('div');
+    var h = el('div', 'name'); var a = el('span'); a.textContent = name + ' '; var s = el('small', '', sub); a.appendChild(s); h.appendChild(a);
+    w.appendChild(h);
+    var g = el('div', 'ticks');
+    for (var n = 0; n <= 10; n++) {
+      (function (n) {
+        var b = el('button', 'tick' + (val === n ? ' sel' : ''), String(n)); b.type = 'button';
+        b.disabled = !!off || !!forced || n < lim[0] || n > lim[1];
+        if (forced && val === n) b.disabled = true;
+        b.onclick = function () { onPick(n); };
+        g.appendChild(b);
+      })(n);
+    }
+    w.appendChild(g);
+    return w;
+  }
+  function setKind(k) {
+    if (F.kind === k) return;
+    var tz = F.tzog; F = newForm(); F.tzog = tz; F.kind = k;
+    if (k === 'normal') { F.cb = 6; F.v.tzog = 6; }
+    render();
+  }
+  // Όπως στο PC: πάτημα αριθμού (ή χρώματος) = Αγορά· χωρίς αριθμό, το χρώμα σημαίνει 6 μπάζες
+  function pickCb(n) {
+    if (F.kind !== 'normal') setKind('normal');
+    F.cb = n; F.v.tzog = n;
+    F.touched = F.touched.filter(function (x) { return x !== 'tzog'; });
+    render();
+  }
+  function pickSuit(s) {
+    if (F.kind !== 'normal') setKind('normal');
+    F.suit = s;
+    render();
+  }
+  function togglePaso(i) {
+    if (F.pire[i]) { F.pire[i] = false; F.paso[i] = true; } else F.paso[i] = !F.paso[i];
+    if (F.paso[i]) { F.pire[0] = false; F.pire[1] = false; }
+    afterDefChange();
+  }
+  function togglePire(i) {
+    if (F.paso[i]) { F.paso[i] = false; F.pire[i] = true; } else F.pire[i] = !F.pire[i];
+    if (F.pire[i]) { F.paso[0] = false; F.paso[1] = false; F.pire[1 - i] = false; }
+    afterDefChange();
+  }
+  function afterDefChange() {
+    var dd = disabledDef();
+    F.touched = (dd[0] && dd[1]) ? [] : ['tzog'];
+    if (!(dd[0] && dd[1]) && F.v.tzog === 10) F.v.tzog = F.cb;
+    if (!dd[0]) F.v.def1 = 0; if (!dd[1]) F.v.def2 = 0;
+    render();
+  }
+
+  // ---------- Αποστολή ----------
+  function summaryLines() {
+    var L = [];
+    if (F.fir) {
+      var n = nonTembelis(); L.push('Φιρφίρια');
+      n.forEach(function (p, i) { L.push(p + ': ' + F.fv[i] + ' μπάζες'); });
+      return L;
+    }
+    L.push('Τζογαδόρος: ' + F.tzog);
+    if (F.kind === 'mizeria' || F.kind === 'anoichti') {
+      L.push((F.kind === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή μιζέρια') + ' – ' + (F.v.tzog === 0 ? 'βγήκε' : 'μπήκε μέσα (' + F.v.tzog + ')'));
+      return L;
+    }
+    L.push('Συμβόλαιο: ' + F.cb + ' ' + SUIT_NAME[F.suit]);
+    var df = defenders(), dd = disabledDef();
+    L.push(F.tzog + ': ' + F.v.tzog + ' μπάζες');
+    [0, 1].forEach(function (i) {
+      var k = i ? 'def2' : 'def1';
+      L.push(df[i] + ': ' + (F.paso[i] ? 'πάσο' : F.pire[i] ? 'πήρε τον άλλο (' + F.v[k] + ')' : dd[i] ? '0' : F.v[k]) + (F.paso[i] || F.pire[i] ? '' : ' μπάζες'));
+    });
+    return L;
+  }
+  function payload() {
+    var p = { t: 'round', id: Date.now(), round: S.round };
+    if (F.fir) { p.kind = 'firfiria'; p.fir = F.fv.slice(); return p; }
+    p.kind = F.kind; p.tzog = F.tzog;
+    if (F.kind === 'normal') {
+      p.cb = F.cb; p.suit = F.suit; p.paso1 = F.paso[0]; p.paso2 = F.paso[1]; p.pire1 = F.pire[0]; p.pire2 = F.pire[1];
+      p.b = { tzog: F.v.tzog, def1: F.v.def1, def2: F.v.def2 };
+      p.active = constraints().active;
+    } else p.b = { tzog: F.v.tzog, def1: 0, def2: 0 };
+    return p;
+  }
+  $('btnSend').onclick = function () {
+    if (!connected) return;
+    $('cfRound').textContent = S.round;
+    var body = $('cfBody'); body.textContent = '';
+    summaryLines().forEach(function (l) { body.appendChild(el('p', '', l)); });
+    $('ovConfirm').classList.add('on');
+  };
+  $('cfNo').onclick = function () { $('ovConfirm').classList.remove('on'); };
+  $('cfYes').onclick = function () {
+    $('ovConfirm').classList.remove('on');
+    if (!connected) { entryMsg('Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.', true); return; }
+    var p = payload();
+    pending = p.id;
+    entryMsg('Αποστολή…', false);
+    $('btnSend').disabled = true;
+    if (!send(p)) { pending = null; entryMsg('Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.', true); render(); return; }
+    // Αν δεν έρθει απάντηση: δεν ξαναστέλνεται μόνο του (για να μη μπει διπλός γύρος)
+    setTimeout(function () {
+      if (pending === p.id) { pending = null; entryMsg('Δεν επιβεβαιώθηκε η καταχώρηση. Έλεγξε το PC πριν ξαναστείλεις.', true); render(); }
+    }, 8000);
+  };
+  function onAck(d) {
+    if (pending !== d.id) return;
+    pending = null;
+    if (d.ok) {
+      entryMsg('', false);
+      $('doneTxt').textContent = 'Ο γύρος ' + S.round + ' καταχωρήθηκε';
+      doneTimer = setTimeout(function () { doneTimer = 0; render(); }, 3000);
+      F = newForm();
+      render();
+    } else {
+      entryMsg(d.why || 'Ο γύρος δεν καταχωρήθηκε.', true);
+      render();
+    }
+  }
+  function entryMsg(t, err) { var m = $('entryMsg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); }
+
+  // ---------- Εκκίνηση ----------
+  $('btnConn').onclick = function () {
+    var c = $('code').value.replace(/\D/g, '');
+    if (c.length !== 4) { $('connMsg').className = 'msg err'; $('connMsg').textContent = 'Γράψε τον κωδικό με 4 ψηφία.'; return; }
+    connect(c, false);
+  };
+  try { var sc = localStorage.getItem('prefaCtlCode'); if (sc) $('code').value = sc; } catch (e) {}
+  F = newForm();
+})();
+</script>
+</body>
+</html>

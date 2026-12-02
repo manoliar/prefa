@@ -40,7 +40,7 @@
   "browserRequirements": "Requires JavaScript. Chrome ή Edge για φωνητικές εντολές.",
   "screenshot": "https://manoliar.github.io/prefa/prefa-screenshot.jpg",
   "image": "https://manoliar.github.io/prefa/prefa-og-v3.jpg",
-  "softwareVersion": "2026.12.02",
+  "softwareVersion": "2026.12.03",
   "author": {"@type": "Person", "name": "manoliar"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
@@ -345,6 +345,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .fs-pick { justify-self: center; width: 40px; height: 36px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
   .fs-pick::before { content: ''; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #546E7A; box-sizing: border-box; }
   .fs-pick[aria-pressed="true"]::before { border: 2px solid #1B5E20; background: radial-gradient(circle, #1B5E20 0 5px, #fff 6px); }
+  .rc-row { display:flex; align-items:center; gap:10px; }
+  .rc-ic { flex-shrink:0; width:34px; height:34px; color:#2E7D32; }
+  .rc-ic svg { width:100%; height:100%; }
+  .rc-url { margin:8px 0 0; text-align:center; font-weight:700; font-size:0.78rem; color:#1B5E20; word-break:break-all; user-select:all; }
+  .rc-code { margin:8px 0 2px; text-align:center; font-family:'Courier New',monospace; font-weight:800; font-size:2rem; letter-spacing:6px; color:#1B5E20; }
+  .rc-btn { margin-top:8px; background:#fff; border:1.5px solid #2E7D32; color:#1B5E20; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:700; font-size:0.85rem; }
+  .rc-btn:disabled { opacity:.5; cursor:default; }
   #fs-reset { margin-top: 10px; background: #fff; border: 1.5px solid #546E7A; color: #37474F; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
   .rd-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 44px 32px; align-items: center; min-height: 44px; border-bottom: 1px solid #e3e7ee; }
   .rd-row .rd-info { cursor: pointer; padding: 4px 0; }
@@ -744,6 +751,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* στο παράθυρο αποτελέσματος το περιεχόμενο φτάνει ως μέσα από το πλαίσιο, ώστε να χωράνε περισσότερες γραμμές χωρίς κύλιση */
   .modal-overlay.result .modal { max-height: calc(100% - 18px); }
   .modal h2 { margin-bottom: 0.4rem; font-size: 1.5rem; color: #fff; }
+  .modal h2 .mt-contract { margin-left: 0.55em; font-size: 0.72em; font-weight: 700; opacity: 0.85; white-space: nowrap; }
   .modal-msg {
     background: #112240;
     border-radius: var(--radius-sm);
@@ -1437,7 +1445,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:8px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0zIDEyVjYuNzVsNi0xLjMydjYuNDh6bTE3LTl2OC43NWwtMTAgLjE1VjUuMjF6TTMgMTNsNiAuMDl2Ni44MWwtNi0xLjE1em0xNyAuMjVWMjJsLTEwLTEuOTFWMTMuMXoiLz48L3N2Zz4=" alt="Windows" style="height:26px;width:26px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMzRERDODQiIGQ9Ik0xOC40NCA1LjU1OXEtMS4wMTUgMS43NDgtMi4wMjggMy40OThxLS4wNTUtLjAyMy0uMTExLS4wNDNhMTIuMSAxMi4xIDAgMCAwLTguNjguMDMzQzcuNTM3IDguODk3IDUuODY4IDYuMDI2IDUuNiA1LjU2YTEgMSAwIDAgMC0uMTQxLS4xOWExLjEwNCAxLjEwNCAwIDAgMC0xLjc2OCAxLjI5OGMxLjk0NyAzLjM3LS4wOTYtLjIxNiAxLjk0OCAzLjM2Yy4wMTcuMDMtLjQ5NS4yNjMtMS4zOTMgMS4wMTdDMi45IDEyLjE3Ni40NTIgMTQuNzcyIDAgMTguOTloMjRhMTEuNyAxMS43IDAgMCAwLS43NDYtMy4wNjhhMTIuMSAxMi4xIDAgMCAwLTIuNzQtNC4xODRhMTIgMTIgMCAwIDAtMi4xMzEtMS42ODdjLjY2LTEuMTIyIDEuMzEyLTIuMjU2IDEuOTY1LTMuMzg1YTEuMTEgMS4xMSAwIDAgMC0uMDA4LTEuMTJhMS4xIDEuMSAwIDAgMC0uODUyLS41MzJjLS41MjItLjA1NC0uOTM5LjMxMy0xLjA0OS41NDVtLS4wNCA4LjQ2Yy4zOTUuNTkzLjMyNCAxLjMzMS0uMTU2IDEuNjVjLS40OC4zMi0xLjE4OC4xLTEuNTgyLS40OTNzLS4zMjQtMS4zMy4xNTYtMS42NWMuNDczLS4zMTYgMS4xODItLjExIDEuNTgyLjQ5NG0tMTEuMTkzLS40OTJjLjQ4LjMyLjU1IDEuMDU4LjE1NiAxLjY1Yy0uMzk0LjU5My0xLjEwMy44MTUtMS41ODQuNDk1Yy0uNDgtLjMyLS41NS0xLjA1OC0uMTU2LTEuNjVjLjQtLjYwMyAxLjEwOS0uODExIDEuNTg0LS40OTUiLz48L3N2Zz4=" alt="Android" style="height:26px;width:26px">
-      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.02</span>
+      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.03</span>
     </div>
 
   </div>
@@ -1647,6 +1655,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <summary>Βοηθητικά μηνύματα (tooltips)</summary>
         <div class="set-sec-body">
           <label class="tt-row"><span class="mut-text">Εμφάνιση tooltips<span class="fs-msg">Τα μικρά μηνύματα που εξηγούν τα κουμπιά και τα ταμπελάκια όταν κρατάς το ποντίκι πάνω τους</span></span><span id="tt-state"></span><input type="checkbox" id="tt-switch" role="switch" aria-label="Εμφάνιση tooltips Ναι/Όχι" onchange="ttMark()"></label>
+        </div>
+      </details>
+      <details class="set-sec" id="set-sec-remote" open>
+        <summary>Σύνδεση κινητού</summary>
+        <div class="set-sec-body">
+          <div class="rc-row"><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 6c-1.627.03-2.562.168-3.195.812C4 7.632 4 8.953 4 11.595v4.802c0 2.641 0 3.962.805 4.783c.806.82 2.102.82 4.695.82s3.89 0 4.695-.82c.805-.821.805-2.142.805-4.783v-2.901m-2.5-6.631a4 4 0 0 1 5 .01M15 10h.01M10 3.755a8 8 0 0 1 10 0M9 19h1"/></svg></span><span class="mut-text">Το κινητό στέλνει τους γύρους στο PC<span class="fs-msg">Ανοίγεις στο κινητό τη σελίδα που γράφεται παρακάτω και γράφεις τον κωδικό. Χρειάζεται internet και στις δύο συσκευές. Η εφαρμογή δουλεύει κανονικά και χωρίς αυτό.</span></span></div>
+          <div id="rc-url" class="rc-url" style="display:none"></div>
+          <div id="rc-code" class="rc-code" style="display:none"></div>
+          <div class="fs-msg" id="rc-msg"></div>
+          <div class="rd-btns"><button type="button" id="rc-start" class="rc-btn" onclick="rcStart()">Σύνδεση κινητού</button><button type="button" id="rc-stop" class="rc-btn" onclick="rcStop()" style="display:none">Διακοπή</button></div>
         </div>
       </details>
       <details class="set-sec" id="set-sec-firsounds" open>
@@ -7124,12 +7142,22 @@ let mizType2 = ct === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή Μιζέρ�
   else dealerIdx = (dealerIdx + 1); // κυκλικά μεταξύ 3 παικτών
   updateScoreBoard();
   nextRoundSetup();
+  if (ct === 'normal') modalContractTag(contractText);   // στον τίτλο του παραθύρου: το συμβόλαιο, π.χ. «7 Κούπες», ό,τι κι αν βγήκε
   modalFirPanel();    // σε κάθε παράθυρο γύρου, πάνω δεξιά: τα φιρφίρια όπως είναι μετά τον γύρο
   modalNextPanel();   // στο παράθυρο του γύρου: ποιος έχει σειρά τώρα (ό,τι λέει και η φωνή)
   setTimeout(announceTembelis, 2500); // 2,5" μετά την καταχώρηση
   saveToStorage();
 }
 
+// Το συμβόλαιο δίπλα στον τίτλο του παραθύρου γύρου (πρώτη γραμμή, πάνω πάνω)
+function modalContractTag(txt) {
+  let t = document.getElementById('modal-title');
+  if (!t || !txt) return;
+  let sp = document.createElement('span');
+  sp.className = 'mt-contract';
+  sp.textContent = txt;
+  t.appendChild(sp);
+}
 function showRoundDescription(td) {
   let tr = td.closest('tr');
   if (!tr) return;
@@ -7144,6 +7172,7 @@ function showRoundDescription(td) {
     if (src) ring.appendChild(src.cloneNode(true));
     num.textContent = roundNum; ring.appendChild(num);
     document.getElementById('modal-title').replaceChildren(ring);
+    if (tr.getAttribute('data-ctype') === 'normal') { let c1 = tr.querySelectorAll('td')[1]; if (c1) modalContractTag(c1.textContent.trim()); }   // και στις λεπτομέρειες από το ιστορικό
   };
   if (!desc) { showModal(`Γύρος: ${roundNum}`, 'Δεν υπάρχουν αποθηκευμένες λεπτομέρειες για αυτόν τον γύρο.'); setBadgeTitle(); return; }
   showModal(`Γύρος: ${roundNum}`, desc, null, null, false, dtitle);
@@ -8267,6 +8296,241 @@ window.addEventListener('load', checkForSavedGame);
     clearTimeout(pressTimer);
     hideTip();
   }, {passive: true});
+})();
+</script>
+
+<script>
+// ===== Σύνδεση κινητού (το PC είναι ο «host»: δέχεται γύρους από τη σελίδα controller.html του κινητού) =====
+// Η βιβλιοθήκη PeerJS (peerjs.min.js) φορτώνεται ΜΟΝΟ όταν πατηθεί «Σύνδεση κινητού»· χωρίς internet η εφαρμογή δουλεύει όπως πριν.
+// Ο γύρος του κινητού περνάει από την ίδια φόρμα και την ίδια calculateRound() με την καταχώρηση από το PC, άρα βγαίνει ακριβώς το ίδιο παράθυρο πληροφοριών.
+var RC = { peer: null, conns: [], code: '', opening: false };
+var RC_PREFIX = 'prefa-ctl-';
+function rcMsg(t) { var e = document.getElementById('rc-msg'); if (e) e.textContent = t || ''; }
+function rcUi() {
+  var on = !!RC.peer, codeEl = document.getElementById('rc-code');
+  if (!codeEl) return;
+  codeEl.style.display = on && RC.code ? 'block' : 'none';
+  codeEl.textContent = RC.code;
+  var urlEl = document.getElementById('rc-url');
+  urlEl.style.display = on && RC.code ? 'block' : 'none';
+  urlEl.textContent = 'https://manoliar.github.io/prefa/controller.html';   // πάντα η δημόσια διεύθυνση (το κινητό δεν βλέπει τον φάκελο του PC)
+  document.getElementById('rc-start').style.display = on ? 'none' : '';
+  document.getElementById('rc-stop').style.display = on ? '' : 'none';
+  if (on && RC.code) rcMsg(RC.conns.length ? ('Συνδεδεμένα κινητά: ' + RC.conns.length) : 'Έτοιμο. Γράψε αυτόν τον κωδικό στο κινητό.');
+}
+function rcLoadLib() {
+  return new Promise(function (res, rej) {
+    if (window.Peer) return res();
+    var s = document.createElement('script');
+    s.src = 'peerjs.min.js';
+    s.onload = function () { window.Peer ? res() : rej(new Error('lib')); };
+    s.onerror = function () { rej(new Error('lib')); };
+    document.head.appendChild(s);
+  });
+}
+function rcStart() {
+  if (RC.peer || RC.opening) return;
+  RC.opening = true;
+  rcMsg('Σύνδεση…');
+  rcLoadLib().then(function () {
+    var code = '';
+    try { code = localStorage.getItem('prefaRcCode') || ''; } catch (e) {}
+    if (!/^\d{4}$/.test(code)) code = String(1000 + Math.floor(Math.random() * 9000));
+    rcOpen(code, 0);
+  }).catch(function () {
+    RC.opening = false;
+    rcMsg('Δεν φορτώθηκε η σύνδεση κινητού. Χρειάζεται internet.');
+  });
+}
+function rcOpen(code, tries) {
+  var peer;
+  try { peer = new Peer(RC_PREFIX + code, { config: { iceServers: [] } }); } catch (e) { RC.opening = false; rcMsg('Δεν ξεκίνησε η σύνδεση κινητού.'); return; }
+  RC.peer = peer; RC.code = code;
+  peer.on('open', function () {
+    RC.opening = false;
+    try { localStorage.setItem('prefaRcCode', code); } catch (e) {}
+    rcUi();
+  });
+  peer.on('connection', rcAccept);
+  peer.on('disconnected', function () {
+    if (RC.peer !== peer) return;
+    rcMsg('Χάθηκε η επαφή με τον διακομιστή σύνδεσης. Ξαναδοκιμάζω…');
+    setTimeout(function () { try { if (RC.peer === peer && !peer.destroyed) peer.reconnect(); } catch (e) {} }, 3000);
+  });
+  peer.on('error', function (err) {
+    if (RC.peer !== peer) return;
+    if (err && err.type === 'unavailable-id' && tries < 6) {
+      RC.peer = null; try { peer.destroy(); } catch (e) {}
+      try { localStorage.removeItem('prefaRcCode'); } catch (e) {}
+      rcOpen(String(1000 + Math.floor(Math.random() * 9000)), tries + 1);
+      return;
+    }
+    if (err && (err.type === 'network' || err.type === 'server-error' || err.type === 'socket-error' || err.type === 'socket-closed')) { rcMsg('Δεν υπάρχει σύνδεση με τον διακομιστή. Έλεγξε το internet.'); return; }
+    rcMsg('Σφάλμα σύνδεσης (' + (err && err.type || '?') + ').');
+  });
+}
+function rcStop() {
+  RC.conns.slice().forEach(function (c) { try { c.close(); } catch (e) {} });
+  RC.conns = [];
+  if (RC.peer) { try { RC.peer.destroy(); } catch (e) {} }
+  RC.peer = null; RC.code = ''; RC.opening = false;
+  rcUi(); rcMsg('Η σύνδεση κινητού έκλεισε.');
+}
+// Επιτρέπεται μόνο το ίδιο τοπικό δίκτυο (Wi-Fi): χωρίς STUN/TURN δεν υπάρχει άλλη διαδρομή, και επιπλέον ελέγχεται η διεύθυνση της απέναντι συσκευής
+function rcLocalAddr(a) {
+  a = String(a || '').toLowerCase();
+  if (!a) return true;
+  if (/\.local$/.test(a)) return true;
+  if (/^(10\.|192\.168\.|169\.254\.|127\.)/.test(a) || /^172\.(1[6-9]|2\d|3[01])\./.test(a)) return true;
+  return /^(fe80|fc|fd|::1)/.test(a);
+}
+function rcLanOk(c) {
+  var pc = c.peerConnection;
+  if (!pc || !pc.getStats) return Promise.resolve(true);
+  return pc.getStats().then(function (rep) {
+    var all = {}, pairId = null, pair = null;
+    rep.forEach(function (r) { all[r.id] = r; if (r.type === 'transport' && r.selectedCandidatePairId) pairId = r.selectedCandidatePairId; });
+    if (pairId) pair = all[pairId];
+    if (!pair) rep.forEach(function (r) { if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.nominated || r.selected)) pair = r; });
+    var rem = pair && all[pair.remoteCandidateId];
+    if (!rem) return true;
+    if (rem.candidateType === 'srflx' || rem.candidateType === 'relay') return false;
+    return rcLocalAddr(rem.address || rem.ip);
+  }).catch(function () { return true; });
+}
+function rcAccept(c) {
+  c.on('open', function () {
+    setTimeout(function () {
+      rcLanOk(c).then(function (ok) {
+        if (!ok) { try { c.send({ t: 'reject', why: 'Η σύνδεση επιτρέπεται μόνο όταν το κινητό είναι στο ίδιο Wi-Fi με το PC.' }); } catch (e) {} setTimeout(function () { try { c.close(); } catch (e) {} }, 400); }
+      });
+    }, 1500);
+    RC.conns.push(c);
+    rcUi();
+    try { c.send(rcState()); } catch (e) {}
+  });
+  c.on('data', function (d) { rcData(c, d); });
+  var gone = function () { RC.conns = RC.conns.filter(function (x) { return x !== c; }); rcUi(); };
+  c.on('close', gone);
+  c.on('error', gone);
+}
+function rcBusy() {
+  var ov = document.getElementById('modal-overlay');
+  if (ov && ov.classList.contains('open') && window._modalIsConfirm) return 'Το PC έχει ανοιχτό παράθυρο επιβεβαίωσης.';
+  var so = document.getElementById('set-overlay');
+  if (so && getComputedStyle(so).display !== 'none') return 'Το PC έχει ανοιχτό το παράθυρο ρυθμίσεων.';
+  var rt = document.getElementById('rt-overlay');
+  if (rt && getComputedStyle(rt).display !== 'none') return 'Το PC έχει ανοιχτό παράθυρο.';
+  return '';
+}
+function rcState() {
+  var gs = document.getElementById('game-screen');
+  var inGame = !!(gs && gs.classList.contains('active') && players && players.length === 4);
+  if (!inGame) return { t: 'state', active: false };
+  return { t: 'state', active: true, players: players.slice(), tembelis: players[currentTembelisIdx], round: roundNumber + 1, empty: checkKasaEmpty(), busy: rcBusy() };
+}
+function rcBroadcast() {
+  if (!RC.conns.length) return;
+  var s = rcState();
+  RC.conns.forEach(function (c) { try { c.send(s); } catch (e) {} });
+}
+function rcData(c, d) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'ping') { try { c.send({ t: 'pong' }); } catch (e) {} }
+  else if (d.t === 'hello') { try { c.send(rcState()); } catch (e) {} }
+  else if (d.t === 'round') rcApply(c, d);
+}
+function rcApply(c, d) {
+  var reply = function (ok, why) { try { c.send({ t: 'ack', id: d.id, ok: ok, why: why || '' }); } catch (e) {} };
+  var st = rcState();
+  if (!st.active) return reply(false, 'Δεν υπάρχει ενεργό παιχνίδι στο PC.');
+  if (d.round !== st.round) { reply(false, 'Ο γύρος ' + d.round + ' έχει ήδη καταχωρηθεί. Τώρα παίζεται ο ' + st.round + '.'); try { c.send(st); } catch (e) {} return; }
+  if (st.empty) return reply(false, 'Οι κάσες είναι άδειες. Ζήτησε Λήξη στο PC.');
+  var busy = rcBusy();
+  if (busy) return reply(false, busy);
+  // Αν είναι ανοιχτό το παράθυρο πληροφοριών του προηγούμενου γύρου, κλείνει όπως με «Το διάβασα»
+  var ov = document.getElementById('modal-overlay');
+  if (ov && ov.classList.contains('open')) document.getElementById('modal-ok-btn').click();
+  var res;
+  try { res = rcFill(d); } catch (e) { res = 'Σφάλμα στο PC: ' + e.message; }
+  if (res !== true) { nextRoundSetup(); return reply(false, res); }
+  var b = document.getElementById('btn-katag');
+  if (!b || b.classList.contains('btn-disabled')) { nextRoundSetup(); return reply(false, 'Το PC δεν δέχτηκε τα στοιχεία του γύρου.'); }
+  var before = roundNumber;
+  calculateRound();
+  if (roundNumber === before) {   // π.χ. λάθος άθροισμα μπαζών: κλείνει το παράθυρο σφάλματος και καθαρίζει η φόρμα
+    var ov2 = document.getElementById('modal-overlay');
+    if (ov2 && ov2.classList.contains('open')) document.getElementById('modal-ok-btn').click();
+    nextRoundSetup();
+    return reply(false, 'Ο γύρος δεν έγινε δεκτός (έλεγξε το άθροισμα των μπαζών).');
+  }
+  reply(true);
+}
+function rcFill(d) {
+  // Το PC δέχεται τις μπάζες με περιορισμούς που εξαρτώνται από τη σειρά πατήματος (π.χ. με συμβόλαιο 7 ο τζογαδόρος ξεκινά 7 και οι αμυνόμενοι δεν ανεβαίνουν πάνω από 3).
+  // Δοκιμάζονται λοιπόν με τη σειρά οι δυνατές σειρές των δύο ομάδων που ορίζονται· η τρίτη υπολογίζεται μόνη της.
+  var orders;
+  if (d.kind === 'firfiria') orders = [['fir0','fir1'],['fir1','fir0'],['fir0','fir2'],['fir2','fir0'],['fir1','fir2'],['fir2','fir1']];
+  else if (d.kind === 'normal' && (d.active || []).length === 3) orders = [['tzog','def1'],['tzog','def2'],['def1','def2'],['def1','tzog'],['def2','def1'],['def2','tzog']];
+  else if (d.kind === 'normal' && (d.active || []).length === 2) { var ad = d.active.indexOf('def1') !== -1 ? 'def1' : 'def2'; orders = [['tzog'], [ad]]; }
+  else orders = [[]];
+  var last = 'Μη έγκυρες μπάζες.';
+  for (var i = 0; i < orders.length; i++) {
+    var r = rcFillOnce(d, orders[i]);
+    if (r === true) return true;
+    last = r;
+  }
+  return last;
+}
+function rcFillOnce(d, order) {
+  nextRoundSetup();   // καθαρή φόρμα
+  var q = function (s) { return document.querySelector(s); };
+  var clickKeys = function () {
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i], gid, val;
+      if (k.indexOf('fir') === 0) { gid = 'bg-' + k; val = (d.fir || [])[+k.slice(3)]; }
+      else { gid = 'bg-' + k; val = d.b[k]; }
+      if (!voiceClickBazes(gid, val)) return false;
+    }
+    return true;
+  };
+  if (d.kind === 'firfiria') {
+    var rf = q('input[name="tzog-or-fir"]'); if (!rf) return 'Λείπει το κουμπί φιρφιριών.';
+    rf.checked = true; onFirfiriaSelected();
+    var f = d.fir || [];
+    if (!clickKeys()) return 'Μη έγκυρες μπάζες φιρφιριών.';
+    for (var i = 0; i < 3; i++) if (getBazesVal('bg-fir' + i) !== f[i]) return 'Οι μπάζες φιρφιριών δεν συμφωνούν.';
+    return true;
+  }
+  var rT = q('input[name="tzog"][value="' + d.tzog + '"]');
+  if (!rT) return 'Άγνωστος τζογαδόρος.';
+  rT.checked = true; onTzogChange(rT);
+  var kind = d.kind;
+  if (kind !== 'normal' && kind !== 'mizeria' && kind !== 'anoichti') return 'Άγνωστο συμβόλαιο.';
+  var rC = q('input[name="contract"][value="' + kind + '"]'); if (!rC) return 'Άγνωστο συμβόλαιο.';
+  rC.checked = true; updateContractLabel();
+  if (kind !== 'normal') {
+    if (!voiceClickBazes('bg-tzog', d.b.tzog) || getBazesVal('bg-tzog') !== d.b.tzog) return 'Μη έγκυρες μπάζες.';
+    return true;
+  }
+  var lb = document.getElementById('lbl-b' + d.cb); if (!lb) return 'Μη έγκυρο συμβόλαιο.';
+  selectContractBazes(d.cb, lb);
+  var rs = q('input[name="suit"][value="' + d.suit + '"]'); if (!rs) return 'Άγνωστο χρώμα.';
+  rs.checked = true; updateSuitLabel();
+  if (d.paso1) togglePasoBtn('bg-def1', 'paso1');
+  if (d.paso2) togglePasoBtn('bg-def2', 'paso2');
+  if (d.pire1) togglePireBtn(1);
+  if (d.pire2) togglePireBtn(2);
+  if (!clickKeys()) return 'Μη έγκυρες μπάζες.';
+  if (getBazesVal('bg-tzog') !== d.b.tzog || getBazesVal('bg-def1') !== d.b.def1 || getBazesVal('bg-def2') !== d.b.def2) return 'Οι μπάζες δεν συμφωνούν με τους κανόνες του PC.';
+  return true;
+}
+// Όποτε ετοιμάζεται νέος γύρος ή αλλάζει οθόνη, τα συνδεδεμένα κινητά παίρνουν την τρέχουσα κατάσταση
+(function () {
+  var nr = nextRoundSetup;
+  nextRoundSetup = function () { var r = nr.apply(this, arguments); setTimeout(rcBroadcast, 0); return r; };
+  var ss = showScreen;
+  showScreen = function () { var r = ss.apply(this, arguments); setTimeout(rcBroadcast, 0); return r; };
 })();
 </script>
 
