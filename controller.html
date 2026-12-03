@@ -338,7 +338,7 @@
         sum = F.fv[0] + F.fv[1] + F.fv[2]; ok = sum === 10; label = 'Άθροισμα μπαζών: ' + sum + ' / 10';
       } else if (F.kind === 'mizeria' || F.kind === 'anoichti') {
         box.appendChild(rowTicks(F.tzog, '(τζογαδόρος)', F.v.tzog, [0, 10], 0, function (n) { F.v.tzog = n; render(); }));
-        ok = true; label = F.v.tzog === 0 ? 'Βγήκε' : 'Μπήκε μέσα (' + F.v.tzog + ' μπάζες)';
+        ok = true; label = F.v.tzog === 0 ? 'Βγήκε' : 'Μπήκε μέσα (' + bz(F.v.tzog) + ')';
       } else {
         var cs = constraints(), df = defenders(), dd = disabledDef();
         var pick = function (k) { return function (n) { var ix = F.touched.indexOf(k); if (ix !== -1) F.touched.splice(ix, 1); F.touched.push(k); F.v[k] = n; render(); }; };
@@ -417,11 +417,12 @@
   }
 
   // ---------- Αποστολή ----------
+  function bz(n) { return n + (n === 1 ? ' μπάζα' : ' μπάζες'); }
   function summaryLines() {
     var L = [];
     if (F.fir) {
       var n = nonTembelis(); L.push('Φιρφίρια', '');   // '' = κενή γραμμή
-      n.forEach(function (p, i) { L.push(p + ': ' + F.fv[i] + ' μπάζες'); });
+      n.forEach(function (p, i) { L.push(p + ': ' + bz(F.fv[i])); });
       return L;
     }
     L.push('Τζογαδόρος: ' + F.tzog);
@@ -431,10 +432,10 @@
     }
     L.push('Συμβόλαιο: ' + F.cb + ' ' + SUIT_NAME[F.suit], '');
     var df = defenders(), dd = disabledDef();
-    L.push(F.tzog + ': ' + F.v.tzog + ' μπάζες');
+    L.push(F.tzog + ': ' + bz(F.v.tzog));
     [0, 1].forEach(function (i) {
       var k = i ? 'def2' : 'def1';
-      L.push(df[i] + ': ' + (F.paso[i] ? 'πάσο' : F.pire[i] ? 'πήρε τον άλλο (' + F.v[k] + ')' : dd[i] ? '0' : F.v[k]) + (F.paso[i] || F.pire[i] ? '' : ' μπάζες'));
+      L.push(df[i] + ': ' + (F.paso[i] ? 'πάσο' : F.pire[i] ? 'πήρε τον άλλο (' + F.v[k] + ')' : bz(dd[i] ? 0 : F.v[k])));
     });
     return L;
   }
