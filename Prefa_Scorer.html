@@ -1661,7 +1661,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <summary>Σύνδεση κινητού</summary>
         <div class="set-sec-body">
           <div class="rc-row"><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 6c-1.627.03-2.562.168-3.195.812C4 7.632 4 8.953 4 11.595v4.802c0 2.641 0 3.962.805 4.783c.806.82 2.102.82 4.695.82s3.89 0 4.695-.82c.805-.821.805-2.142.805-4.783v-2.901m-2.5-6.631a4 4 0 0 1 5 .01M15 10h.01M10 3.755a8 8 0 0 1 10 0M9 19h1"/></svg></span><span class="mut-text">Το κινητό στέλνει τους γύρους στο PC<span class="fs-msg">Ανοίγεις στο κινητό τη σελίδα που γράφεται παρακάτω και γράφεις τον κωδικό. Οι δύο συσκευές πρέπει να είναι συνδεδεμένες στο ίδιο δίκτυο (Ethernet/Wi-Fi ή συνδυασμό τους). Χρειάζεται και internet. Η εφαρμογή δουλεύει κανονικά και χωρίς το κινητό.</span></span></div>
-          <div id="rc-url" class="rc-url" style="display:none"></div>
+          <div id="rc-url" class="rc-url">https://manoliar.github.io/prefa/controller.html</div>
           <div id="rc-code" class="rc-code" style="display:none"></div>
           <div class="fs-msg" id="rc-msg"></div>
           <div class="rd-btns"><button type="button" id="rc-start" class="rc-btn" onclick="rcStart()">Σύνδεση κινητού</button><button type="button" id="rc-stop" class="rc-btn" onclick="rcStop()" style="display:none">Διακοπή</button></div>
@@ -8311,9 +8311,6 @@ function rcUi() {
   if (!codeEl) return;
   codeEl.style.display = on && RC.code ? 'block' : 'none';
   codeEl.textContent = RC.code;
-  var urlEl = document.getElementById('rc-url');
-  urlEl.style.display = on && RC.code ? 'block' : 'none';
-  urlEl.textContent = 'https://manoliar.github.io/prefa/controller.html';   // πάντα η δημόσια διεύθυνση (το κινητό δεν βλέπει τον φάκελο του PC)
   document.getElementById('rc-start').style.display = on ? 'none' : '';
   document.getElementById('rc-stop').style.display = on ? '' : 'none';
   if (on && RC.code) rcMsg(RC.conns.length ? ('Συνδεδεμένα κινητά: ' + RC.conns.length) : 'Έτοιμο. Γράψε αυτόν τον κωδικό στο κινητό.');
