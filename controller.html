@@ -72,14 +72,15 @@
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .overlay.on { display: flex; }
   .sheet { background: #112240; border: 2px solid var(--purple); border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; }
-  .sheet h2 { margin: 0 0 10px; font-size: 1.1rem; }
-  .sheet p { margin: 4px 0; line-height: 1.35; }
+  .sheet h2 { margin: 0 0 1.5rem; font-size: 1.1rem; text-align: center; }
+  .sheet p { margin: 4px 0; line-height: 1.35; font-size: 1.4rem; font-weight: 800; text-align: center; }
+  .sheet p.gap { height: 1.5rem; margin: 0; }
   .sheet .two { display: flex; gap: 8px; }
   .sheet .two button { flex: 1; }
 </style>
 </head>
 <body>
-<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.03b</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
+<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.04</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
 <div class="banner" id="banner">Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.</div>
 
 <!-- Οθόνη σύνδεσης -->
@@ -419,7 +420,7 @@
   function summaryLines() {
     var L = [];
     if (F.fir) {
-      var n = nonTembelis(); L.push('Φιρφίρια');
+      var n = nonTembelis(); L.push('Φιρφίρια', '');   // '' = κενή γραμμή
       n.forEach(function (p, i) { L.push(p + ': ' + F.fv[i] + ' μπάζες'); });
       return L;
     }
@@ -428,7 +429,7 @@
       L.push((F.kind === 'mizeria' ? 'Μιζέρια' : 'Ανοιχτή μιζέρια') + ' – ' + (F.v.tzog === 0 ? 'βγήκε' : 'μπήκε μέσα (' + F.v.tzog + ')'));
       return L;
     }
-    L.push('Συμβόλαιο: ' + F.cb + ' ' + SUIT_NAME[F.suit]);
+    L.push('Συμβόλαιο: ' + F.cb + ' ' + SUIT_NAME[F.suit], '');
     var df = defenders(), dd = disabledDef();
     L.push(F.tzog + ': ' + F.v.tzog + ' μπάζες');
     [0, 1].forEach(function (i) {
@@ -452,7 +453,7 @@
     if (!connected) return;
     $('cfRound').textContent = S.round;
     var body = $('cfBody'); body.textContent = '';
-    summaryLines().forEach(function (l) { body.appendChild(el('p', '', l)); });
+    summaryLines().forEach(function (l) { body.appendChild(el('p', l ? '' : 'gap', l)); });
     $('ovConfirm').classList.add('on');
   };
   $('cfNo').onclick = function () { $('ovConfirm').classList.remove('on'); };
