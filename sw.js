@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   // Ήχοι για φιρφίρια (φάκελος sounds/): ποτέ από cache, ώστε χωρίς σύνδεση να παίζουν οι ενσωματωμένες προεπιλογές
   if (new URL(e.request.url).pathname.includes('/sounds/')) return;
   // Ραδιόφωνο/stream: ποτέ μέσω service worker (άπειρη ροή, δεν γίνεται cache)
-  if (e.request.destination === 'audio' || e.request.destination === 'video' || e.request.headers.has('range') || /radiojar\.com$|^api\.radiofrance\.fr$|^wdvx\.streamguys1\.com$|^www\.ertecho\.gr$|^0\.peerjs\.com$/.test(new URL(e.request.url).hostname)) return;   // + API «τώρα παίζει» (όνομα τραγουδιού)
+  if (e.request.destination === 'audio' || e.request.destination === 'video' || e.request.headers.has('range') || /radiojar\.com$|^api\.radiofrance\.fr$|^wdvx\.streamguys1\.com$|^www\.ertecho\.gr$|^0\.peerjs\.com$|zeno\.fm$|^stream\.newageradio\.gr$|^i4\.streams\.ovh$|^api\.frequence3\.net$|^api\.radioking\.io$|^eu9\.fastcast4u\.com$|^webinternetradios\.eu$|^uk3\.internet-radio\.com$/.test(new URL(e.request.url).hostname)) return;   // + API «τώρα παίζει» (όνομα τραγουδιού)
   // Network-first: πάντα φρέσκια έκδοση όταν υπάρχει σύνδεση, cache όταν είμαστε offline
   e.respondWith(
     fetch(e.request)

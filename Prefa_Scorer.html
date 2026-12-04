@@ -40,7 +40,7 @@
   "browserRequirements": "Requires JavaScript. Chrome ή Edge για φωνητικές εντολές.",
   "screenshot": "https://manoliar.github.io/prefa/prefa-screenshot.jpg",
   "image": "https://manoliar.github.io/prefa/prefa-og-v3.jpg",
-  "softwareVersion": "2026.12.04",
+  "softwareVersion": "2026.12.04.01",
   "author": {"@type": "Person", "name": "manoliar"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
@@ -938,9 +938,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   #tool-row > #radio-cycle > svg { width: 15px; height: 15px; }
   #tool-row > #radio-cycle.on { opacity: 1; }
   /* το όνομα παίρνει μόνο τον χώρο που περισσεύει: δεν αλλάζει το μήκος της γραμμής ούτε το ύψος της μπάρας */
-  #radio-name { flex: 1 1 0; min-width: 0; margin-left: -12px; font-size: 9.5px; font-weight: 700; line-height: 12px; color: #2F7BEA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: hidden; user-select: none; -webkit-user-select: none; }
+  #radio-name { flex: 1 1 0; min-width: 0; margin-left: -12px; font-size: 9.5px; font-weight: 400; line-height: 12px; color: #2F7BEA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: hidden; user-select: none; -webkit-user-select: none; }
   #radio-name.on { visibility: visible; }
-  #radio-name .rs-song { font-size: 8.3px; }   /* το τραγούδι λίγο μικρότερο από το όνομα του σταθμού */
+  #radio-name .rs-song { font-size: 7.4px; }   /* το τραγούδι φανερά μικρότερο από το όνομα του σταθμού (9,5px)· και τα δύο χωρίς bold */
 
   /* Suit colors */
   .suit-black { color: #1a1a1a !important; }
@@ -1445,7 +1445,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:8px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0zIDEyVjYuNzVsNi0xLjMydjYuNDh6bTE3LTl2OC43NWwtMTAgLjE1VjUuMjF6TTMgMTNsNiAuMDl2Ni44MWwtNi0xLjE1em0xNyAuMjVWMjJsLTEwLTEuOTFWMTMuMXoiLz48L3N2Zz4=" alt="Windows" style="height:26px;width:26px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMzRERDODQiIGQ9Ik0xOC40NCA1LjU1OXEtMS4wMTUgMS43NDgtMi4wMjggMy40OThxLS4wNTUtLjAyMy0uMTExLS4wNDNhMTIuMSAxMi4xIDAgMCAwLTguNjguMDMzQzcuNTM3IDguODk3IDUuODY4IDYuMDI2IDUuNiA1LjU2YTEgMSAwIDAgMC0uMTQxLS4xOWExLjEwNCAxLjEwNCAwIDAgMC0xLjc2OCAxLjI5OGMxLjk0NyAzLjM3LS4wOTYtLjIxNiAxLjk0OCAzLjM2Yy4wMTcuMDMtLjQ5NS4yNjMtMS4zOTMgMS4wMTdDMi45IDEyLjE3Ni40NTIgMTQuNzcyIDAgMTguOTloMjRhMTEuNyAxMS43IDAgMCAwLS43NDYtMy4wNjhhMTIuMSAxMi4xIDAgMCAwLTIuNzQtNC4xODRhMTIgMTIgMCAwIDAtMi4xMzEtMS42ODdjLjY2LTEuMTIyIDEuMzEyLTIuMjU2IDEuOTY1LTMuMzg1YTEuMTEgMS4xMSAwIDAgMC0uMDA4LTEuMTJhMS4xIDEuMSAwIDAgMC0uODUyLS41MzJjLS41MjItLjA1NC0uOTM5LjMxMy0xLjA0OS41NDVtLS4wNCA4LjQ2Yy4zOTUuNTkzLjMyNCAxLjMzMS0uMTU2IDEuNjVjLS40OC4zMi0xLjE4OC4xLTEuNTgyLS40OTNzLS4zMjQtMS4zMy4xNTYtMS42NWMuNDczLS4zMTYgMS4xODItLjExIDEuNTgyLjQ5NG0tMTEuMTkzLS40OTJjLjQ4LjMyLjU1IDEuMDU4LjE1NiAxLjY1Yy0uMzk0LjU5My0xLjEwMy44MTUtMS41ODQuNDk1Yy0uNDgtLjMyLS41NS0xLjA1OC0uMTU2LTEuNjVjLjQtLjYwMyAxLjEwOS0uODExIDEuNTg0LS40OTUiLz48L3N2Zz4=" alt="Android" style="height:26px;width:26px">
-      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.04</span>
+      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.04.01</span>
     </div>
 
   </div>
@@ -2113,7 +2113,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <button id="fir-settings-btn" onclick="openFirSoundSettings()" title="Ρυθμίσεις" aria-label="Ρυθμίσεις" type="button"><svg id="fir-settings-img" aria-hidden="true" viewBox="-33.5 -33.5 1091 1091" fill="#fff"><path d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></svg></button>
       <div id="voice-slot"><button id="voice-toggle" onclick="toggleVoiceCommands()" title="Φωνητικές εντολές on/off" style="background:none;border:none;cursor:pointer;padding:0;user-select:none;display:flex;align-items:center;position:relative;"><img id="voice-mic-img" src="" style="height:18px;width:18px;object-fit:contain;opacity:1;transition:opacity 0.2s"><svg id="voice-ring" class="vring" viewBox="0 0 100 100" style="display:none"><circle cx="50" cy="50" r="46" fill="none" stroke="#FF4081" stroke-width="5" stroke-linecap="round" transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"></circle></svg></button></div>
         <button type="button" id="radio-cycle" onclick="radioCycle()" title="Επόμενος σταθμός" aria-label="Επόμενος σταθμός"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M13 35H7v6m34 0h-6v-6m0-22h6V7M7 7h6v6"/><path d="M13 7.294C7.578 10.871 4 17.018 4 24q.001 1.53.223 3M27 43.777A20 20 0 0 1 24 44c-6.982 0-13.129-3.578-16.706-9m36.483-14q.222 1.47.223 3c0 6.982-3.578 13.129-9 16.706M21 4.224A20 20 0 0 1 24 4c6.982 0 13.129 3.578 16.706 9"/></g></svg></button>
-        <div id="radio-box" title="radioapopsi.gr: πάτημα = ανοιγοκλείσιμο, σύρσιμο = ένταση (κάτω από 10% κλείνει)"><div id="radio-line"></div><div id="radio-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8L19 8C20.6569 8 22 9.3431 22 11L22 17C22 18.6569 20.6569 20 19 20L5 20C3.3431 20 2 18.6569 2 17L2 11C2 9.3431 3.3431 8 5 8ZM6 8L16 4M10 14C10 15.1046 9.1046 16 8 16C6.8954 16 6 15.1046 6 14C6 12.8954 6.8954 12 8 12C9.1046 12 10 12.8954 10 14ZM14 12L18 12M14 16L18 16"/></svg></div></div><span id="radio-name" aria-live="polite"></span>
+        <div id="radio-box" title="RadioApopsi: πάτημα = ανοιγοκλείσιμο, σύρσιμο = ένταση (κάτω από 10% κλείνει)"><div id="radio-line"></div><div id="radio-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8L19 8C20.6569 8 22 9.3431 22 11L22 17C22 18.6569 20.6569 20 19 20L5 20C3.3431 20 2 18.6569 2 17L2 11C2 9.3431 3.3431 8 5 8ZM6 8L16 4M10 14C10 15.1046 9.1046 16 8 16C6.8954 16 6 15.1046 6 14C6 12.8954 6.8954 12 8 12C9.1046 12 10 12.8954 10 14ZM14 12L18 12M14 16L18 16"/></svg></div></div><span id="radio-name" aria-live="polite"></span>
     </div>
     <span class="round-ring" title="Γύρος"><svg viewBox="170 812 935 402" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="M 599 922.6 C 562.2 918.7 524.7 916.9 487.7 920.5 C 450.6 924.2 414.2 932.9 379.2 945.4 C 344.3 957.8 310.8 974 279.5 993.8 C 248.9 1013.2 219.2 1035.6 199.6 1066.5 C 181.5 1094.9 174.8 1131.5 195.2 1160.6 C 212.7 1185.7 242.8 1197 271.8 1202.2 C 307.6 1208.7 344.8 1208.9 381 1209.3 C 421.8 1209.8 462.6 1208.5 503.2 1205.5 C 584.5 1199.5 665.2 1186.8 744.3 1167.5 C 822.2 1148.4 899.7 1123.3 972.9 1090.4 C 1028 1065.7 1093.1 1020 1079.4 950.6 C 1072.4 915.3 1045.7 886.6 1015 869.6 C 981.1 850.7 941.9 842.8 904 836.1 C 827 822.7 748.1 820 670.3 828.2 C 592.2 836.5 515.2 855.6 442.8 886.1 C 425.2 893.5 408.1 901.7 391 910 C 380.8 914.9 389.7 930.1 399.8 925.2 C 433.5 908.9 468.9 896.4 504.4 885.1 C 540 873.7 576.3 864.7 613 858.2 C 686.4 845.1 761.5 841.6 835.8 848.2 C 872.7 851.5 909.6 857.1 945.7 865.9 C 979.4 874 1013.6 886.5 1037.4 912.8 C 1057.8 935.3 1067.1 965.8 1056.3 994.9 C 1046.5 1021.1 1022.4 1040.3 999.2 1054.5 C 970.1 1072.2 937.7 1084.6 905.9 1096.8 C 869.5 1110.7 832.6 1123.1 795.2 1134.1 C 720.4 1155.9 643.8 1171.9 566.4 1181.4 C 488.8 1190.9 410.4 1194.2 332.3 1191 C 302.1 1189.8 270.6 1188.6 242.2 1176.8 C 216.2 1166 196.7 1143.8 198.8 1114.2 C 201.1 1081.5 227.3 1053 251.3 1033.1 C 278.3 1010.9 309.5 992.8 341 977.8 C 405 947.4 476.3 929.5 547.1 925.3 C 564.5 924.2 581.7 924.3 599 925.7 C 601.1 925.9 601 922.8 599 922.6"/></svg><span id="round-badge" aria-label="Γύρος">1</span></span>
     </div>
@@ -3224,20 +3224,28 @@ function playMuttley() {
 // Μικρό εικονίδιο στο #radio-box: πάτημα = on/off, σύρσιμο = ένταση. Θέση < 10% = κλείσιμο (cut off).
 // Ξεκινά ΠΑΝΤΑ κλειστό (οι browsers θέλουν πάτημα χρήστη). Ο ήχος του παιχνιδιού (καμπανάκι, φωνή τεμπέλη, φιρφίρια, γέλιο)
 // χαμηλώνουν το ραδιόφωνο στο 18% της έντασης που έχει επιλέξει ο χρήστης (οι φωνητικές εντολές ΔΕΝ το επηρεάζουν).
-// RADIO_DEFAULTS: οι ΜΟΝΙΜΟΙ σταθμοί της έκδοσης. Υπάρχουν πάντα, σε όλους, με αυτή τη σειρά και δεν διαγράφονται.
+// RADIO_DEFAULTS: οι ΜΟΝΙΜΟΙ σταθμοί της έκδοσης. Υπάρχουν πάντα, σε όλους, με αυτή τη σειρά (αλφαβητικά) και δεν διαγράφονται.
 // Από τις Ρυθμίσεις (γρανάζι → «Ραδιόφωνο») ο χρήστης προσθέτει/διαγράφει ΜΟΝΟ δικούς του, που μπαίνουν μετά τους μόνιμους.
 // Στη συσκευή (RADIO_KEY) κρατιούνται μόνο οι δικοί του και ο επιλεγμένος: {list:[{name,url}], sel:url}
 const RADIO_DEFAULTS = [
-  {name: 'radioapopsi.gr', url: 'https://link.radiojar.com/radio-apopsi'},
-  {name: 'ERT Vintage Radio', url: 'https://radiostreaming.ert.gr/vintage-radio'},
   {name: 'Blues Radio', url: 'https://i4.streams.ovh/sc/bluesrad/stream'},
-  {name: 'Radio Swiss Pop', url: 'https://stream.srg-ssr.ch/m/rsp/mp3_128'},
-  {name: 'Radio Swiss Jazz', url: 'https://stream.srg-ssr.ch/m/rsj/mp3_128'},
-  {name: 'Radio Swiss Classic', url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128'},
+  {name: 'ERT Vintage Radio', url: 'https://radiostreaming.ert.gr/vintage-radio'},
+  {name: 'ERT δεύτερο', url: 'https://radiostreaming.ert.gr/ert-deftero'},
+  {name: 'ERT Τρίτο', url: 'https://radiostreaming.ert.gr/ert-trito'},
   {name: 'FIP Radio', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3'},
-  {name: 'ΕΡΤ δεύτερο', url: 'https://radiostreaming.ert.gr/ert-deftero'},
-  {name: 'ΕΡΤ Τρίτο', url: 'https://radiostreaming.ert.gr/ert-trito'},
+  {name: 'Fréquence 3', url: 'https://frequence3.net-radio.fr/frequence3-128.mp3'},
   {name: 'Kosmos', url: 'https://radiostreaming.ert.gr/ert-kosmos'},
+  {name: 'Music Art Club', url: 'https://eu9.fastcast4u.com/proxy/musicart?mp=/1'},
+  {name: 'New Age Radio', url: 'https://stream.newageradio.gr/listen/hq/radio.mp3'},
+  {name: 'Permissos Web Radio', url: 'https://stream.zeno.fm/2ivguqcxnyvtv'},
+  {name: 'Phoenix Country Radio', url: 'https://uk3.internet-radio.com/proxy/phoenixcr?mp=/stream'},
+  {name: 'Radio Cafe Zimmermann', url: 'https://stream.radio-cafezimmermann.de/klassik/mp3-192/'},
+  {name: 'Radio Odyssey', url: 'https://listen.radioking.com/radio/706859/stream/772319'},
+  {name: 'Radio Parea', url: 'https://webinternetradios.eu:59492/'},
+  {name: 'Radio Swiss Classic', url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128'},
+  {name: 'Radio Swiss Jazz', url: 'https://stream.srg-ssr.ch/m/rsj/mp3_128'},
+  {name: 'Radio Swiss Pop', url: 'https://stream.srg-ssr.ch/m/rsp/mp3_128'},
+  {name: 'RadioApopsi', url: 'https://link.radiojar.com/radio-apopsi'},
   {name: 'WDVX (Knoxville, Tennessee)', url: 'https://wdvx.streamguys1.com/live'}
 ];
 // Πρώην μόνιμοι: η 2026.12.02 αποθήκευε ολόκληρη τη λίστα, οπότε αλλιώς θα έμεναν εκεί σαν «δικοί του» σταθμοί
@@ -3259,7 +3267,7 @@ function radioLoadStations() {
       sel = d.sel;
     }
   } catch(e) {}
-  if (!list.some(x => x.url === sel)) sel = list[0].url;
+  if (!list.some(x => x.url === sel)) sel = 'https://link.radiojar.com/radio-apopsi';   // αρχικός σταθμός όποιος δεν έχει διαλέξει: RadioApopsi (όχι ο πρώτος αλφαβητικά)
   return {list: list, sel: sel};
 }
 function radioSaveStations() {
@@ -3285,27 +3293,52 @@ function radioNameRender() {
   if (c) c.classList.toggle('on', on);
   radioSongPoll();
 }
-// Όνομα τραγουδιού: μόνο για σταθμούς με δημόσια διεύθυνση «τώρα παίζει» (το stream δεν δίνει τα ICY metadata στον browser). Τα δεδομένα διαβάζονται κάθε 20" όσο παίζει το ραδιόφωνο.
+// Όνομα τραγουδιού: μόνο για σταθμούς με δημόσια διεύθυνση «τώρα παίζει» (το stream δεν δίνει τα ICY metadata στον browser). Τα δεδομένα διαβάζονται κάθε 20" όσο παίζει το ραδιόφωνο (στο Zeno έρχονται μόνα τους, με EventSource: πεδίο sse).
+// (Ο Radio Cafe Zimmermann δίνει τίτλο, αλλά χωρίς άδεια CORS, οπότε δεν διαβάζεται από τη δική μας σελίδα. Ο Phoenix Country Radio στέλνει κενό τίτλο.)
+// Ελληνικός τίτλος που έρχεται με λάθος κωδικοποίηση (bytes windows-1253 διαβασμένα σαν Latin-1, «ÐÁÍÔ…» αντί «ΠΑΝΤ…»)
+function radioFixGreek(t) {
+  if (!/[À-þ]{3}/.test(t) || /[^\x00-\xff]/.test(t)) return t;
+  try { return new TextDecoder('windows-1253').decode(Uint8Array.from(t, c => c.charCodeAt(0))); } catch(e) { return t; }
+}
 const RADIO_NOWPLAYING = {
+  'https://i4.streams.ovh/sc/bluesrad/stream': {api: 'https://i4.streams.ovh:2199/rpc/bluesrad/streaminfo.get', get: d => d && d.data && d.data[0] && d.data[0].song || ''},
+  'https://stream.newageradio.gr/listen/hq/radio.mp3': {api: 'https://stream.newageradio.gr/api/nowplaying/hq', get: d => d && d.now_playing && d.now_playing.song && d.now_playing.song.text || ''},
+  'https://frequence3.net-radio.fr/frequence3-128.mp3': {api: 'https://api.frequence3.net/v3/mobile/getPlaylist?station_id=1', get: d => d && d.tracks && d.tracks[0] && d.tracks[0].track || ''},
+  'https://listen.radioking.com/radio/706859/stream/772319': {api: 'https://api.radioking.io/widget/radio/radio-odyssey/track/current', get: d => d && d.title ? (d.artist ? d.artist + ' – ' : '') + d.title : ''},
+  'https://stream.zeno.fm/2ivguqcxnyvtv': {sse: 'https://api.zeno.fm/mounts/metadata/subscribe/2ivguqcxnyvtv', get: d => d && d.streamTitle || ''},
+  'https://webinternetradios.eu:59492/': {api: 'https://webinternetradios.eu:59492/status-json.xsl', get: d => { let sr = [].concat(d && d.icestats && d.icestats.source || []).filter(x => x && x.title); let s = sr.find(x => /\/live$/.test(x.listenurl || '')) || sr[0]; return s ? radioFixGreek((s.artist ? s.artist + ' – ' : '') + s.title) : ''; }},
+  'https://eu9.fastcast4u.com/proxy/musicart?mp=/1': {api: 'https://eu9.fastcast4u.com/rpc/musicart/streaminfo.get', get: d => d && d.data && d.data[0] && d.data[0].song || ''},
   'https://icecast.radiofrance.fr/fip-midfi.mp3': {api: 'https://api.radiofrance.fr/livemeta/live/7/fip_player', get: d => d && d.now && d.now.secondLineSongUuid && d.now.thirdLine ? d.now.thirdLine + ' – ' + d.now.secondLine : ''},
   'https://link.radiojar.com/radio-apopsi': {api: 'https://www.radiojar.com/api/stations/radio-apopsi/now_playing/', get: d => d && d.title ? (d.artist ? d.artist + ' – ' : '') + d.title : ''},
   'https://radiostreaming.ert.gr/vintage-radio': {api: 'https://www.ertecho.gr/wp-json/meta/v1/radio/92554', get: d => typeof d === 'string' ? d : ''},   // η σελίδα ertecho.gr/radio/vintageradio παίρνει το τραγούδι από εδώ («Τίτλος - Καλλιτέχνης»)
   'https://wdvx.streamguys1.com/live': {api: 'https://wdvx.streamguys1.com/status-json.xsl', get: d => { let sr = d && d.icestats && d.icestats.source; if (Array.isArray(sr)) sr = sr[0]; return sr && sr.title ? String(sr.title) : ''; }}
 };
-let radioSong = {url: '', text: ''}, radioSongTimer = 0, radioSongFor = '', radioSongBusy = 0;
+let radioSong = {url: '', text: ''}, radioSongTimer = 0, radioSongFor = '', radioSongBusy = 0, radioSongEs = null;
 function radioSongPoll() {
   let on = typeof radioOn !== 'undefined' && radioOn, st = on ? radioStation() : null, np = st ? RADIO_NOWPLAYING[st.url] : null;
   let want = np ? st.url : '';
   if (want === radioSongFor) return;
   radioSongFor = want; clearInterval(radioSongTimer); radioSongTimer = 0;
   if (radioSong.url !== want) radioSong = {url: '', text: ''};
+  if (radioSongEs) { radioSongEs.close(); radioSongEs = null; }
   if (!np) return;
+  const show = (myUrl, d) => {
+    let txt = ''; try { txt = String(np.get(d) || '').replace(/\s+/g, ' ').trim().slice(0, 120); } catch(e) {}
+    if (radioSong.url !== myUrl || radioSong.text !== txt) { radioSong = {url: myUrl, text: txt}; radioNameRender(); }
+  };
+  if (np.sse) {
+    let myUrl = st.url;
+    try {
+      radioSongEs = new EventSource(np.sse);
+      radioSongEs.onmessage = e => { if (radioSongFor !== myUrl) return; try { show(myUrl, JSON.parse(e.data)); } catch(x) {} };
+    } catch(e) {}
+    return;
+  }
   const tick = () => {
     let myUrl = st.url, ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000), id = ++radioSongBusy;
     fetch(np.api, {signal: ac.signal, cache: 'no-store'}).then(r => r.json()).then(d => {
       if (id !== radioSongBusy || radioSongFor !== myUrl) return;
-      let txt = ''; try { txt = String(np.get(d) || '').replace(/\s+/g, ' ').trim().slice(0, 120); } catch(e) {}
-      if (radioSong.url !== myUrl || radioSong.text !== txt) { radioSong = {url: myUrl, text: txt}; radioNameRender(); }
+      show(myUrl, d);
     }).catch(() => {}).finally(() => clearTimeout(t));
   };
   tick(); radioSongTimer = setInterval(tick, 20000);
@@ -7155,7 +7188,8 @@ function modalContractTag(txt) {
   if (!t || !txt) return;
   let sp = document.createElement('span');
   sp.className = 'mt-contract';
-  sp.textContent = txt;
+  // μέσα σε [ ] (με κενό από μέσα) και τα φιρφίρια ολογράφως: «7 Κούπες (+9Φ)» (όπως στο ιστορικό) → «[ 7 Κούπες + 9 Φιρφίρια ]»
+  sp.textContent = '[ ' + txt.replace(/\s*\(\+(\d+)Φ\)/, (m, n) => ' + ' + n + (n === '1' ? ' Φιρφίρι' : ' Φιρφίρια')) + ' ]';
   t.appendChild(sp);
 }
 function showRoundDescription(td) {
