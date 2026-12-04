@@ -61,7 +61,7 @@
   .sum { text-align: center; font-weight: 800; font-size: .85rem; margin: 6px auto 0; padding: 4px 14px; border-radius: 20px; background: linear-gradient(135deg,#FFF3C4,#C9A227); border: 1px solid #C9A227; color: #0d3d12; width: fit-content; }
   .sum.bad { opacity: .7; }
   #sum { display: none; }   /* το άθροισμα μπαζών δεν εμφανίζεται (ο έλεγχος γίνεται κανονικά από το κουμπί «Καταχώρηση») */
-  .msg { text-align: center; font-size: .9rem; margin: 8px 0 0; min-height: 1.2em; }
+  .msg { text-align: center; font-size: .9rem; margin: 8px 0 0; min-height: 1.2em; white-space: pre-line; }
   .msg.err { color: #ff8a80; font-weight: 700; }
   .big { text-align: center; padding: 40px 10px; }
   .big .tick-ok { font-size: 4rem; color: #69F000; line-height: 1; }
@@ -69,6 +69,14 @@
   .banner { display: none; background: #7f1d1d; border: 2px solid #ef5350; border-radius: 10px; padding: 10px; text-align: center; font-weight: 800; margin-bottom: 10px; }
   .banner.on { display: block; }
   .lock { pointer-events: none; opacity: .4; }
+  .ttl { flex-wrap: wrap; }
+  h1, #roundTag { white-space: nowrap; }
+  @media (max-width: 389px) { h1 { font-size: .92rem; } .ttl { column-gap: 5px; } .ver { letter-spacing: 0; } }
+  .prev { display: none; text-align: center; margin: 2px 0 6px; line-height: 1.3; }
+  .prev-h { font-size: .8rem; color: #fff; }
+  .prev-l { font-size: 1.1rem; font-weight: 800; color: #fff; }
+  .prev-l span { white-space: nowrap; }
+  .prev-o { font-size: .95rem; font-weight: 700; color: #fff; }
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .overlay.on { display: flex; }
   .sheet { background: #112240; border: 2px solid var(--purple); border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; }
@@ -80,8 +88,8 @@
 </style>
 </head>
 <body>
-<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.04</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
-<div class="banner" id="banner">Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.</div>
+<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.05</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
+<div class="banner" id="banner">Αδυναμία καταχώρησης.<br>Χάθηκε η σύνδεση με το PC.</div>
 
 <!-- Οθόνη σύνδεσης -->
 <div class="screen on" id="sConnect">
@@ -95,6 +103,7 @@
 
 <!-- Οθόνη καταχώρησης -->
 <div class="screen" id="sEntry">
+  <div class="prev" id="prevBox"><div class="prev-h" id="prevHead"></div><div class="prev-l" id="prevLine"></div><div class="prev-o" id="prevOut"></div></div>
   <div id="waitBox" class="card" style="display:none"><p class="msg" id="waitMsg" style="font-size:1rem"></p></div>
   <div id="form">
     <div class="card">
@@ -292,9 +301,20 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function opt(txt, sel, cls, fn) { var b = el('button', 'opt' + (cls ? ' ' + cls : '') + (sel ? ' sel' : ''), txt); b.type = 'button'; b.onclick = fn; return b; }
 
+  // Ο προηγούμενος γύρος (τον στέλνει το PC)· εξαφανίζεται μόλις αρχίσει να συμπληρώνεται ο νέος
+  function renderPrev() {
+    var L = S && S.last, on = connected && S.active && !!L && !(F && (F.tzog || F.fir));
+    $('prevBox').style.display = on ? 'block' : 'none';
+    if (!on) return;
+    $('prevHead').textContent = 'Ο προηγούμενος γύρος ' + L.n + ' ήταν:';
+    var line = $('prevLine'); line.textContent = L.tzog ? 'Τζογαδόρος ' + L.tzog + ' ' : '';
+    line.appendChild(el('span', '', L.contract));
+    $('prevOut').textContent = L.outcome ? L.outcome + '.' : '';
+  }
   function render() {
     $('roundTag').textContent = S.active ? 'Γύρος ' + S.round : '';
     if (!$('sEntry').classList.contains('on')) return;
+    renderPrev();
     var wait = '';
     if (!S.active) wait = 'Δεν υπάρχει ενεργό παιχνίδι στο PC. Ξεκίνα παιχνίδι εκεί.';
     else if (S.empty) wait = 'Οι κάσες είναι άδειες. Ζήτησε Λήξη στο PC.';
@@ -460,12 +480,12 @@
   $('cfNo').onclick = function () { $('ovConfirm').classList.remove('on'); };
   $('cfYes').onclick = function () {
     $('ovConfirm').classList.remove('on');
-    if (!connected) { entryMsg('Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.', true); return; }
+    if (!connected) { entryMsg('Αδυναμία καταχώρησης.' + String.fromCharCode(10) + 'Χάθηκε η σύνδεση με το PC.', true); return; }
     var p = payload();
     pending = p.id;
     entryMsg('Αποστολή…', false);
     $('btnSend').disabled = true;
-    if (!send(p)) { pending = null; entryMsg('Αδυναμία καταχώρησης. Χάθηκε η σύνδεση με το PC.', true); render(); return; }
+    if (!send(p)) { pending = null; entryMsg('Αδυναμία καταχώρησης.' + String.fromCharCode(10) + 'Χάθηκε η σύνδεση με το PC.', true); render(); return; }
     // Αν δεν έρθει απάντηση: δεν ξαναστέλνεται μόνο του (για να μη μπει διπλός γύρος)
     setTimeout(function () {
       if (pending === p.id) { pending = null; entryMsg('Δεν επιβεβαιώθηκε η καταχώρηση. Έλεγξε το PC πριν ξαναστείλεις.', true); render(); }
