@@ -68,6 +68,7 @@
   .big div { font-size: 1.3rem; font-weight: 800; margin-top: 10px; }
   .banner { display: none; background: #7f1d1d; border: 2px solid #ef5350; border-radius: 10px; padding: 10px; text-align: center; font-weight: 800; margin-bottom: 10px; }
   .banner.on { display: block; }
+  .banner.wait { background: #2a2a48; border-color: #8a8aa8; font-weight: 700; }
   .lock { pointer-events: none; opacity: .4; }
   .ttl { flex-wrap: wrap; }
   h1, #roundTag { white-space: nowrap; }
@@ -88,7 +89,7 @@
 </style>
 </head>
 <body>
-<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.05</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
+<div class="top"><div class="ttl"><h1>♠ Χειριστήριο πρέφας</h1><span class="ver">version 2026.12.21</span></div><div style="display:flex;align-items:center;gap:8px"><span id="roundTag" style="font-weight:800"></span><span class="dot" id="dot"></span></div></div>
 <div class="banner" id="banner">Αδυναμία καταχώρησης.<br>Χάθηκε η σύνδεση με το PC.</div>
 
 <!-- Οθόνη σύνδεσης -->
@@ -149,15 +150,56 @@
   var F = null;        // η φόρμα του γύρου
   var pending = null;  // γύρος που στάλθηκε και περιμένει απάντηση
   var doneTimer = 0;
+  var GRACE = 8000;                        // τόσο προσπαθεί αθόρυβα να ξανασυνδεθεί, πριν βγει το κόκκινο μήνυμα
+  var lostAt = 0, graceTimer = 0, lastBeat = 0, wake = null, wakeAsked = false;
 
   function show(id) { ['sConnect', 'sEntry'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
   function setConn(on) {
     connected = on;
     $('dot').classList.toggle('on', on);
-    $('banner').classList.toggle('on', !on && $('sEntry').classList.contains('on'));
+    if (on) { lostAt = 0; clearTimeout(graceTimer); }
+    else if (!lostAt) startGrace();
+    updateBanner();
     $('form').classList.toggle('lock', !on);
     render();
+    syncAwake();
   }
+  function startGrace() {
+    lostAt = Date.now();
+    clearTimeout(graceTimer);
+    graceTimer = setTimeout(updateBanner, GRACE + 50);
+  }
+  function updateBanner() {
+    var off = !connected && $('sEntry').classList.contains('on'), long = off && Date.now() - lostAt >= GRACE, b = $('banner');
+    b.classList.toggle('on', off);
+    b.classList.toggle('wait', off && !long);
+    b.innerHTML = long || !off ? 'Αδυναμία καταχώρησης.<br>Χάθηκε η σύνδεση με το PC.' : 'Επανασύνδεση με το PC…';
+  }
+
+  // ---------- Η οθόνη μένει ανοιχτή ----------
+  // Όσο παίζεται παιχνίδι (ή μόλις χάθηκε η σύνδεση, για 3 λεπτά) το κινητό δεν σβήνει την οθόνη μόνο του
+  function wantAwake() {
+    if (document.hidden || !$('sEntry').classList.contains('on')) return false;
+    return connected ? !!S.active : Date.now() - lostAt < 180000;
+  }
+  function syncAwake() {
+    if (!navigator.wakeLock) return;
+    if (!wantAwake()) { if (wake) { wake.release().catch(function () {}); wake = null; } return; }
+    if (wake || wakeAsked) return;
+    wakeAsked = true;
+    navigator.wakeLock.request('screen').then(function (w) {
+      wakeAsked = false; wake = w;
+      w.addEventListener('release', function () { if (wake === w) wake = null; });
+      syncAwake();
+    }, function () { wakeAsked = false; });   // π.χ. εξοικονόμηση μπαταρίας: ξαναζητείται στο επόμενο πάτημα
+  }
+  document.addEventListener('pointerdown', syncAwake);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (connected) heartbeat();
+    else if (code && $('sEntry').classList.contains('on')) { startGrace(); updateBanner(); connect(code, true); }
+    syncAwake();
+  });
 
   // ---------- Σύνδεση ----------
   function cleanup() {
@@ -174,7 +216,7 @@
     if (!window.Peer) { fail('Δεν φορτώθηκε η βιβλιοθήκη σύνδεσης. Έλεγξε το internet.', silent); return; }
     peer = new Peer(undefined, { config: { iceServers: [] } });   // χωρίς STUN: μόνο το ίδιο τοπικό δίκτυο (Wi-Fi) με το PC
     var myPeer = peer, opened = false;
-    var timer = setTimeout(function () { if (!opened && peer === myPeer) fail('Δεν βρέθηκε το PC. Έλεγξε τον κωδικό, ότι είναι ανοιχτή η Σύνδεση κινητού και ότι είσαι στο ίδιο Wi-Fi με το PC.', silent); }, 15000);
+    var timer = setTimeout(function () { if (!opened && peer === myPeer) fail('Δεν βρέθηκε το PC. Έλεγξε τον κωδικό, ότι είναι ανοιχτή η Σύνδεση κινητού και ότι είσαι στο ίδιο Wi-Fi με το PC.', silent); }, silent ? 8000 : 15000);
     peer.on('error', function (err) {
       if (peer !== myPeer) return;
       clearTimeout(timer);
@@ -190,10 +232,11 @@
         if (conn !== myConn) return;
         opened = true; clearTimeout(timer);
         try { localStorage.setItem('prefaCtlCode', c); } catch (e) {}
-        lastPong = Date.now();
+        lastPong = lastBeat = Date.now();
         setConn(true);
         $('btnConn').disabled = false;
         show('sEntry');
+        syncAwake();
         send({ t: 'hello' });
         hbTimer = setInterval(heartbeat, 3000);
       });
@@ -218,11 +261,14 @@
   }
   function scheduleRetry() {
     clearTimeout(retryTimer);
-    retryTimer = setTimeout(function () { if (!connected && code) connect(code, true); }, 5000);
+    retryTimer = setTimeout(function () { if (!connected && code) connect(code, true); }, Date.now() - lostAt < 20000 ? 1000 : 5000);
   }
   function heartbeat() {
     if (!connected) return;
-    if (Date.now() - lastPong > 9000) { cleanup(); lost(); return; }
+    var now = Date.now(), slept = now - lastBeat > 6000;
+    lastBeat = now;
+    if (slept) lastPong = now - 6000;   // ο browser είχε «παγώσει» τη σελίδα: πρώτα δοκιμάζεται η σύνδεση και μετά κρίνεται
+    else if (now - lastPong > 9000) { cleanup(); lost(); return; }
     send({ t: 'ping' });
   }
   function send(o) { try { if (conn && conn.open) { conn.send(o); return true; } } catch (e) {} return false; }
@@ -233,7 +279,7 @@
     if (!d || typeof d !== 'object') return;
     lastPong = Date.now();
     if (d.t === 'reject') { code = ''; clearTimeout(retryTimer); cleanup(); setConn(false); show('sConnect'); $('btnConn').disabled = false; $('connMsg').className = 'msg err'; $('connMsg').textContent = d.why || 'Η σύνδεση δεν επιτρέπεται.'; return; }
-    if (d.t === 'state') { S = d; resetIfRoundChanged(); render(); }
+    if (d.t === 'state') { S = d; resetIfRoundChanged(); render(); syncAwake(); }
     else if (d.t === 'ack') onAck(d);
   }
 
