@@ -40,7 +40,7 @@
   "browserRequirements": "Requires JavaScript. Chrome ή Edge για φωνητικές εντολές.",
   "screenshot": "https://manoliar.github.io/prefa/prefa-screenshot.jpg",
   "image": "https://manoliar.github.io/prefa/prefa-og-v3.jpg",
-  "softwareVersion": "2026.12.21",
+  "softwareVersion": "2026.12.22",
   "author": {"@type": "Person", "name": "manoliar"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
@@ -554,6 +554,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   #btn-start.press .dh-handle { animation: dh-press .62s ease-in-out 1 both; animation-play-state: running; }
   @keyframes dh-press { 0% { transform: rotate(0); } 40%, 70% { transform: rotate(38deg); } 100% { transform: rotate(0); } }
   #setup-card > #btn-info { position: absolute; top: 10px; left: 10px; z-index: 3; }
+  #setup-card > #load-game-btn { position: absolute; top: 50px; left: 3px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1px; background: none; border: none; padding: 3px; color: #fff; font: inherit; font-size: 0.6rem; font-weight: 700; cursor: pointer; }
+  #load-game-btn svg { width: 26px; height: 26px; }
   /* Επιλογή «Πλήθος παικτών»: slider· αριστερά εικονίδιο 3 ατόμων (μόνιμος τεμπέλης), δεξιά 4 ατόμων. Η μπάρα είναι πάντα στο πράσινο του #setup-card· ο κύκλος μετακινείται, το εικονίδιο που ισχύει φωτίζεται */
   .pc-sl { display: flex; align-items: center; justify-content: center; gap: 12px; }
   #switch-track { display: inline-block; position: relative; flex-shrink: 0; width: 48px; height: 26px; border-radius: 13px; box-sizing: border-box; background: #1B5E20; border: 2px solid #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1445,12 +1447,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:8px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0zIDEyVjYuNzVsNi0xLjMydjYuNDh6bTE3LTl2OC43NWwtMTAgLjE1VjUuMjF6TTMgMTNsNiAuMDl2Ni44MWwtNi0xLjE1em0xNyAuMjVWMjJsLTEwLTEuOTFWMTMuMXoiLz48L3N2Zz4=" alt="Windows" style="height:26px;width:26px">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiMzRERDODQiIGQ9Ik0xOC40NCA1LjU1OXEtMS4wMTUgMS43NDgtMi4wMjggMy40OThxLS4wNTUtLjAyMy0uMTExLS4wNDNhMTIuMSAxMi4xIDAgMCAwLTguNjguMDMzQzcuNTM3IDguODk3IDUuODY4IDYuMDI2IDUuNiA1LjU2YTEgMSAwIDAgMC0uMTQxLS4xOWExLjEwNCAxLjEwNCAwIDAgMC0xLjc2OCAxLjI5OGMxLjk0NyAzLjM3LS4wOTYtLjIxNiAxLjk0OCAzLjM2Yy4wMTcuMDMtLjQ5NS4yNjMtMS4zOTMgMS4wMTdDMi45IDEyLjE3Ni40NTIgMTQuNzcyIDAgMTguOTloMjRhMTEuNyAxMS43IDAgMCAwLS43NDYtMy4wNjhhMTIuMSAxMi4xIDAgMCAwLTIuNzQtNC4xODRhMTIgMTIgMCAwIDAtMi4xMzEtMS42ODdjLjY2LTEuMTIyIDEuMzEyLTIuMjU2IDEuOTY1LTMuMzg1YTEuMTEgMS4xMSAwIDAgMC0uMDA4LTEuMTJhMS4xIDEuMSAwIDAgMC0uODUyLS41MzJjLS41MjItLjA1NC0uOTM5LjMxMy0xLjA0OS41NDVtLS4wNCA4LjQ2Yy4zOTUuNTkzLjMyNCAxLjMzMS0uMTU2IDEuNjVjLS40OC4zMi0xLjE4OC4xLTEuNTgyLS40OTNzLS4zMjQtMS4zMy4xNTYtMS42NWMuNDczLS4zMTYgMS4xODItLjExIDEuNTgyLjQ5NG0tMTEuMTkzLS40OTJjLjQ4LjMyLjU1IDEuMDU4LjE1NiAxLjY1Yy0uMzk0LjU5My0xLjEwMy44MTUtMS41ODQuNDk1Yy0uNDgtLjMyLS41NS0xLjA1OC0uMTU2LTEuNjVjLjQtLjYwMyAxLjEwOS0uODExIDEuNTg0LS40OTUiLz48L3N2Zz4=" alt="Android" style="height:26px;width:26px">
-      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.21</span>
+      <span class="logo-sub" style="font-size:0.7rem;line-height:1;margin:0;padding-bottom:3px">version 2026.12.22</span>
     </div>
 
   </div>
 
   <div class="card" id="setup-card">
+      <button type="button" id="load-game-btn" onclick="gameFileOpen()" title="Φόρτωση παιχνιδιού από αρχείο" aria-label="Φόρτωση παιχνιδιού από αρχείο"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 17v-6m-3 3l3-3l3 3"/></svg><span>Φόρτωση</span></button>
       <div id="players-icon-btn" onclick="openNamesModal()" title="Αλλαγή ονομάτων παικτών"><img class="pi-players" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODMuNjI5IiBoZWlnaHQ9IjI4My42MjkiIHZpZXdCb3g9IjAgMCAyODMuNjI5IDI4My42MjkiPjxnIGZpbGw9IiM1QzZCQzAiPjxwYXRoIGQ9Ik04NC44NzEsNDEuMTFjLTAuMDI4LDExLjgxNC0wLjAwOSwyMy42MjUtMC4wMDksMzUuNDM3YzAsNC4xNTQtMC4xMTksOC4zMTIsMC4wNTksMTIuNDU5IGMwLjE0MiwzLjQwNSwyLjU5LDUuNjE3LDUuNzQ3LDUuNjI2YzMuMTk3LDAuMDA5LDUuNTEyLTIuMTg0LDUuODA0LTUuNTYzYzAuMDg0LTEuMDMxLDAuMDI4LTIuMDc1LDAuMDI4LTMuMTE1IGMwLTEwLjY0NC0wLjAyOC0yMS4yODcsMC4wNjEtMzEuOTNjMC4wMTItMC45MTMsMC43OTgtMS44MiwxLjIyOS0yLjczNWMwLjU2MiwwLjkzNCwxLjI2NSwxLjgxMywxLjYzOCwyLjgxNyBjMC4yNTQsMC42ODQsMC4wNTQsMS41MzgsMC4wNTQsMi4zMTdjMCwzMS41NDItMC4wMDQsNjMuMDg1LDAsOTQuNjIzYzAsNS41NjIsMi41OSw4LjgwNyw3LjAwNSw4Ljg5NiBjNC42NzksMC4wOTgsNy4zMDItMy4wNzEsNy4zMjMtOC45NTJjMC4wMjgtOS4wODYsMC4wMDQtMTguMTczLDAuMDA0LTI3LjI2MmMwLTguNjk3LTAuMDU4LTE3LjM5NiwwLjA2NS0yNi4wODkgYzAuMDE3LTEuMDU3LDAuOTk5LTIuMTAzLDEuNTM2LTMuMTU1YzAuNDUzLDAuMTg3LDAuOTEyLDAuMzY5LDEuMzY3LDAuNTU2YzAsMS41MzMsMCwzLjA3MywwLDQuNjA2IGMwLDE3LjM5NywwLjAwOSwzNC43ODktMC4wMTIsNTIuMTc2Yy0wLjAwNCwzLjI1OCwwLjk2Niw2LjMzOCw0LjE0LDcuMTk2YzIuMzIyLDAuNjI2LDUuNzUsMC40ODYsNy40Ni0wLjg1OCBjMS43NjktMS4zOTEsMi44NjgtNC42NTcsMi44ODItNy4xMTJjMC4xODItMzEuOTI1LDAuMTE0LTYzLjg2LDAuMTEtOTUuNzljMC0wLjUyMS0wLjE5Ni0xLjA5OS0wLjAyMy0xLjU0MiBjMC4zMjUtMC44NDMsMC44NDUtMS42MDEsMS4yODYtMi4zOTVjMC40OTMsMC43MywxLjI3NCwxLjQxLDEuNDEsMi4yMDNjMC4yMzgsMS4zODYsMC4wOTEsMi44NDUsMC4wOTEsNC4yNjggYy0wLjAwNSw5Ljg2NC0wLjA0NCwxOS43MjgsMCwyOS41OTZjMC4wMTksNC42OTcsMi4wOTMsNy4xOTIsNS43NzcsNy4yMzZjMy43OSwwLjA0Miw1Ljc5Mi0yLjM0OCw1Ljc5Ny03LjA3OCBjMC4wMTktMTUuNzA1LDAuMDM3LTMxLjQxLTAuMDEtNDcuMTE0Yy0wLjAyMy03Ljc4LTQuNTIyLTEyLjIxMy0xMi4zOTMtMTIuMjUzYy0xMS44MDgtMC4wNTYtMjMuNjIzLTAuMDUxLTM1LjQzLTAuMDE5IEM4OS4zNDksMjguMTgyLDg0Ljg5LDMyLjY0MSw4NC44NzEsNDEuMTF6Ii8+PHBhdGggZD0iTTEyNi45MDMsMTEuNjY1YzAuMDQ5LTYuNDY0LTUuMDk5LTExLjY3LTExLjUzMi0xMS42NjVjLTYuNDQ1LDAuMDA0LTExLjcwOCw1LjIyOS0xMS42NjYsMTEuNTkgYzAuMDQ0LDYuMjIyLDUuMTY3LDExLjM1MSwxMS40MDksMTEuNDE2QzEyMS43MTgsMjMuMDc0LDEyNi44NTYsMTguMTM4LDEyNi45MDMsMTEuNjY1eiIvPjwvZz48ZyBmaWxsPSIjRkI4QzAwIj48cGF0aCBkPSJNMjQ0LjM0LDUxLjMxOWMwLjQ5LDAuNzMsMS4yNzQsMS40MSwxLjQxLDIuMjAzYzAuMjM3LDEuMzg2LDAuMDg4LDIuODQ1LDAuMDg4LDQuMjY4IGMtMC4wMDQsOS44NjQtMC4wNDYsMTkuNzI4LTAuMDA0LDI5LjU5NmMwLjAxOSw0LjY5NywyLjA5NSw3LjE5Miw1Ljc3Nyw3LjIzNmMzLjc5LDAuMDQyLDUuNzkyLTIuMzQ4LDUuNzk3LTcuMDc4IGMwLjAxOS0xNS43MDUsMC4wMzctMzEuNDEtMC4wMTUtNDcuMTEyYy0wLjAyMi03Ljc4Mi00LjUyMi0xMi4yMTYtMTIuMzkxLTEyLjI1NmMtMTEuODA4LTAuMDU2LTIzLjYyNS0wLjA1MS0zNS40MzMtMC4wMTkgYy04LjUwOCwwLjAyMy0xMi45NjUsNC40ODctMTIuOTgzLDEyLjk1NmMtMC4wMjgsMTEuODE0LTAuMDEsMjMuNjI1LTAuMDEsMzUuNDM3YzAsNC4xNTQtMC4xMjEsOC4zMTIsMC4wNTYsMTIuNDU4IGMwLjE0NiwzLjQwNSwyLjU5MSw1LjYxNyw1Ljc1LDUuNjI2YzMuMTk3LDAuMDA5LDUuNTEyLTIuMTg0LDUuODAyLTUuNTYzYzAuMDg0LTEuMDMxLDAuMDI3LTIuMDc0LDAuMDI3LTMuMTE1IGMwLTEwLjY0My0wLjAyNy0yMS4yODcsMC4wNjUtMzEuOTNjMC4wMS0wLjkxMywwLjc5OS0xLjgyLDEuMjI4LTIuNzM1YzAuNTY1LDAuOTM0LDEuMjY1LDEuODEzLDEuNjM5LDIuODE2IGMwLjI1MiwwLjY4NCwwLjA1MSwxLjUzOCwwLjA1MSwyLjMxN2MwLDMxLjU0Mi0wLjAwNSw2My4wODUsMCw5NC42MjdjMCw1LjU1NCwyLjU5MSw4LjgwMyw3LjAwNiw4Ljg5NiBjNC42ODEsMC4wOTQsNy4zMDQtMy4wNzUsNy4zMjItOC45NjFjMC4wMjgtOS4wODIsMC4wMDUtMTguMTY4LDAuMDA1LTI3LjI1OGMwLTguNjk3LTAuMDU3LTE3LjM5NiwwLjA2NS0yNi4wODkgYzAuMDE5LTEuMDU1LDAuOTk4LTIuMTAzLDEuNTM1LTMuMTU1YzAuNDUzLDAuMTg3LDAuOTE1LDAuMzY5LDEuMzY3LDAuNTU1YzAsMS41MzMsMCwzLjA3MywwLDQuNjA2IGMwLDE3LjM5NiwwLjAxLDM0Ljc4OS0wLjAwOSw1Mi4xODFjLTAuMDA1LDMuMjUzLDAuOTY2LDYuMzM4LDQuMTQsNy4xODdjMi4zMTksMC42MzEsNS43NSwwLjQ5LDcuNDU4LTAuODU4IGMxLjc2OS0xLjM5MSwyLjg3LTQuNjUzLDIuODg0LTcuMTA0YzAuMTgzLTMxLjkzLDAuMTEyLTYzLjg2NCwwLjEwNy05NS43OTRjMC0wLjUyMS0wLjE5Ni0xLjA5OS0wLjAyMy0xLjU0MiBDMjQzLjM3NSw1Mi44NzEsMjQzLjg5Nyw1Mi4xMTIsMjQ0LjM0LDUxLjMxOXoiLz48cGF0aCBkPSJNMjM4LjYxOSwxMS42NjVjMC4wNDctNi40NjQtNS4xMDEtMTEuNjctMTEuNTMyLTExLjY2NWMtNi40NDUsMC4wMDQtMTEuNzEsNS4yMjktMTEuNjY4LDExLjU5IGMwLjA0Nyw2LjIyMiw1LjE2NywxMS4zNTEsMTEuNDExLDExLjQxNkMyMzMuNDM0LDIzLjA3NCwyMzguNTcyLDE4LjEzOCwyMzguNjE5LDExLjY2NXoiLz48L2c+PGcgZmlsbD0iI0IwN0I1NSI+PHBhdGggZD0iTTU4LjE0NywyNzUuNTA2Yy0wLjAwNCwzLjI1NCwwLjk2NCw2LjMzOCw0LjEzNyw3LjE5MmMyLjMyNCwwLjYyNiw1Ljc1LDAuNDksNy40Ni0wLjg2MyBjMS43NjktMS4zOTEsMi44NjgtNC42NTMsMi44ODItNy4xMDRjMC4xODItMzEuOTMyLDAuMTE1LTYzLjg2NCwwLjExLTk1Ljc5MmMwLTAuNTIyLTAuMTk2LTEuMDk3LTAuMDIzLTEuNTQ1IGMwLjMyNC0wLjg0LDAuODQ1LTEuNjAxLDEuMjg2LTIuMzk0YzAuNDkyLDAuNzMyLDEuMjc2LDEuNDA5LDEuNDA5LDIuMjAzYzAuMjM4LDEuMzg2LDAuMDkxLDIuODQyLDAuMDkxLDQuMjcxIGMtMC4wMDQsOS44NjEtMC4wNDksMTkuNzIzLTAuMDA0LDI5LjU5NGMwLjAxOSw0LjY5OSwyLjA5Myw3LjE5MSw1Ljc3OCw3LjIzOGMzLjc5LDAuMDM3LDUuNzkyLTIuMzUzLDUuNzk2LTcuMDg1IGMwLjAxOS0xNS43MDQsMC4wMzgtMzEuNDA5LTAuMDA5LTQ3LjEwOWMtMC4wMjMtNy43ODQtNC41Mi0xMi4yMTgtMTIuMzkxLTEyLjI1NmMtMTEuODEtMC4wNTYtMjMuNjI1LTAuMDU2LTM1LjQzMy0wLjAxOSBjLTguNTA4LDAuMDIzLTEyLjk2Nyw0LjQ5LTEyLjk4NiwxMi45NTZjLTAuMDI4LDExLjgxMi0wLjAxLDIzLjYyNS0wLjAxLDM1LjQzM2MwLDQuMTUzLTAuMTE5LDguMzE2LDAuMDU5LDEyLjQ2MSBjMC4xNDMsMy40MDcsMi41OSw1LjYxOSw1Ljc0OCw1LjYyOWMzLjE5OSwwLjAwOSw1LjUxMi0yLjE4NSw1LjgwMy01LjU2M2MwLjA4Ny0xLjAzNiwwLjAyOC0yLjA3NywwLjAyOC0zLjExOCBjMC0xMC42NDEtMC4wMjgtMjEuMjg2LDAuMDYzLTMxLjkzMmMwLjAwOS0wLjkxLDAuNzk4LTEuODIsMS4yMjgtMi43M2MwLjU2NCwwLjkyOSwxLjI2NywxLjgxMSwxLjYzOCwyLjgxNCBjMC4yNTQsMC42ODIsMC4wNTQsMS41NCwwLjA1NCwyLjMxNGMwLDMxLjU0NS0wLjAwNSw2My4wOSwwLDk0LjYzYzAsNS41NTQsMi41OSw4LjgwMyw3LjAwNSw4Ljg5NiBjNC42NzksMC4wOTQsNy4zMDQtMy4wNzUsNy4zMjMtOC45NjFjMC4wMjgtOS4wODIsMC4wMDUtMTguMTY0LDAuMDA1LTI3LjI1NmMwLTguNjk5LTAuMDU5LTE3LjM5OCwwLjA2Ny0yNi4wODkgYzAuMDE0LTEuMDU1LDAuOTk5LTIuMTA0LDEuNTMzLTMuMTU0YzAuNDU1LDAuMTg3LDAuOTEzLDAuMzYzLDEuMzY4LDAuNTUxYzAsMS41NCwwLDMuMDc1LDAsNC42MSBDNTguMTU3LDI0MC43MTgsNTguMTY2LDI1OC4xMDgsNTguMTQ3LDI3NS41MDZ6Ii8+PHBhdGggZD0iTTY4LjI3NywxMzUuMzVjMC4wNDktNi40NjctNS4wOTktMTEuNjctMTEuNTMtMTEuNjY2Yy02LjQ0OCwwLjAwNC0xMS43MSw1LjIyNy0xMS42NjgsMTEuNTg4IGMwLjA0NCw2LjIyMSw1LjE2NywxMS4zNDgsMTEuNDA5LDExLjQxOEM2My4wOTcsMTQ2Ljc2MSw2OC4yMzEsMTQxLjgyMSw2OC4yNzcsMTM1LjM1eiIvPjwvZz48ZyBmaWxsPSIjMjZBNkI1Ij48cGF0aCBkPSJNMTM3Ljk2MSwxNjQuNzk0Yy0wLjAyOCwxMS44MTctMC4wMDksMjMuNjI1LTAuMDA5LDM1LjQ0MWMwLDQuMTU0LTAuMTE5LDguMzE3LDAuMDU4LDEyLjQ2MiBjMC4xNDMsMy4zOTcsMi41OTEsNS42MDksNS43NDgsNS42MTljMy4xOTksMC4wMDksNS41MTItMi4xODUsNS44MDMtNS41NjNjMC4wODctMS4wMjYsMC4wMjgtMi4wNzIsMC4wMjgtMy4xMTMgYzAuMDA1LTEwLjY0Ni0wLjAyOC0yMS4yODYsMC4wNjMtMzEuOTI3YzAuMDA5LTAuOTE1LDAuNzk4LTEuODIsMS4yMjUtMi43MzVjMC41NjQsMC45MzQsMS4yNywxLjgxMSwxLjYzOSwyLjgxNCBjMC4yNTcsMC42ODYsMC4wNTYsMS41MzUsMC4wNTYsMi4zMTljMCwzMS41NC0wLjAwNSw2My4wOCwwLDk0LjYyNWMwLDUuNTU5LDIuNTkxLDguODAyLDcuMDA1LDguODkxIGM0LjY3NywwLjA5OCw3LjMwNS0zLjA3LDcuMzIzLTguOTUxYzAuMDI4LTkuMDg3LDAuMDA1LTE4LjE3NCwwLjAwNS0yNy4yNjZjMC04LjY5NC0wLjA2MS0xNy4zODksMC4wNjQtMjYuMDg5IGMwLjAxNS0xLjA1NSwwLjk5OS0yLjEsMS41MzYtMy4xNWMwLjQ1MiwwLjE4MywwLjkxLDAuMzY5LDEuMzY3LDAuNTU2YzAsMS41MzEsMCwzLjA3MSwwLDQuNjAyIGMwLDE3LjM5NSwwLjAxLDM0Ljc4OS0wLjAwOSw1Mi4xNzhjLTAuMDA1LDMuMjU4LDAuOTYxLDYuMzM4LDQuMTM1LDcuMTk3YzIuMzI0LDAuNjI1LDUuNzUsMC40ODUsNy40NjMtMC44NTkgYzEuNzY5LTEuMzkxLDIuODY1LTQuNjU3LDIuODc5LTcuMTA3YzAuMTgzLTMxLjkyOCwwLjExNy02My44NjQsMC4xMTItOTUuNzkyYzAtMC41MjItMC4xOTYtMS4xMDItMC4wMjMtMS41NDUgYzAuMzIyLTAuODQsMC44NDUtMS42MDEsMS4yODMtMi4zOTRjMC40OTUsMC43MjgsMS4yNzksMS40MDksMS40MSwyLjIwMmMwLjIzNywxLjM4NywwLjA5MywyLjg0OCwwLjA5Myw0LjI2NyBjLTAuMDA0LDkuODY1LTAuMDUxLDE5LjczMSwwLDI5LjU5OGMwLjAxOSw0LjY5NSwyLjA5MSw3LjE5Nyw1Ljc3OCw3LjIzNGMzLjc4OSwwLjA0Nyw1Ljc5Mi0yLjM0Myw1Ljc5Ni03LjA4IGMwLjAyLTE1LjcwNSwwLjAzOC0zMS40MDktMC4wMDktNDcuMTE0Yy0wLjAyMy03Ljc3NS00LjUyMi0xMi4yMTQtMTIuMzk2LTEyLjI1MWMtMTEuODEyLTAuMDYxLTIzLjYyNS0wLjA1MS0zNS40MzMtMC4wMjMgQzE0Mi40NDQsMTUxLjg2NywxMzcuOTg3LDE1Ni4zMjksMTM3Ljk2MSwxNjQuNzk0eiIvPjxwYXRoIGQ9Ik0xNzkuOTkxLDEzNS4zNWMwLjA1Mi02LjQ2Ny01LjA5Ni0xMS42Ny0xMS41MjctMTEuNjY2Yy02LjQ1LDAuMDA0LTExLjcxLDUuMjI3LTExLjY2OCwxMS41ODggYzAuMDQyLDYuMjIxLDUuMTY3LDExLjM0OCwxMS40MDYsMTEuNDE4QzE3NC44MSwxNDYuNzYxLDE3OS45NDQsMTQxLjgyMSwxNzkuOTkxLDEzNS4zNXoiLz48L2c+PC9zdmc+" alt="Ονόματα παικτών"></div>
       <img id="btn-info" onclick="document.getElementById('help-modal-overlay').style.display='block'; document.getElementById('help-modal-overlay').style.pointerEvents='auto'" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMS42IiBoZWlnaHQ9IjU3IiB2aWV3Qm94PSIzNC4yIDE2IDIxLjYgNTciIGZpbGw9IiNFNkUxRDAiPjxwYXRoIGQ9Ik0gNDQuMDcxIDI3LjkzMyBjIDMuMDM3IDAgNS41IC0yLjQ2MiA1LjUgLTUuNSBWIDIyIGMgMCAtMy4wMzggLTIuNDYzIC01LjUgLTUuNSAtNS41IGMgLTMuMDM4IDAgLTUuNSAyLjQ2MiAtNS41IDUuNSB2IDAuNDMzIEMgMzguNTcxIDI1LjQ3MSA0MS4wMzQgMjcuOTMzIDQ0LjA3MSAyNy45MzMgeiIvPjxwYXRoIGQ9Ik0gNTAuNzg0IDYzLjUgSCA0OS41IFYgMzcuODU1IGMgMCAtMi40ODUgLTIuMDE1IC00LjUgLTQuNSAtNC41IGggLTUuNzg0IGMgLTIuNDg1IDAgLTQuNSAyLjAxNSAtNC41IDQuNSBzIDIuMDE1IDQuNSA0LjUgNC41IEggNDAuNSBWIDYzLjUgaCAtMS4yODQgYyAtMi40ODUgMCAtNC41IDIuMDE1IC00LjUgNC41IHMgMi4wMTUgNC41IDQuNSA0LjUgaCAxMS41NjggYyAyLjQ4NSAwIDQuNSAtMi4wMTUgNC41IC00LjUgUyA1My4yNyA2My41IDUwLjc4NCA2My41IHoiLz48L3N2Zz4=" title="Χρήσιμες Πληροφορίες" style="height:30px;width:auto;padding:4px 10px;box-sizing:content-box;flex-shrink:0;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">
     <div style="text-align:center;color:#fff;font-size:0.8rem;margin-bottom:14px;opacity:0.85;font-weight:700;line-height:2"></div>
@@ -1573,6 +1576,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <div style="font-size:0.9rem; margin-bottom:16px; text-align:center" id="resume-info"></div>
       <button class="btn btn-sm" onclick="resumeGame()" style="margin-right:8px;background:#1B5E20;color:#fff;border:none">Συνέχεια Παιχνιδιού</button>
       <button class="btn btn-sm" onclick="discardSaved()" style="background:#C62828;color:#fff;border:none">Νέο Παιχνίδι</button>
+      <div><button type="button" class="btn btn-sm" onclick="gameFileOpen()" style="margin-top:12px;background:#E65100;color:#fff;border:none">Φόρτωση άλλου παιχνιδιού από αρχείο</button></div>
     </div>
   </div>
 
@@ -1657,6 +1661,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <label class="tt-row"><span class="mut-text">Εμφάνιση tooltips<span class="fs-msg">Τα μικρά μηνύματα που εξηγούν τα κουμπιά και τα ταμπελάκια όταν κρατάς το ποντίκι πάνω τους</span></span><span id="tt-state"></span><input type="checkbox" id="tt-switch" role="switch" aria-label="Εμφάνιση tooltips Ναι/Όχι" onchange="ttMark()"></label>
         </div>
       </details>
+      <details class="set-sec" id="set-sec-gamefile" open>
+        <summary>Παιχνίδι σε αρχείο</summary>
+        <div class="set-sec-body">
+          <div class="fs-msg">Για να συνεχίσεις σε άλλον υπολογιστή: αποθήκευσε εδώ, πήγαινε το αρχείο εκεί και πάτα «Φόρτωση» στην αρχική του οθόνη. Μεταφέρεται μόνο το παιχνίδι, όχι οι ρυθμίσεις.</div>
+          <div class="rd-btns"><button type="button" class="rc-btn" onclick="gameFileSave()">Αποθήκευση παιχνιδιού</button><button type="button" class="rc-btn" onclick="gameFileOpenInGame()">Φόρτωση παιχνιδιού</button></div>
+          <div class="fs-msg" id="gf-msg" role="status"></div>
+        </div>
+      </details>
       <details class="set-sec" id="set-sec-remote" open>
         <summary>Σύνδεση κινητού</summary>
         <div class="set-sec-body">
@@ -1679,6 +1691,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <div id="set-foot"><button id="set-save" onclick="saveSettings()">Αποθήκευση</button><button id="set-cancel" onclick="closeSettings()">Άκυρο</button></div>
   </div>
 </div>
+
+<input type="file" id="gf-input" accept=".json,application/json" style="display:none" onchange="gameFilePicked(this)">
 
 <!-- HELP MODAL -->
 <div id="help-modal-overlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:1000;overflow-y:auto;padding:16px">
@@ -1751,6 +1765,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 				<p><span style="color:#C62828">♦</span> Με τα δύο εικονίδια με τον φακό, δεξιά από το εικονίδιο πλήρους οθόνης, η οθόνη του παιχνιδιού μικραίνει (−) ή μεγαλώνει (+) κατά 3% σε κάθε πάτημα, από 70% έως 148%. Το ποσοστό εμφανίζεται για λίγο στο κάτω μέρος της οθόνης και κρατιέται στη συσκευή.</p>
 				<p><span style="color:#C62828">♦</span> Το ψηφιακό ρολόι, στην κορυφή των Ρυθμίσεων, μετράει τον ενεργό χρόνο του παιχνιδιού. Ο ενεργός χρόνος αρχίζει να μετράει από την στιγμή που πατήθηκε το κουμπί της έναρξης. Με απλό κλικ επάνω στο ρολόι το μέτρημα του χρόνου παγώνει ή συνεχίζει. Ο ενεργός χρόνος αποθηκεύεται σε αρχείο κάθε φορά που ολοκληρώνεται η καταχώρηση ενός γύρου. Δίπλα στο ψηφιακό ρολόι εμφανίζεται ο χρόνος ηχητικής ειδοποίησης σε ώρες και λεπτά. Τα νούμερα αυτά μπορούν να αλλάξουν. Όταν συμπληρωθεί ο χρόνος της ηχητικής ειδοποίησης που ορίστηκε, ακούγεται ένας ήχος. Αυτή η ηχητική ειδοποίηση επιλέγεται αν θα γίνει με φωνή ή με ήχο (καμπανάκι πλοίου, που χτυπά 4 φορές).</p>
 			</p>
+			<p style="margin-top:6pt; margin-bottom:6pt; background-color:#ffccff">
+				<strong>Συνέχεια του παιχνιδιού σε άλλον υπολογιστή (αρχείο)</strong>
+			</p>
+				<p><span style="color:#C62828">♦</span> Στον υπολογιστή που παίζεις: γρανάζι → «Παιχνίδι σε αρχείο» → <strong>Αποθήκευση παιχνιδιού</strong>. Στις «Λήψεις» κατεβαίνει ένα αρχείο με όνομα όπως prefa_2026-12-22_21-30_gyros-12.json. Χρειάζεται να έχει καταχωρηθεί τουλάχιστον ένας γύρος. Πήγαινε το αρχείο στον άλλο υπολογιστή (π.χ. με στικάκι).</p>
+				<p><span style="color:#C62828">♦</span> Στον άλλο υπολογιστή: στην αρχική οθόνη πάτησε το εικονίδιο <strong>Φόρτωση</strong> (κάτω από το i), διάλεξε το αρχείο και μετά «Συνέχεια Παιχνιδιού». Αν υπάρχει ήδη αποθηκευμένο παιχνίδι, το κουμπί είναι το «Φόρτωση άλλου παιχνιδιού από αρχείο» και πριν αντικατασταθεί ζητείται επιβεβαίωση.</p>
+				<p><span style="color:#C62828">♦</span> Φόρτωση γίνεται και από το γρανάζι, όσο παίζεις. Επειδή τερματίζεται το τρέχον παιχνίδι, πριν διαλέξεις αρχείο βγαίνουν τα προειδοποιητικά μηνύματα της λήξης.</p>
+				<p><span style="color:#C62828">♦</span> Μεταφέρεται το παιχνίδι με το ιστορικό, τα στατιστικά και τον χρόνο του. Δεν μεταφέρονται οι ρυθμίσεις και οι δικοί σου ραδιοσταθμοί. Η «Αναίρεση» δεν λειτουργεί για τους γύρους που καταχωρήθηκαν πριν τη φόρτωση.</p>
+				<p><span style="color:#C62828">♦</span> Η εγκατεστημένη εφαρμογή και η σελίδα στον ίδιο browser βλέπουν το ίδιο αποθηκευμένο παιχνίδι (μην τις έχεις ανοιχτές και τις δύο μαζί). Άλλος browser κρατάει δικό του· το αρχείο φορτώνεται σε οποιονδήποτε. Αν καθαρίσεις τα δεδομένα περιήγησης, το αποθηκευμένο παιχνίδι χάνεται.</p>
+			<p style="margin-top:6pt; margin-bottom:6pt; background-color:#ffccff">
+				<strong>Καταχώρηση γύρων από το κινητό (Σύνδεση κινητού)</strong>
+			</p>
+				<p><span style="color:#C62828">♦</span> Στο PC, με ανοιχτό το παιχνίδι: γρανάζι → «Σύνδεση κινητού» → <strong>Σύνδεση κινητού</strong>. Εμφανίζεται ένας τετραψήφιος κωδικός. Στο κινητό άνοιξε τη σελίδα <a href="https://manoliar.github.io/prefa/controller.html" target="_blank" rel="noopener">https://manoliar.github.io/prefa/controller.html</a> και γράψε τον κωδικό.</p>
+				<p><span style="color:#C62828">♦</span> Το PC και το κινητό πρέπει να είναι στο ίδιο δίκτυο (Ethernet/Wi-Fi) και να υπάρχει internet. Χωρίς κινητό η εφαρμογή δουλεύει κανονικά.</p>
+				<p><span style="color:#C62828">♦</span> Στο κινητό διαλέγεις τζογαδόρο ή Φιρφίρια, συμβόλαιο, χρώμα και μπάζες και πατάς «Καταχώρηση». Τους υπολογισμούς τους κάνει το PC. Στο κινητό φαίνεται και τι έγινε στον προηγούμενο γύρο. Διορθώσεις και «Αναίρεση» γίνονται μόνο στο PC.</p>
+				<p><span style="color:#C62828">♦</span> Όσο παίζεται παιχνίδι η οθόνη του κινητού μένει ανοιχτή (καταναλώνει περισσότερη μπαταρία· σε εξοικονόμηση μπαταρίας μπορεί να σβήνει). Αν κοπεί η σύνδεση, το χειριστήριο ξανασυνδέεται μόνο του και μόνο αν δεν τα καταφέρει εμφανίζει κόκκινο μήνυμα.</p>
 			<p style="margin-top:6pt; margin-bottom:6pt; background-color:#ffccff">
 				<strong>Συμβόλαια. Υποχρεώσεις Τζογαδόρου</strong>
 			</p>
@@ -2076,7 +2105,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 <div id="stats-modal-overlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:1000;overflow-y:auto;padding:16px">
   <div style="background:var(--card);border-radius:var(--radius);max-width:700px;margin:0 auto;padding:1.5rem;position:relative">
-    <button onclick="closeStatsModal()" style="position:absolute;top:10px;right:10px;background:#C62828;color:white;border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;font-weight:700">✕</button>
+    <button onclick="closeStatsModal()" style="position:absolute;top:10px;right:10px;z-index:2;background:#C62828;color:white;border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;font-weight:700">✕</button>
     <h2 style="margin-bottom:1rem;color:var(--text);position:relative;text-align:center;min-height:1.2em"><span style="position:absolute;left:0;bottom:0">Στατιστικά</span><span style="font-size:0.65em;color:var(--text3)">Prefa Scorer &nbsp;|&nbsp; <span id="stats-datetime"></span></span></h2>
     <div class="no-print" style="display:flex;justify-content:space-evenly;align-items:center;margin-bottom:12px">
       <button onclick="printStats()" title="Εκτύπωση" style="background:none;border:none;cursor:pointer;padding:0;user-select:none"><img id="printer-sys-img" src="" style="height:4.2em;width:4.2em;display:block"></button>
@@ -3992,6 +4021,72 @@ function hasSavedGame() {
     let state = JSON.parse(s);
     return state.players && state.roundNumber > 0;
   } catch(e) { return false; }
+}
+
+// ---------- Παιχνίδι σε αρχείο (συνέχεια σε άλλον υπολογιστή) ----------
+// Το αρχείο είναι ό,τι ακριβώς κρατάει και η αποθήκευση του browser (prefa_game)
+function gameFileMsg(t) { let e = document.getElementById('gf-msg'); if (e) e.textContent = t || ''; }
+function gameFileDate(ms) {
+  let d = new Date(ms), p = n => String(n).padStart(2, '0');
+  return { name: `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`,
+           text: `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}` };
+}
+function gameFileSave() {
+  if (!(roundNumber > 0)) { gameFileMsg('Δεν έχει καταχωρηθεί ακόμα γύρος, οπότε δεν υπάρχει κάτι να αποθηκευτεί.'); return; }
+  saveToStorage();
+  let text = localStorage.getItem('prefa_game');
+  if (!text) { gameFileMsg('Η αποθήκευση δεν έγινε.'); return; }
+  let name = `prefa_${gameFileDate(Date.now()).name}_gyros-${roundNumber}.json`;
+  let url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  let a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  gameFileMsg(`Το αρχείο ${name} κατέβηκε (φάκελος «Λήψεις»).`);
+}
+function gameFileOpen() {
+  let i = document.getElementById('gf-input');
+  i.value = '';   // ώστε να ξαναδιαβάζεται και το ίδιο αρχείο
+  i.click();
+}
+// Από το γρανάζι (μέσα σε παιχνίδι): πρώτα η προειδοποίηση της λήξης και μετά ο φάκελος με τα αρχεία
+function gameFileOpenInGame() {
+  showConfirm('Λήξη Πρέφας', '<center>Θέλεις να τερματίσεις το παιχνίδι και να φορτώσεις άλλο από αρχείο;</center>', () => {
+    setTimeout(() => showConfirm('Τελική Επιβεβαίωση', '<center>Είσαι σίγουρος;</center>\n<blink>Δεν υπάρχει επιστροφή!</blink>', gameFileOpen), 100);
+  });
+}
+function gameFilePicked(input) {
+  let f = input.files && input.files[0];
+  if (!f) return;
+  let r = new FileReader();
+  r.onload = () => gameFileRead(String(r.result));
+  r.onerror = () => gameFileRead('');
+  r.readAsText(f);
+}
+// Επιστρέφει το παιχνίδι ή null, αν το αρχείο δεν είναι παιχνίδι πρέφας
+function gameFileParse(text) {
+  let g;
+  try { g = JSON.parse(text.replace(/^\uFEFF/, '')); } catch(e) { return null; }
+  if (!g || !Array.isArray(g.players) || g.players.length < 3 || g.players.length > 4) return null;
+  if (!g.players.every(p => typeof p === 'string' && !/[<>]/.test(p))) return null;
+  if (!['kasa', 'kapikia', 'firfiria'].every(k => g[k] && g.players.every(p => typeof g[k][p] === 'number'))) return null;
+  if (!(Number.isInteger(g.roundNumber) && g.roundNumber > 0) || !Array.isArray(g.history)) return null;
+  // το ιστορικό μπαίνει στη σελίδα ως HTML: απορρίπτεται ό,τι θα μπορούσε να εκτελέσει κώδικα
+  if (/<\s*(script|iframe|object|embed)\b|<[^<>]*[\s\/]on[a-z]+\s*=|javascript:/i.test(JSON.stringify(g))) return null;
+  return g;
+}
+function gameFileRead(text) {
+  let g = gameFileParse(text);
+  closeSettings();
+  if (!g) { showModal('Φόρτωση παιχνιδιού', 'Αυτό το αρχείο δεν είναι αποθηκευμένο παιχνίδι της πρέφας.'); return; }
+  let apply = () => {
+    try { localStorage.setItem('prefa_game', JSON.stringify(g)); }
+    catch(e) { setTimeout(() => showModal('Φόρτωση παιχνιδιού', 'Η φόρτωση δεν έγινε: ο browser δεν επιτρέπει την αποθήκευση.'), 100); return; }
+    location.reload();   // ξεκινά καθαρά και προτείνει «Συνέχεια Παιχνιδιού»
+  };
+  if (!hasSavedGame()) { apply(); return; }
+  let when = g.savedAt ? ` της ${gameFileDate(g.savedAt).text}` : '';
+  showConfirm('Επιβεβαίωση', `Να φορτωθεί το παιχνίδι${when}, γύρος ${g.roundNumber} (${g.players.join(', ')});\nΤο παιχνίδι που υπάρχει τώρα εδώ θα χαθεί.`, apply);
 }
 
 function loadFromStorage() {
